@@ -1,0 +1,415 @@
+(function(){
+/* ---------- translation ----------
+   Each language page may define window.I18N = {"English text": "translation", ...}.
+   Missing keys fall back to English. {n}-style placeholders are filled from the second argument. */
+const DICT=window.I18N||{};
+const tr=(s,o)=>{let r=(s in DICT)?DICT[s]:s;if(o)for(const k in o)r=r.split("{"+k+"}").join(o[k]);return r;};
+const textW=s=>[...s].reduce((w,c)=>w+(/[ᄀ-￿]/.test(c)?10.5:6.3),0);
+/* ---------- SVG helpers ---------- */
+const svg=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${tr(label)}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const f1=n=>(+n).toFixed(1);
+function head(x,y,deg,c){const a=deg*Math.PI/180,h=9,hx=x-h*Math.cos(a),hy=y-h*Math.sin(a),s=Math.sin(a),co=Math.cos(a);
+  return `<polygon class="f-${c}" points="${f1(x)},${f1(y)} ${f1(hx+5*s)},${f1(hy-5*co)} ${f1(hx-5*s)},${f1(hy+5*co)}"/>`;}
+function arrow(x1,y1,x2,y2,c,w=3){const a=Math.atan2(y2-y1,x2-x1),hx=x2-8*Math.cos(a),hy=y2-8*Math.sin(a);
+  return `<line x1="${x1}" y1="${y1}" x2="${f1(hx)}" y2="${f1(hy)}" class="s-${c}" stroke-width="${w}" stroke-linecap="round"/>`+head(x2,y2,a*180/Math.PI,c);}
+const path=(d,c,w=3,dash)=>`<path d="${d}" class="s-${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:""}/>`;
+const txt=(x,y,t,cls="",a="middle")=>`<text x="${x}" y="${y}" class="vt ${cls}" text-anchor="${a}">${tr(t)}</text>`;
+function pill(x,y,t,c){t=tr(t);const w=textW(t)+14;return `<rect x="${f1(x-w/2)}" y="${y-9}" width="${f1(w)}" height="18" rx="9" class="f-${c}"/><text x="${x}" y="${y+3.6}" class="vt on s" text-anchor="middle">${t}</text>`;}
+const car=(x,y,w,h,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="3" class="f-${c}"/>`;
+const cross=(x)=>`<line x1="${x[0]-6}" y1="${x[1]-6}" x2="${x[0]+6}" y2="${x[1]+6}" class="s-no" stroke-width="3.2" stroke-linecap="round"/><line x1="${x[0]+6}" y1="${x[1]-6}" x2="${x[0]-6}" y2="${x[1]+6}" class="s-no" stroke-width="3.2" stroke-linecap="round"/>`;
+function junction(W,H,cx,cy,rw){
+  return `<rect width="${W}" height="${H}" class="v-bg"/><rect x="${cx-rw/2}" y="0" width="${rw}" height="${H}" class="v-rd"/><rect x="0" y="${cy-rw/2}" width="${W}" height="${rw}" class="v-rd"/>`+
+  `<line x1="${cx}" y1="0" x2="${cx}" y2="${cy-rw/2-4}" class="v-dash"/><line x1="${cx}" y1="${cy+rw/2+4}" x2="${cx}" y2="${H}" class="v-dash"/>`+
+  `<line x1="0" y1="${cy}" x2="${cx-rw/2-4}" y2="${cy}" class="v-dash"/><line x1="${cx+rw/2+4}" y1="${cy}" x2="${W}" y2="${cy}" class="v-dash"/>`;}
+const panels=items=>`<div class="panels">${items.map(([s,t,d])=>`<div class="panel">${s}<p><b>${tr(t)}</b>${tr(d)}</p></div>`).join("")}</div>`;
+
+const V={};
+const SIGN314=`<circle cx="40" cy="40" r="37" fill="#fff"/><circle cx="40" cy="40" r="35" fill="#d7262f"/><circle cx="40" cy="40" r="28" fill="#fff"/><line x1="20.2" y1="20.2" x2="59.8" y2="59.8" stroke="#d7262f" stroke-width="7"/>`+
+  `<path d="M41 62L51 49L41 36V25" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polygon points="41,12 32,27 50,27" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`+
+  `<path d="M41 62L51 49L41 36V25" fill="none" stroke="#1a56b0" stroke-width="5" stroke-linejoin="round"/><polygon points="41,14 34.5,26 47.5,26" fill="#1a56b0"/>`+
+  `<path d="M29 59V46" stroke="#1a56b0" stroke-width="4"/><polygon points="29,37 24,47 34,47" fill="#1a56b0"/>`;
+
+/* ---------- signals ---------- */
+V.signals=()=>{
+  const lamp=(cx,cy,on,col,fl)=>`<circle cx="${cx}" cy="${cy}" r="11" fill="${on?col:"#3e444d"}"/>`+(on&&fl?`<circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="3 3.5"/>`:"");
+  const G="#14c4a2",Y="#ffc61a",R="#ff4136";
+  const box=(g,y,r,fl,arr)=>{let s=`<rect x="4" y="6" width="112" height="36" rx="18" fill="#22272e"/>`+lamp(26,24,g,G,fl==="g")+lamp(60,24,y,Y,fl==="y")+lamp(94,24,r,R,fl==="r");
+    if(arr){s+=`<rect x="4" y="48" width="112" height="24" rx="6" fill="#22272e"/>`+lamp(26,60,0)+lamp(60,60,0)+lamp(94,60,1,G)+
+      `<path d="M88 60h11M95 56l4 4-4 4" fill="none" stroke="#22272e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`+
+      `<path d="M32 60h-11M25 56l-4 4 4 4M60 66v-11M56 59l4-4 4 4" fill="none" stroke="#5a616b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;}
+    return svg(120,arr?78:48,s,"traffic signal");};
+  return panels([
+    [box(1,0,0),"Green","Go straight, left or right. Right-turners give way."],
+    [box(0,1,0),"Yellow","Stop at the stop position, unless you can't stop safely."],
+    [box(0,0,1),"Red","Stop. Cars already turning may finish the turn."],
+    [box(0,0,1,null,1),"Red + green arrow","Go only the way the arrow points. A right arrow also allows a U-turn."],
+    [box(0,1,0,"y"),"Flashing yellow","Go carefully. No stop needed."],
+    [box(0,0,1,"r"),"Flashing red","Stop, check, then go."]
+  ]);
+};
+
+/* ---------- police ---------- */
+V.police=()=>{
+  const fig=(raised)=>{
+    let s=`<rect x="34" y="37" width="22" height="7" rx="2" class="f-acc"/><circle cx="45" cy="52" r="9" class="f-ink"/><rect x="36" y="63" width="18" height="46" rx="6" class="f-acc"/>`+
+      `<line x1="40" y1="108" x2="37" y2="150" class="s-ink" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="108" x2="53" y2="150" class="s-ink" stroke-width="5" stroke-linecap="round"/>`;
+    s+= raised ? `<line x1="52" y1="70" x2="58" y2="24" class="s-acc" stroke-width="6" stroke-linecap="round"/><line x1="38" y1="70" x2="31" y2="104" class="s-acc" stroke-width="6" stroke-linecap="round"/>`
+               : `<line x1="8" y1="72" x2="82" y2="72" class="s-acc" stroke-width="6" stroke-linecap="round"/>`;
+    return s+txt(45,172,raised?"Arm raised":"Arms out","m s");};
+  const top=(raised)=>{
+    const cx=200,cy=115,rw=56,side=raised?"amb":"go",sideT=raised?"YELLOW":"GREEN";
+    let s=`<rect x="100" y="15" width="200" height="200" class="v-bg"/><rect x="${cx-rw/2}" y="15" width="${rw}" height="200" class="v-rd"/><rect x="100" y="${cy-rw/2}" width="200" height="${rw}" class="v-rd"/>`;
+    s+=arrow(186,210,186,152,"no",4)+arrow(214,20,214,78,"no",4)+arrow(104,101,162,101,side,4)+arrow(296,129,238,129,side,4);
+    s+=`<circle cx="${cx}" cy="${cy}" r="8" class="f-acc"/><polygon points="${cx},${cy+15} ${cx-5},${cy+8} ${cx+5},${cy+8}" class="f-ink"/>`;
+    if(!raised) s+=`<line x1="${cx-20}" y1="${cy}" x2="${cx+20}" y2="${cy}" class="s-acc" stroke-width="4" stroke-linecap="round"/>`;
+    s+=pill(146,198,"RED","no")+pill(254,32,"RED","no")+pill(131,76,sideT,side)+pill(268,158,sideT,side);
+    s+=txt(cx,cy+30,"front","w s");
+    return s;};
+  const one=(r)=>svg(300,218,fig(r)+top(r),r?"Police officer with arm raised":"Police officer with arms out");
+  return panels([
+    [one(false),"Both arms out","Facing the officer's front or back: red. Moving parallel to the arms: green."],
+    [one(true),"One arm raised","Facing the officer's front or back: red. Moving side to side across the front: yellow."]
+  ]);
+};
+
+/* ---------- signs ---------- */
+V.signs=()=>{
+  const RED="#d7262f",BLUE="#1a56b0",YEL="#f5c400",BLK="#1b1b1b",W="#ffffff";
+  const S=(inner,h=80)=>svg(80,h,inner,"sign");
+  const T=(x,y,t,size,fill,weight=800)=>`<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="middle" font-family="Overpass, Arial, sans-serif">${t}</text>`;
+  const stopTri=`<polygon points="2,6 78,6 40,75" fill="${W}"/><polygon points="8,10 72,10 40,66" fill="${RED}"/>`+T(40,31,"止まれ",15,W,700)+T(40,43,"STOP",8.5,W,700);
+  const slowTri=`<polygon points="2,6 78,6 40,75" fill="${W}"/><polygon points="7,9.5 73,9.5 40,67" fill="${RED}"/><polygon points="14,13.5 66,13.5 40,59" fill="${W}"/>`+T(40,29,"徐行",14,BLUE,700)+T(40,39,"SLOW",7.5,BLUE,700);
+  const disc=(ring,fill,inner)=>S(`<circle cx="40" cy="40" r="37" fill="${W}"/><circle cx="40" cy="40" r="35" fill="${ring}"/><circle cx="40" cy="40" r="28" fill="${fill}"/>${inner||""}`);
+  const ring=(fill,inner)=>disc(RED,fill,inner);
+  const blueDisc=inner=>S(`<circle cx="40" cy="40" r="37" fill="${W}"/><circle cx="40" cy="40" r="35" fill="${BLUE}"/>${inner}`);
+  const band=`<line x1="20.2" y1="20.2" x2="59.8" y2="59.8" stroke="${RED}" stroke-width="6"/>`;
+  const band2=`<line x1="59.8" y1="20.2" x2="20.2" y2="59.8" stroke="${RED}" stroke-width="6"/>`;
+  const blueSq=inner=>S(`<rect x="5" y="5" width="70" height="70" rx="5" fill="${BLUE}"/><rect x="8" y="8" width="64" height="64" rx="3" fill="none" stroke="${W}" stroke-width="1.5"/>${inner}`);
+  const dia=inner=>S(`<polygon points="40,2 78,40 40,78 2,40" fill="${BLK}"/><polygon points="40,7 73,40 40,73 7,40" fill="${YEL}"/>${inner}`);
+  const plate=(t,size,extra="",tx=40)=>svg(80,34,`<rect x="3" y="3" width="74" height="28" fill="${W}" stroke="${BLK}" stroke-width="2"/>`+T(tx,22,t,size,BLK,700)+extra,"plate");
+  const bike=c=>`<g fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="48" r="7.5"/><circle cx="53" cy="48" r="7.5"/><path d="M27 48L35 35H49L53 48M35 35L41 48H27M41 48L49 35M33 31H38M47 31L49 35"/></g>`;
+  const ped=(c,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-17" r="3.8" fill="${c}" stroke="none"/><path d="M0 -11L-2 3M-2 3L-8 15M-2 3L5 15M-1 -7L-8 0M-1 -7L7 -2"/></g>`;
+  const car=c=>`<path d="M15 50V42L23 40L29 31H51L57 40L65 42V50Z" fill="${c}"/><circle cx="27" cy="51" r="5.5" fill="${c}"/><circle cx="53" cy="51" r="5.5" fill="${c}"/><circle cx="27" cy="51" r="2" fill="${BLUE}"/><circle cx="53" cy="51" r="2" fill="${BLUE}"/><path d="M31 33H39V40H26ZM42 33H49L54 40H42Z" fill="${BLUE}"/>`;
+  const rArc=(a1,a2)=>{const R=16,p=d=>[40+R*Math.cos(d*Math.PI/180),40+R*Math.sin(d*Math.PI/180)],[x1,y1]=p(a1),[x2,y2]=p(a2),a=(a2+90)*Math.PI/180,hx=x2+6*Math.cos(a),hy=y2+6*Math.sin(a);
+    return `<path d="M${f1(x1)} ${f1(y1)}A${R} ${R} 0 0 1 ${f1(x2)} ${f1(y2)}" fill="none" stroke="${W}" stroke-width="4.5"/><polygon points="${f1(hx)},${f1(hy)} ${f1(x2+6*Math.cos(a2*Math.PI/180))},${f1(y2+6*Math.sin(a2*Math.PI/180))} ${f1(x2-6*Math.cos(a2*Math.PI/180))},${f1(y2-6*Math.sin(a2*Math.PI/180))}" fill="${W}"/>`;};
+  const groups=[
+    ["Stop, slow and no entry",[
+      [S(stopTri),"Stop","Full stop at the line, every time."],
+      [S(slowTri),"Slow","White inside, blue text. Speed at which you can stop at once."],
+      [S(stopTri+`<rect x="6" y="80" width="68" height="22" fill="${W}" stroke="${BLK}" stroke-width="1.5"/>`+T(40,95.5,"前方優先道路",10.5,BLK,700),106),"Priority road ahead","Plate under Stop or Slow: give way to the road ahead.","tall"],
+      [S(`<circle cx="40" cy="40" r="37" fill="${W}"/><circle cx="40" cy="40" r="35" fill="${RED}"/><rect x="15" y="34" width="50" height="12" fill="${W}"/>`),"No entry for vehicles","Don't enter from this side."]
+    ]],
+    ["Bans and limits (white disc, red ring)",[
+      [S(SIGN314),"No crossing into the right side to overtake","Long arrow swerving round a short one, crossed out. No plate: you may overtake only if you stay on your side."],
+      [S(SIGN314+`<rect x="6" y="80" width="68" height="22" fill="${W}" stroke="${BLK}" stroke-width="1.5"/>`+T(40,96,"追越し禁止",12,BLK,700),106),"No overtaking","The same sign with a 「追越し禁止」 plate: no overtaking at all.","tall"],
+      [ring(W,`<path d="M50 60V36a10 10 0 0 0-20 0v14" fill="none" stroke="${BLUE}" stroke-width="5"/><polygon points="22,48 38,48 30,60" fill="${BLUE}"/>`+band),"No U-turn","No U-turns here."],
+      [ring(W,T(40,51,"40",30,BLUE)),"Maximum speed","Don't exceed 40 km/h."],
+      [ring(W,T(40,47,"50",27,BLUE)+`<rect x="24" y="53" width="32" height="4" fill="${BLUE}"/>`),"Minimum speed","Line under the number. Don't go below 50."],
+      [ring(W,T(40,48,"5.5t",19,BLUE)),"Weight limit","Total weight over 5.5 t banned."],
+      [ring(W,`<polygon points="33,17 47,17 40,25" fill="${BLUE}"/>`+T(40,46,"3.3m",16,BLUE)+`<polygon points="33,63 47,63 40,55" fill="${BLUE}"/>`),"Height limit","Taller than 3.3 m (with load) banned."],
+      [ring(W,`<polygon points="15,33 15,47 22,40" fill="${BLUE}"/>`+T(40,45,"2.2m",14,BLUE)+`<polygon points="65,33 65,47 58,40" fill="${BLUE}"/>`),"Width limit","Wider than 2.2 m (with load) banned."],
+      [ring(W,bike(BLUE)+band),"Bicycles prohibited","Only the vehicle shown is banned."],
+      [ring(W,ped(BLUE,40,44,1.15)+band),"Pedestrians prohibited","A rule for people on foot."]
+    ]],
+    ["Parking and stopping",[
+      [ring(BLUE,band),"No parking","Stopping is still allowed."],
+      [ring(BLUE,band+band2),"No stopping or parking","Not even to drop someone off."],
+      [blueSq(T(40,57,"P",46,W)),"Parking allowed","You may park here."],
+      [blueSq(T(40,55,"停",38,W,700)),"Stopping allowed","You may stop here."]
+    ]],
+    ["Must follow / reserved for (blue)",[
+      [blueDisc(`<path d="M46 64V26M46 45H24" fill="none" stroke="${W}" stroke-width="6"/><polygon points="46,14 36,28 56,28" fill="${W}"/><polygon points="14,45 26,36 26,54" fill="${W}"/>`),"Designated directions","Only straight or left here."],
+      [svg(80,40,`<rect x="4" y="2" width="72" height="36" rx="3" fill="${BLUE}"/><polygon points="14,16 50,16 50,8 66,20 50,32 50,24 14,24" fill="${W}"/>`,"sign"),"One-way","Travel only in the arrow's direction.","plate-w"],
+      [blueDisc(car(W)),"Motor vehicles only","No pedestrians, bicycles or mopeds."],
+      [blueDisc(bike(W)),"Bicycles only","Other vehicles keep out."],
+      [blueDisc(ped(W,33,44,1.05)+ped(W,51,48,.8)),"Pedestrians only","Vehicles keep out (permitted ones drive slowly)."],
+      [blueDisc(`<polygon points="18,34 32,34 58,20 58,60 32,46 18,46" fill="${W}"/>`),"Sound horn","You must sound the horn."],
+      [blueDisc(rArc(-80,0)+rArc(40,120)+rArc(160,240)),"Roundabout","Go round clockwise."]
+    ]],
+    ["Instruction (blue squares)",[
+      [blueSq(`<polygon points="40,14 70,66 10,66" fill="${W}"/><circle cx="41" cy="32" r="4" fill="${BLK}"/><path d="M40 37l-2 13M38 50l-6 10M38 50l7 10M39 41l-7 5M39 41l8 3" stroke="${BLK}" stroke-width="3" stroke-linecap="round" fill="none"/>`),"Crosswalk","A pedestrian crossing is here."]
+    ]],
+    ["Warning (yellow diamonds)",[
+      [dia(`<rect x="36.5" y="20" width="7" height="40" fill="${BLK}"/><rect x="20" y="36.5" width="40" height="7" fill="${BLK}"/>`),"Crossroads ahead","Intersection ahead."],
+      [dia(`<rect x="20" y="26" width="40" height="7" fill="${BLK}"/><rect x="36.5" y="26" width="7" height="34" fill="${BLK}"/>`),"T-junction ahead","The road ends at a T."],
+      [dia(`<path d="M34 60V42q0-12 12-12h2" fill="none" stroke="${BLK}" stroke-width="6"/><polygon points="58,30 46,21 46,39" fill="${BLK}"/>`),"Bend right","Slow down before the curve."],
+      [dia(`<path d="M33 64V50C33 42 47 44 47 34V27" fill="none" stroke="${BLK}" stroke-width="6"/><polygon points="47,15 38,28 56,28" fill="${BLK}"/>`),"S-bend","Curve one way, then the other."],
+      [dia(`<path d="M28 64V46L34 36V16M52 64V46L46 36V16" fill="none" stroke="${BLK}" stroke-width="5"/>`),"Road narrows","Same lanes, narrower road."]
+    ]],
+    ["Plates and others",[
+      [plate("追越し禁止",13),"\"No overtaking\" plate","Under the round sign: no overtaking at all.","plate-w"],
+      [plate("8-20",18),"Hours","Main sign applies 8:00–20:00.","plate-w"],
+      [plate("日・休日を除く",10),"Days","Not on Sundays and holidays.","plate-w"],
+      [plate("自転車を除く",11),"Vehicle exception","Bicycles are exempt.","plate-w"],
+      [plate("ここから",12,`<path d="M58 17H72M67 12L72 17L67 22" fill="none" stroke="${RED}" stroke-width="2.5"/>`,32),"Start","The restriction starts here.","plate-w"],
+      [plate("ここまで",12,`<path d="M22 17H8M13 12L8 17L13 22" fill="none" stroke="${RED}" stroke-width="2.5"/>`,48),"End","The restriction ends here.","plate-w"],
+      [svg(80,36,`<rect x="4" y="2" width="72" height="32" rx="3" fill="${BLUE}"/><polygon points="66,14 30,14 30,6 14,18 30,30 30,22 66,22" fill="${W}"/>`,"sign"),"Left turn permitted","Fitted at signals: turn left on any light.","plate-w"]
+    ]]
+  ];
+  return groups.map(([t,items])=>`<div class="sgrp"><p class="sgt">${tr(t)}</p><div class="signs">${items.map(([s,n,d,c])=>`<div class="sign ${c||""}">${s}<p><b>${tr(n)}</b>${tr(d)}</p></div>`).join("")}</div></div>`).join("");
+};
+
+/* ---------- overtaking signs ---------- */
+V.ovsigns=()=>{
+  const sg=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${SIGN314}</g>`;
+  const plateJ=(x,y)=>`<rect x="${x}" y="${y}" width="66" height="20" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/><text x="${x+33}" y="${y+14.5}" fill="#1b1b1b" font-size="11.5" font-weight="700" text-anchor="middle" font-family="Overpass, Arial, sans-serif">追越し禁止</text>`;
+  const road=(line)=>`<rect width="220" height="156" class="v-bg"/><rect y="56" width="220" height="100" class="v-rd"/>`+line;
+  const a=svg(220,156,road(`<line x1="0" y1="106" x2="220" y2="106" class="v-yl" stroke-width="3"/>`)+sg(6,4,.6)+txt(60,24,"No plate","","start")+txt(60,40,"(or a yellow center line)","s m","start")+
+    car(112,70,14,8,"paint")+car(40,86,24,12,"acc")+path("M54 86 L96 86 C112 86 118 86 140 84 C160 82 170 72 196 72","go",2.6,"5 4")+head(204,72,0,"go")+
+    path("M54 92 C76 92 84 122 104 126","no",2.6,"5 4")+cross([112,126]),"Round sign without plate");
+  const b=svg(220,156,road(`<line x1="0" y1="106" x2="220" y2="106" class="v-dash"/>`)+sg(6,4,.6)+txt(62,30,"+","","middle")+plateJ(72,14)+
+    car(112,70,14,8,"paint")+car(40,86,24,12,"acc")+path("M54 86 L88 86","no",2.6,"5 4")+cross([96,86])+txt(110,144,"moped or car ahead: can't overtake","w s"),"Round sign with plate");
+  const c=svg(220,156,road(`<line x1="0" y1="106" x2="220" y2="106" class="v-dash"/><line x1="0" y1="58" x2="220" y2="58" class="v-wl"/><line x1="0" y1="154" x2="220" y2="154" class="v-wl"/>`)+sg(6,4,.6)+txt(62,30,"+","","middle")+plateJ(72,14)+
+    car(120,80,24,12,"paint")+car(40,130,24,12,"acc")+arrow(54,130,200,130,"go",2.6),"Passing in the next lane");
+  return panels([
+    [a,"Sign alone, or a yellow line","Overtaking while staying on your side: allowed. Moving into the right side: not allowed."],
+    [b,"Sign + 「追越し禁止」 plate","No overtaking at all, even on your own side. Overtaking a bicycle is not covered."],
+    [c,"Already in the next lane","Driving past in your own lane is passing, not overtaking, so it is allowed."]
+  ]);
+};
+
+/* ---------- driver hand signals ---------- */
+V.handsig=()=>{
+  const base=`<rect width="170" height="110" class="v-bg"/><rect x="18" y="44" width="104" height="46" rx="8" class="f-mut"/><path d="M30 44 L40 16 H100 L110 44 Z" class="f-mut"/><path d="M38 41 L45 21 H95 L102 41 Z" class="f-surf"/><rect x="26" y="56" width="16" height="8" rx="2" class="f-no"/><rect x="98" y="56" width="16" height="8" rx="2" class="f-no"/><rect x="26" y="88" width="18" height="12" rx="3" class="f-ink"/><rect x="96" y="88" width="18" height="12" rx="3" class="f-ink"/><circle cx="84" cy="30" r="7" class="f-ink"/>`;
+  const arm=(d)=>path(d,"ink",5);
+  const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" class="f-ink"/>`;
+  const p=(inner,label)=>svg(170,110,base+inner,label);
+  return panels([
+    [p(arm("M100 34 L104 34 L150 34")+hand(152,34),"Right"),"Right turn or move right","Right arm straight out, level."],
+    [p(arm("M100 34 L132 34 L132 6")+hand(132,5),"Left"),"Left turn or move left","Right arm out, forearm bent straight up. (Or left arm straight out to the left.)"],
+    [p(arm("M100 34 L104 34 L142 66")+hand(144,68),"Slow"),"Slowing down or stopping","Arm out, pointing diagonally down."],
+    [p(arm("M100 34 L104 34 L142 66")+hand(144,68)+path("M150 52 l8 8 M158 60 l-1 -6 M158 60 l-6 -1 M150 78 l8 -8 M158 70 l-6 1 M158 70 l-1 6","amb",2),"Reverse"),"Reversing","Arm out diagonally down, palm facing back, moving back and forth."]
+  ]);
+};
+
+/* ---------- markings ---------- */
+V.markings=()=>{
+  const road=`<rect width="220" height="100" class="v-bg"/><rect y="10" width="220" height="80" class="v-rd"/>`;
+  const center=(line,ok)=>svg(220,100,road+line+car(30,30,26,12,"acc")+car(120,30,26,12,"paint")+
+      (ok?path("M46 30 C 70 30 76 68 100 68 L140 68 C 164 68 170 30 194 30","go",2.6,"5 4")+head(200,30,0,"go")
+         :path("M46 30 C 66 30 72 44 82 50","no",2.6,"5 4")+cross([90,52])),"center line");
+  const lanes=(kind)=>{let s=road+`<line x1="0" y1="12" x2="220" y2="12" class="v-wl"/><line x1="0" y1="88" x2="220" y2="88" class="v-wl"/>`;
+    if(kind==="w") s+=`<line x1="0" y1="50" x2="220" y2="50" class="v-dash" stroke-width="2.5"/>`+car(40,69,26,12,"acc")+path("M56 69 C 90 69 100 31 140 31","go",2.6,"5 4")+head(150,31,0,"go");
+    if(kind==="y") s+=`<line x1="0" y1="50" x2="220" y2="50" class="v-yl"/>`+car(40,69,26,12,"acc")+path("M56 69 C 76 69 84 60 92 54","no",2.6,"5 4")+cross([100,52]);
+    if(kind==="yw") s+=`<line x1="0" y1="47" x2="220" y2="47" class="v-yl"/><line x1="0" y1="53" x2="220" y2="53" class="v-dash" stroke-width="2.2"/>`+
+      car(30,70,24,12,"acc")+path("M44 70 C 74 70 82 31 112 31","go",2.6,"5 4")+head(120,31,0,"go")+
+      car(140,30,24,12,"acc")+path("M154 30 C 168 30 176 38 182 44","no",2.6,"5 4")+cross([190,47]);
+    return svg(220,100,s,"lane lines");};
+  const curb=svg(220,100,`<rect width="220" height="100" class="v-bg"/><rect y="0" width="220" height="26" class="v-sw"/><rect y="26" width="220" height="74" class="v-rd"/>`+
+      `<line x1="0" y1="30" x2="104" y2="30" class="v-yl" stroke-width="4"/><line x1="116" y1="30" x2="220" y2="30" class="v-ydash"/>`+
+      txt(52,18,"sidewalk","m s")+txt(166,18,"sidewalk","m s")+txt(52,62,"Solid yellow","w")+txt(52,78,"no stopping/parking","w s")+txt(166,62,"Dashed yellow","w")+txt(166,78,"no parking","w s"),"curb lines");
+  const strip=(x,kind,lab)=>{let s=`<rect x="${x}" y="0" width="72" height="18" class="v-bg"/><rect x="${x}" y="18" width="72" height="30" class="v-sw"/><rect x="${x}" y="48" width="72" height="52" class="v-rd"/>`;
+    if(kind===1) s+=`<line x1="${x}" y1="48" x2="${x+72}" y2="48" class="v-wl" stroke-width="2.6"/>`;
+    if(kind===2) s+=`<line x1="${x}" y1="50" x2="${x+72}" y2="50" class="v-wl" stroke-width="2.4"/><line x1="${x}" y1="45" x2="${x+72}" y2="45" class="v-dash" stroke-width="2.2"/>`;
+    if(kind===3) s+=`<line x1="${x}" y1="50" x2="${x+72}" y2="50" class="v-wl" stroke-width="2.4"/><line x1="${x}" y1="45" x2="${x+72}" y2="45" class="v-wl" stroke-width="2.4"/>`;
+    s+=`<circle cx="${x+20}" cy="31" r="4" class="f-ink"/>`+txt(x+36,70,lab[0],"w s")+txt(x+36,84,lab[1],"w s");
+    return s;};
+  const strips=svg(220,100,strip(0,1,["1 line","park if wide"])+strip(74,2,["line + dash","no stop/park"])+strip(148,3,["2 lines","walkers only"])+`<line x1="73" y1="0" x2="73" y2="100" class="s-mut" stroke-width="2"/><line x1="147" y1="0" x2="147" y2="100" class="s-mut" stroke-width="2"/>`,"roadside strips");
+  const other=(()=>{let s=`<rect width="220" height="100" class="v-bg"/>`;
+    // diamond + crosswalk
+    s+=`<rect x="0" y="0" width="52" height="78" class="v-rd"/><polygon points="26,50 32,58 26,66 20,58" class="v-wl" stroke-width="1.8" fill="none"/>`;
+    for(let i=0;i<5;i++) s+=`<rect x="${4+i*10}" y="10" width="5" height="22" class="f-paint"/>`;
+    // channel
+    s+=`<rect x="56" y="0" width="52" height="78" class="v-rd"/><polygon points="62,70 102,70 82,10" class="v-wl" stroke-width="1.8" fill="none"/>`;
+    for(let i=0;i<5;i++) s+=`<line x1="${70+i*6}" y1="68" x2="${78+i*6}" y2="${52-i*7}" class="v-wl" stroke-width="1.4"/>`;
+    // yellow no-entry
+    s+=`<rect x="112" y="0" width="52" height="78" class="v-rd"/><rect x="120" y="12" width="36" height="54" class="v-yl" fill="none"/>`;
+    for(let i=0;i<5;i++) s+=`<line x1="120" y1="${24+i*11}" x2="156" y2="${12+i*11}" class="v-yl" stroke-width="1.8"/>`;
+    // stop box
+    s+=`<rect x="168" y="0" width="52" height="78" class="v-rd"/><rect x="174" y="12" width="40" height="54" class="v-wl" fill="none"/><line x1="174" y1="12" x2="214" y2="66" class="v-wl"/><line x1="214" y1="12" x2="174" y2="66" class="v-wl"/>`;
+    s+=txt(26,92,"◇ ahead","s")+txt(82,92,"channel","s")+txt(138,92,"no entry","s")+txt(194,92,"keep clear","s");
+    return svg(220,100,s,"other markings");})();
+  return panels([
+    [center(`<line x1="0" y1="50" x2="220" y2="50" class="v-dash" stroke-width="2.5"/>`,true),"White dashed center line","May cross to overtake if safe and your side is under 6 m wide."],
+    [center(`<line x1="0" y1="50" x2="220" y2="50" class="v-yl" stroke-width="3"/>`,false),"Yellow center line","Don't move into the right side."],
+    [lanes("w"),"White dashed lane line","You may change lanes."],
+    [lanes("y"),"Yellow lane line","No lane changes across it."],
+    [lanes("yw"),"Yellow + white dashed","Change only from the dashed side."],
+    [curb,"Curb lines","Solid: no stopping or parking. Dashed: no parking."],
+    [strips,"Roadside strips","Count the lines to know if you may park."],
+    [other,"Other markings","Diamond, channelising zone, yellow no-entry zone, stop-prohibited box."]
+  ]);
+};
+
+/* ---------- priority ---------- */
+V.priority=()=>{
+  const a=svg(220,220,junction(220,220,110,110,64)+`<line x1="104" y1="104" x2="116" y2="116" class="s-mut" stroke-width="1.5"/><line x1="116" y1="104" x2="104" y2="116" class="s-mut" stroke-width="1.5"/>`+
+    car(100,190,12,20,"no")+path("M100 176 L100 140 Q107 108 140 96 L204 96","no",3)+head(212,96,0,"no")+
+    car(126,24,12,20,"go")+arrow(126,38,126,206,"go",3)+pill(54,206,"GIVES WAY","no")+pill(170,24,"GOES FIRST","go"),"Right turn gives way");
+  const b=svg(220,220,junction(220,220,110,110,64)+
+    car(94,192,12,20,"no")+arrow(94,178,94,34,"no",3)+car(22,94,20,12,"go")+arrow(36,94,206,94,"go",3)+
+    pill(154,196,"GIVES WAY","no")+pill(46,66,"FROM LEFT: FIRST","go"),"Vehicle from the left goes first");
+  const c=svg(220,220,`<rect width="220" height="220" class="v-bg"/><rect x="0" y="74" width="220" height="72" class="v-rd"/><rect x="92" y="146" width="36" height="74" class="v-rd"/><rect x="92" y="0" width="36" height="74" class="v-rd"/>`+
+    `<line x1="0" y1="110" x2="220" y2="110" class="v-wl" stroke-width="2.5"/><line x1="86" y1="146" x2="134" y2="146" class="v-wl" stroke-width="2.5"/>`+
+    car(200,128,20,12,"go")+arrow(186,128,16,128,"go",3)+car(101,196,10,18,"no")+
+    pill(110,56,"PRIORITY / WIDER ROAD FIRST","go")+pill(52,200,"GIVE WAY","no"),"Priority road goes first");
+  return panels([
+    [a,"Turning right","Give way to oncoming traffic going straight or left, and pass just inside the center (×)."],
+    [b,"Equal roads, no signals","The vehicle coming from your left goes first."],
+    [c,"Priority or clearly wider road","Its traffic goes first. The center line runs straight through the junction."]
+  ]);
+};
+
+/* ---------- turns ---------- */
+V.turns=()=>{
+  const L=svg(220,220,junction(220,220,110,110,64)+car(86,198,12,20,"acc")+path("M86 186 L86 152 Q86 136 70 136 L14 136","acc",3)+head(8,136,180,"acc")+
+    `<circle cx="70" cy="178" r="5" class="f-amb"/>`+txt(40,182,"bike","s m"),"Left turn");
+  const R=svg(220,220,junction(220,220,110,110,64)+`<line x1="104" y1="104" x2="116" y2="116" class="s-mut" stroke-width="1.5"/><line x1="116" y1="104" x2="104" y2="116" class="s-mut" stroke-width="1.5"/>`+
+    car(102,198,12,20,"acc")+path("M102 186 L102 140 Q108 108 140 96 L204 96","acc",3)+head(212,96,0,"acc"),"Right turn");
+  const O=svg(220,220,`<rect width="220" height="220" class="v-bg"/><rect x="78" y="0" width="64" height="220" class="v-rd"/><rect x="0" y="78" width="220" height="64" class="v-rd"/><line x1="0" y1="110" x2="74" y2="110" class="v-dash"/><line x1="146" y1="110" x2="220" y2="110" class="v-dash"/>`+
+    arrow(92,214,92,170,"mut",2)+arrow(128,214,128,170,"mut",2)+txt(110,160,"one-way","w s")+
+    car(134,196,12,20,"acc")+path("M134 184 L134 118 Q134 94 158 94 L204 94","acc",3)+head(212,94,0,"acc"),"Right turn from a one-way road");
+  const W=svg(220,220,`<rect width="220" height="220" class="v-bg"/><rect x="60" y="60" width="160" height="160" class="v-rd"/><rect x="0" y="60" width="60" height="80" class="v-rd"/><rect x="0" y="140" width="60" height="80" class="v-sw"/>`+
+    `<polygon points="60,140 74,140 64,128 60,128" class="zone-no"/><path d="M60 140 L76 140 Q74 126 58 124 L60 140 Z" class="zone-no"/>`+
+    path("M92 214 L92 150 Q92 112 56 112 L4 112","acc",2.6,"6 4")+path("M92 214 L92 168 Q86 130 50 120 L4 116","no",2.6)+
+    `<rect x="84" y="176" width="16" height="34" rx="3" class="f-mut"/>`+`<circle cx="66" cy="152" r="4" class="f-amb"/><circle cx="66" cy="164" r="4" class="f-amb"/>`+
+    txt(150,140,"dashed: front wheels","w s")+txt(150,156,"red: rear wheels cut inside","w s")+txt(30,200,"curb","s m"),"Inner wheel difference");
+  return panels([
+    [L,"Left turn","Move to the left edge first, turn slowly along it."],
+    [R,"Right turn, two-way road","Move near the center line, turn slowly just inside the center (×)."],
+    [O,"Right turn from a one-way road","Move to the right edge first."],
+    [W,"Inner wheel difference","The rear wheels cut the corner. Cyclists on your left can be caught."]
+  ]);
+};
+
+/* ---------- roundabout ---------- */
+V.roundabout=()=>{
+  const c=130,r=58;let s=`<rect width="260" height="260" class="v-bg"/><rect x="104" y="0" width="52" height="260" class="v-rd"/><rect x="0" y="104" width="260" height="52" class="v-rd"/><circle cx="${c}" cy="${c}" r="80" class="v-rd"/><circle cx="${c}" cy="${c}" r="36" class="v-bg"/><circle cx="${c}" cy="${c}" r="36" class="v-wl" stroke-width="2"/>`;
+  [[200,250],[290,340],[20,70],[110,160]].forEach(([a1,a2])=>{const R=70,p=d=>[c+R*Math.cos(d*Math.PI/180),c+R*Math.sin(d*Math.PI/180)];const [x1,y1]=p(a1),[x2,y2]=p(a2);
+    s+=path(`M${f1(x1)} ${f1(y1)} A${R} ${R} 0 0 1 ${f1(x2)} ${f1(y2)}`,"mut",2)+head(x2,y2,a2+90,"mut");});
+  s+=car(117,240,12,20,"acc")+path(`M117 228 L117 186.5 A${r} ${r} 0 1 1 186.5 117 L240 117`,"acc",2.8,"6 4")+head(250,117,0,"acc");
+  const sx=c+r*Math.cos(285*Math.PI/180),sy=c+r*Math.sin(285*Math.PI/180);
+  s+=`<circle cx="${f1(sx)}" cy="${f1(sy)}" r="6" class="f-amb"/>`+`<line x1="${f1(sx+5)}" y1="${f1(sy-4)}" x2="196" y2="34" class="s-amb" stroke-width="1.5"/>`+pill(206,26,"SIGNAL LEFT HERE","amb");
+  s+=pill(56,236,"GIVE WAY TO RING","no")+txt(c,c+4,"clockwise","s m");
+  return `<div class="panels"><div class="panel">${svg(260,260,s,"Roundabout")}<p><b>${tr("Taking the third exit")}</b>${tr("Enter slowly giving way to the ring, go clockwise, and signal left after passing the exit before yours.")}</p></div></div>`;
+};
+
+/* ---------- emergency ---------- */
+V.emergency=()=>{
+  let s=junction(300,210,150,90,52);
+  s+=`<rect x="34" y="70" width="30" height="14" rx="3" class="f-surf" stroke="var(--stop)" stroke-width="2"/><path d="M49 73v8M45 77h8" class="s-no" stroke-width="2.4"/>`+arrow(70,77,270,77,"no",3);
+  s+=car(130,150,12,20,"acc")+path("M138 204 L138 178 Q138 164 130 162","acc",2,"4 3")+txt(232,160,"Keep out of the","s","middle")+txt(232,174,"intersection, pull","s")+txt(232,188,"left and stop","s");
+  return `<div class="panels"><div class="panel">${svg(300,210,s,"Emergency vehicle")}<p><b>${tr("Near an intersection")}</b>${tr("Stop on the left before the intersection. Elsewhere, pull left and give way.")}</p></div></div>`;
+};
+
+/* ---------- overtake ---------- */
+V.overtake=()=>{
+  let s=`<rect width="680" height="150" class="v-bg"/><rect x="380" y="0" width="50" height="150" class="v-rd"/><rect x="0" y="55" width="680" height="50" class="v-rd"/><line x1="0" y1="80" x2="380" y2="80" class="v-dash"/><line x1="430" y1="80" x2="680" y2="80" class="v-dash"/>`;
+  for(let y=58;y<=98;y+=9) s+=`<rect x="160" y="${y}" width="20" height="5" class="f-paint"/>`;
+  s+=`<rect x="589" y="40" width="4" height="80" class="f-ink"/><rect x="603" y="40" width="4" height="80" class="f-ink"/>`;
+  [[70,"No overtaking or passing"],[290,"No overtaking*"],[499,"No overtaking"]].forEach(([x,t])=>{s+=`<rect x="${x}" y="55" width="90" height="50" class="zone-no"/>`+txt(x+45,40,"30 m","")+txt(x+45,26,t,"s")+`<line x1="${x}" y1="46" x2="${x+90}" y2="46" class="s-no" stroke-width="1.5"/>`;});
+  s+=car(30,67,24,12,"acc")+arrow(44,67,64,67,"acc",2)+txt(170,124,"crosswalk","s m")+txt(405,140,"intersection","w s")+txt(598,134,"railway crossing","s m")+txt(335,124,"*allowed on a priority road","s m");
+  return `<div class="wide">${svg(680,150,s,"No overtaking zones")}</div>`;
+};
+
+/* ---------- expressway ---------- */
+V.expressway=()=>{
+  let s=`<rect width="680" height="170" class="v-bg"/>`;
+  s+=`<path d="M0 0 L40 0 L92 26 L245 26 L292 54 L70 54 L0 22 Z" class="v-rd"/><path d="M388 54 L436 26 L596 26 L650 0 L680 0 L680 24 L644 54 Z" class="v-rd"/>`;
+  s+=`<rect x="292" y="40" width="96" height="14" class="v-sw"/><rect x="0" y="54" width="680" height="60" class="v-rd"/><rect x="0" y="114" width="680" height="10" class="v-sw"/>`;
+  s+=`<line x1="0" y1="54" x2="70" y2="54" class="v-wl"/><line x1="92" y1="54" x2="282" y2="54" class="v-dash" stroke-width="3"/><line x1="292" y1="54" x2="388" y2="54" class="v-wl"/><line x1="436" y1="54" x2="640" y2="54" class="v-dash" stroke-width="3"/><line x1="644" y1="54" x2="680" y2="54" class="v-wl"/>`;
+  s+=`<line x1="0" y1="84" x2="680" y2="84" class="v-dash"/><line x1="0" y1="114" x2="680" y2="114" class="v-wl"/>`;
+  s+=car(190,40,24,12,"acc")+path("M204 40 Q250 40 276 66","acc",2.6)+head(282,72,50,"acc")+car(330,69,24,12,"paint")+car(520,99,24,12,"paint")+arrow(536,99,566,99,"mut",2);
+  s+=car(560,40,24,12,"acc")+path("M500 69 Q530 69 546 46","acc",2,"4 3");
+  s+=txt(168,16,"Acceleration lane: speed up, then merge","s")+txt(540,14,"Deceleration lane: slow down here","s")+txt(340,36,"shoulder: emergencies only","s m");
+  s+=txt(130,73,"Driving lane (left)","w s")+txt(130,103,"Overtaking lane: overtake, then return","w s")+txt(340,143,"Main-lane traffic has priority over merging cars","s")+txt(620,140,"median","s m");
+  return `<div class="wide">${svg(680,170,s,"Expressway layout")}</div>`;
+};
+
+/* ---------- beginner mark ---------- */
+V.mark=()=>`<div class="sign" style="grid-template-columns:64px minmax(0,1fr);max-width:520px">${svg(80,80,`<polygon points="10,8 40,28 40,76 10,56" fill="#f6c700"/><polygon points="70,8 40,28 40,76 70,56" fill="#00a040"/>`,"Beginner mark")}<p><b>${tr("Beginner mark")}</b>${tr("Yellow left, green right. Display front and rear for 1 year after getting an ordinary licence. Never cut in front of or squeeze a car showing it.")}</p></div>`;
+
+/* ---------- distances (bars) ---------- */
+V.distances=()=>{
+  const rows=[["Intersection (from its edges)",5,"sp"],["Corner of the road",5,"sp"],["Crosswalk / bicycle crossing (each side)",5,"sp"],["Safety zone (left side, each end)",10,"sp"],["Bus or tram stop sign (while running)",10,"sp"],["Railway crossing (each side)",10,"sp"],
+    ["Fire hydrant / fire-water intake",5,"pk"],["Fire equipment store / fire-water tank",5,"pk"],["Road works (from the edge)",5,"pk"],["Garage or car-park entrance",3,"pk"],["Fire alarm box",1,"pk"]];
+  return `<div class="legend"><span><i style="background:var(--stop)"></i>${tr("No stopping or parking")}</span><span><i style="background:var(--accent)"></i>${tr("No parking")}</span></div><div class="bars">`+
+    rows.map(([l,m,c])=>`<div class="brow"><span>${tr(l)}</span><span class="track"><span class="fill ${c}" style="width:${m*10}%">${m} m</span></span></div>`).join("")+
+    `</div><div class="scale"><span></span><div><span>0</span><span>5 m</span><span>10 m</span></div></div>`;
+};
+
+/* ---------- stopping distance ---------- */
+V.stopping=()=>{
+  const sp=[20,40,60,80,100],max=90;
+  const rows=sp.map(v=>{const re=v/3.6*1,br=Math.pow(v/3.6,2)/(2*9.8*0.7),t=re+br;
+    return `<div class="srow"><span class="num">${v} km/h</span><span class="stack" style="width:${(t/max*100).toFixed(1)}%"><span class="re" style="width:${(re/t*100).toFixed(1)}%">${re>=10?Math.round(re):""}</span><span class="br" style="width:${(br/t*100).toFixed(1)}%">${br>=10?Math.round(br):""}</span></span><span class="tot">${Math.round(t)} m</span></div>`;}).join("");
+  return `<div class="legend"><span><i style="background:var(--amber)"></i>${tr("Reaction distance (1 s)")}</span><span><i style="background:var(--stop)"></i>${tr("Braking distance")}</span></div><div class="bars">${rows}</div><figcaption>${tr("Illustrative figures for a dry road and good tyres. From 40 to 80 km/h the braking part goes from about 9 m to 36 m: double the speed, four times the distance. Wet roads and worn tyres can roughly double the total.")}</figcaption>`;
+};
+
+document.querySelectorAll("[data-viz]").forEach(el=>{const f=V[el.dataset.viz];if(f)el.insertAdjacentHTML("beforeend",f());});
+
+/* ---------- rules, counts, studied ---------- */
+document.querySelectorAll("ul.rules>li, ol.rules>li, table.rt tbody tr, .callout").forEach(e=>e.classList.add("r"));
+const KEY="gaimen-rulebook-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){st={};}
+const saveSt=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const secs=[...document.querySelectorAll(".sec")];
+const toc=document.getElementById("tocList");
+secs.forEach(s=>{
+  const n=s.querySelectorAll(".r").length,ex=s.querySelectorAll("li.ex").length,tp=s.querySelectorAll(".callout.trap").length;
+  const h2=s.querySelector("h2"),hd=document.createElement("div"),left=document.createElement("div");
+  hd.className="sec-h";h2.replaceWith(hd);
+  left.innerHTML=`<p class="meta">${tr(n===1?"{n} rule":"{n} rules",{n})}${ex?" · "+tr(ex===1?"{n} exception":"{n} exceptions",{n:ex}):""}${tp?" · "+tr(tp===1?"{n} trap":"{n} traps",{n:tp}):""}</p>`;
+  left.appendChild(h2);hd.appendChild(left);
+  hd.insertAdjacentHTML("beforeend",`<label class="studied" for="st-${s.id}"><input type="checkbox" id="st-${s.id}"${st[s.id]?" checked":""}> ${tr("Studied")}</label>`);
+  toc.insertAdjacentHTML("beforeend",`<li><a href="#${s.id}" data-id="${s.id}"><span class="ck"></span><span>${s.dataset.short}</span><span class="n">${n}</span></a></li>`);
+});
+const total=document.querySelectorAll(".r").length,exc=document.querySelectorAll("li.ex").length,figs=document.querySelectorAll(".viz").length;
+document.getElementById("stat").innerHTML=tr("<b>{rules}</b> rules · <b>{ex}</b> exceptions · <b>{figs}</b> diagrams",{rules:total,ex:exc,figs});
+document.getElementById("tocCount").textContent=tr("{n} sections",{n:secs.length});
+function refresh(){let d=0;secs.forEach(s=>{const on=!!st[s.id];if(on)d++;const a=toc.querySelector(`[data-id="${s.id}"]`);a.classList.toggle("done",on);});
+  document.getElementById("studiedTxt").innerHTML=tr("<b>{d}</b> of {n} sections studied",{d,n:secs.length});document.getElementById("bar").style.width=(d/secs.length*100)+"%";}
+document.querySelectorAll(".studied input").forEach(i=>i.addEventListener("change",()=>{st[i.id.slice(3)]=i.checked;saveSt();refresh();}));
+refresh();
+
+/* ---------- contents on small screens ---------- */
+const tocEl=document.getElementById("toc"),mq=window.matchMedia("(max-width:920px)");
+const syncToc=()=>{tocEl.open=!mq.matches;};syncToc();
+if(mq.addEventListener) mq.addEventListener("change",syncToc); else if(mq.addListener) mq.addListener(syncToc);
+toc.addEventListener("click",e=>{if(e.target.closest("a")&&mq.matches) tocEl.open=false;});
+
+/* ---------- scroll spy ---------- */
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){toc.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.id));}});},{rootMargin:"-30% 0px -60% 0px"});
+  secs.forEach(s=>io.observe(s));
+}
+const back=document.getElementById("back");
+window.addEventListener("scroll",()=>{back.hidden=window.scrollY<900;},{passive:true});
+back.addEventListener("click",()=>window.scrollTo({top:0}));
+
+/* ---------- open at a linked section ---------- */
+const jump=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:"instant",block:"start"});};
+window.addEventListener("hashchange",jump);setTimeout(jump,60);
+
+/* ---------- search ---------- */
+const q=document.getElementById("q"),clear=document.getElementById("clear"),hits=document.getElementById("hits");
+const items=[...document.querySelectorAll(".r")],groups=[...document.querySelectorAll(".grp, .traps")],extras=[...document.querySelectorAll(".viz, .intro")];
+function run(){
+  const v=q.value.trim().toLowerCase();clear.hidden=!v;
+  if(!v){items.forEach(i=>i.hidden=false);groups.forEach(g=>g.hidden=false);secs.forEach(s=>s.hidden=false);extras.forEach(x=>x.hidden=false);hits.textContent="";return;}
+  const terms=v.split(/\s+/);let n=0;
+  items.forEach(i=>{const t=i.textContent.toLowerCase(),m=terms.every(w=>t.includes(w));i.hidden=!m;if(m)n++;});
+  extras.forEach(x=>x.hidden=true);
+  groups.forEach(g=>g.hidden=!g.querySelector(".r:not([hidden])"));
+  secs.forEach(s=>s.hidden=!s.querySelector(".r:not([hidden])"));
+  hits.textContent=n?tr(n===1?"{n} matching rule. Clear the search to see diagrams again.":"{n} matching rules. Clear the search to see diagrams again.",{n}):tr("No rules match. Try a shorter word, such as \"cross\" or \"10 m\".");
+}
+q.addEventListener("input",run);
+clear.addEventListener("click",()=>{q.value="";run();q.focus();});
+
+/* ---------- theme switch (Auto / Light / Dark) ---------- */
+const TKEY="gaimen-theme",root=document.documentElement,tBtns=[...document.querySelectorAll("[data-theme-set]")];
+const metaTheme=[...document.querySelectorAll('meta[name="theme-color"]')];
+function applyTheme(t){
+  if(t==="light"||t==="dark") root.setAttribute("data-theme",t); else root.removeAttribute("data-theme");
+  tBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===(t||"system"))));
+  const dark=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  metaTheme.forEach(m=>{m.removeAttribute("media");m.content=dark?"#123166":"#17418a";});
+}
+let saved="system";try{saved=localStorage.getItem(TKEY)||"system";}catch(e){}
+applyTheme(saved);
+tBtns.forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.themeSet;try{if(t==="system")localStorage.removeItem(TKEY);else localStorage.setItem(TKEY,t);}catch(e){}saved=t;applyTheme(t);}));
+const dmq=window.matchMedia("(prefers-color-scheme: dark)");
+const onSys=()=>{if(saved==="system")applyTheme("system");};
+if(dmq.addEventListener) dmq.addEventListener("change",onSys); else if(dmq.addListener) dmq.addListener(onSys);
+})();
