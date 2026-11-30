@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a1sh-4.github.io/gaimen-kirikae-rulebook/sitemap.xml
