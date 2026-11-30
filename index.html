@@ -265,6 +265,12 @@ td.lk{color:var(--muted);font-size:.9rem;min-width:10rem}
 .theme button:hover{color:var(--band-ink)}
 .theme button[aria-pressed="true"]{background:var(--band-ink);color:var(--band)}
 @media (max-width:420px){.theme button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.theme button{padding:7px 9px}}
+.updated{margin:-8px 0 0;font-size:.88rem;color:var(--band-muted)}
+.updated time{color:var(--band-ink);font-family:var(--f-mono);font-weight:700}
+.luck{margin:40px 0 8px;padding:24px 22px;border-radius:14px;background:var(--go-soft);border:1.5px solid var(--go);display:grid;gap:8px;max-width:82ch}
+.luck p{margin:0}
+.luck-big{font-family:var(--f-display);font-weight:900;font-size:clamp(1.3rem,3.2vw,1.7rem);color:var(--go);line-height:1.2}
+.luck-ja{font-weight:700;color:var(--muted)}
 .foot{border-top:1px solid var(--line);background:var(--surface)}
 .foot-in{max-width:1440px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) calc(72px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px;font-size:.9rem;color:var(--muted)}
 .foot-in p{margin:0;max-width:82ch}
@@ -286,7 +292,8 @@ td.lk{color:var(--muted);font-size:.9rem;min-width:10rem}
       </div>
     </div>
     <p class="kicker">外免切替 · Japan foreign driving licence conversion · knowledge test study guide</p>
-    <p class="lede">Every rule the licence-conversion knowledge test draws on, sorted by topic, with the exceptions and the true/false traps marked. Free to use, no sign-up. Up to date for November 2026.</p>
+    <p class="lede">Every rule the licence-conversion knowledge test draws on, sorted by topic, with the exceptions and the true/false traps marked. Free to use, no sign-up.</p>
+    <p class="updated">Last updated: <time datetime="2026-11-30">30 November 2026</time></p>
     <div class="tools">
       <label class="search" for="q">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1389,6 +1396,11 @@ td.lk{color:var(--muted);font-size:.9rem;min-width:10rem}
     </tbody></table></div>
   </div>
 </section>
+    <aside class="luck" aria-label="Good luck">
+      <p class="luck-big">All the best for your study and your exam! 🍀</p>
+      <p>Take it one section at a time, review the exam traps, and practise until the rules feel natural. You can do this. We hope you pass on your first try and enjoy safe driving in Japan.</p>
+      <p class="luck-ja" lang="ja">合格をお祈りしています。安全運転で！</p>
+    </aside>
   </main>
 </div>
 <footer class="foot">
@@ -1396,7 +1408,7 @@ td.lk{color:var(--muted);font-size:.9rem;min-width:10rem}
     <p><strong>Free for anyone to use for study.</strong> No account, no ads, no analytics. Your "Studied" ticks and theme choice stay in your own browser.</p>
     <p>This is an unofficial study guide. It is not made by, or connected to, the National Police Agency, any prefectural police or any driving licence centre. Rules change, so check the official sources and your licence centre before your test.</p>
     <p>Found a mistake or an out-of-date rule? <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">Report it on GitHub</a>.</p>
-    <p>Last updated 30 November 2026.</p>
+    <p>Last updated: <time datetime="2026-11-30">30 November 2026</time>. Good luck with your test!</p>
   </div>
 </footer>
 <button class="back" id="back" type="button" hidden>↑ Top</button>
