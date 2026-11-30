@@ -63,3 +63,12 @@ python tools/build_langs.py
 
 - Keep temporary files in a private folder (for example `scratch/<code>/`). A shared folder lets one translator's helper script overwrite another's.
 - Run `tools/build_langs.py` only once, after everyone has finished: it rewrites every published page.
+
+## 6. The mock test
+
+Each language also gets `<code>/mock-test/index.html` and `<code>/mock-test/questions.js`.
+
+- Page: copy `mock-test/index.html`. Change `lang`/`dir`/`data-lang-label` on `<html>`, the canonical and `og:url` (`.../<code>/mock-test/`), and `og:locale`. Translate the title, the meta and social descriptions, the JSON-LD text (set `inLanguage`), and every visible text and `aria-label`. Add the `mt-note` line after `<p class="updated">`, with its English link pointing to `../../mock-test/`. Paths gain one more `../` (`../../assets/...`, `../../favicon.svg`). Add `<script src="../i18n.js"></script>` just before `<script src="questions.js"></script>`. Leave the marker blocks alone.
+- Questions: copy `mock-test/questions.js`. Translate the `topics` values, then the statement (4th item) and explanation (5th item) of every row. Never change the id, topic key, answer or "new" flag, and never reorder rows. A question must stay exactly as true or as false as the English: keep every number, every exception and every absolute word ("always", "never", "only").
+- Interface text: add every key in `tools/i18n-keys-mock.json` to `<code>/i18n.js`.
+- Check: `python tools/check_mock.py <code>`.

@@ -444,3 +444,11 @@ html.filtering .start,html.filtering .sec-next,html.filtering .luck{display:none
 @media (min-width:921px){.toc{top:calc(env(safe-area-inset-top,0px) + 70px);max-height:calc(100vh - 82px)}}
 .brand h1{font-size:clamp(1.5rem,6.6vw,2.7rem)}
 :lang(ja) h1,:lang(zh-Hans) h1,:lang(ko) h1,:lang(ja) h2,:lang(zh-Hans) h2,:lang(ko) h2{word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+
+/* Rulebook / Mock test links in the header */
+.navlinks{display:flex;flex-wrap:wrap;gap:10px}
+.navlinks a{min-height:40px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--band-line);color:var(--band-ink);text-decoration:none;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.08)}
+.navlinks a:hover{background:rgba(255,255,255,.18)}
+.navlinks a[aria-current="page"]{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
+.navlinks svg{flex:none}
+@media print{.navlinks{display:none!important}}
