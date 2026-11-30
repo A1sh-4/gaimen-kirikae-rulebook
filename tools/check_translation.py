@@ -31,12 +31,12 @@ anchors = lambda s: sorted(re.findall(r'href="(#[^"]*)"', s))
 if anchors(en) != anchors(tx):
     errors.append("in-page #links differ")
 
-for must in ['href="../assets/style.css"', '<script src="i18n.js"></script>', 'src="../assets/app.js"', 'href="../favicon.svg"',
+for must in ['href="../assets/style.css', '<script src="i18n.js', 'src="../assets/app.js', 'href="../favicon.svg"',
              f'lang="{lang["hreflang"]}"', f'dir="{lang["dir"]}"', "data-lang-label=", "<!-- alternates -->", "<!-- langmenu -->", 'class="mt-note"',
              f'rel="canonical" href="https://a1sh-4.github.io/gaimen-kirikae-rulebook/{code}/"']:
     if must not in tx:
         errors.append(f"missing: {must}")
-if tx.index('<script src="i18n.js"></script>') > tx.index('src="../assets/app.js"'):
+if tx.index('<script src="i18n.js') > tx.index('src="../assets/app.js'):
     errors.append("i18n.js must load before app.js")
 
 m = re.search(r'application/ld\+json">(.*?)</script>', tx, re.S)

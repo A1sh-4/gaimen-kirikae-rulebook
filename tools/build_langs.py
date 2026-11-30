@@ -8,7 +8,7 @@ For every published page this rewrites:
   <!-- alternates -->...<!-- /alternates -->  hreflang links in <head>
   <!-- langmenu -->...<!-- /langmenu -->      the language menu in the header
 """
-import json, re, datetime, pathlib, html
+import json, re, datetime, pathlib, html, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://a1sh-4.github.io/gaimen-kirikae-rulebook/"
@@ -42,9 +42,22 @@ def langmenu(cur, label):
     return ('<!-- langmenu --><details class="lang"><summary aria-label="' + html.escape(label) + '">' + GLOBE +
             f'<span>{html.escape(curname)}</span></summary><ul>' + "".join(items) + '</ul></details><!-- /langmenu -->')
 
+# Cache-busting: stamp asset URLs with a short hash of their contents, so visitors get updates at once.
+def stamp(name):
+    return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
+VERS = {n: stamp(n) for n in ("assets/style.css", "assets/app.js")}
+
+def with_versions(s):
+    for n, v in VERS.items():
+        s = re.sub(r'(["/])' + re.escape(n) + r'(\?v=[0-9a-f]+)?"', lambda m: f'{m.group(1)}{n}?v={v}"', s)
+    s = re.sub(r'<script src="i18n\.js(\?v=[0-9a-f]+)?"></script>', lambda m: '<script src="i18n.js?v=' + I18NV + '"></script>', s)
+    return s
+
 for l in published:
     p = page_path(l["code"])
     s = p.read_text(encoding="utf-8")
+    I18NV = stamp(f'{l["code"]}/i18n.js') if l["code"] != "en" else ""
+    s = with_versions(s)
     m = re.search(r'data-lang-label="([^"]*)"', s)
     label = m.group(1) if m else "Language"
     s, n1 = re.subn(r"<!-- alternates -->.*?<!-- /alternates -->", lambda _: alternates(), s, flags=re.S)

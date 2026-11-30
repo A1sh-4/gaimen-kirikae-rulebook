@@ -37,7 +37,7 @@ window.I18N = {
 };
 ```
 
-Translate every key in `tools/i18n-keys.json`. These are the diagram labels and script messages.
+Translate every key in `tools/i18n-keys.json`. These are the diagram labels and script messages. If you add a diagram to `assets/app.js`, add its new `tr()` strings to that file and to every language's `i18n.js`.
 - Keep `{n}`, `{d}`, `{rules}`, `{ex}`, `{figs}` and `<b>…</b>` exactly as they are.
 - If the language has no singular/plural difference, give both forms the same translation.
 - Short labels drawn on diagrams (all-caps words, `bike`, `curb`, `sidewalk` and so on) must stay short.
@@ -53,5 +53,13 @@ For Japanese, use the legal terms: 徐行, 一時停止, 停車, 駐車, 追越�
 ```
 node --check <code>/i18n.js
 python tools/check_translation.py <code>
+python tools/check_scripts.py <code>
 python tools/build_langs.py
 ```
+
+`check_scripts.py` catches text from another language that slipped into the page.
+
+## 5. When several people or agents translate at once
+
+- Keep temporary files in a private folder (for example `scratch/<code>/`). A shared folder lets one translator's helper script overwrite another's.
+- Run `tools/build_langs.py` only once, after everyone has finished: it rewrites every published page.
