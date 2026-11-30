@@ -45,7 +45,9 @@ def to_root(code, kind):
     depth = rel_dir(code, kind).count("/")
     return "../" * depth
 
-published = {k: [l for l in LANGS if page_path(l["code"], k).exists()] for k in KINDS}
+# Mock-test translations go live only when listed in tools/mock-ready.json (after they pass tools/check_mock.py).
+MOCK_READY = set(json.loads((ROOT / "tools" / "mock-ready.json").read_text(encoding="utf-8")))
+published = {k: [l for l in LANGS if page_path(l["code"], k).exists() and (k != "mock" or l["code"] in MOCK_READY)] for k in KINDS}
 
 def alternates(kind):
     out = [f'<link rel="alternate" hreflang="{l["hreflang"]}" href="{url(l["code"], kind)}">' for l in published[kind]]
@@ -84,8 +86,8 @@ def sitenav(code, kind):
     up = to_root(code, kind)
     book = rel_link(code, kind, code, "rulebook")
     links = [(book, BOOK_ICON + t("Rulebook"), kind == "rulebook")]
-    if page_path(code, "mock").exists() or page_path("en", "mock").exists():
-        mock_code = code if page_path(code, "mock").exists() else "en"
+    if True:
+        mock_code = code if code in MOCK_READY else "en"
         links.append((rel_link(code, kind, mock_code, "mock"), TEST_ICON + t("Mock test"), kind == "mock"))
     a = "".join(f'<a href="{h}"{" aria-current=\"page\"" if cur else ""}>{lab}</a>' for h, lab, cur in links)
     return f'<!-- sitenav --><nav class="navlinks" aria-label="{t("Site")}">{a}</nav><!-- /sitenav -->'
