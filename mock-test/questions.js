@@ -259,7 +259,7 @@ window.QDATA = {
 ["row-23","row",1,"When leaving a roundabout, you signal left as you pass the exit just before the one you will take.","Signal left after passing the exit before yours (on entry if you take the first exit)."],
 ["row-24","row",0,"You must signal right when entering a roundabout.","No signal is needed to enter a roundabout."],
 ["row-25","row",1,"If you will take the first exit of a roundabout, you signal left as you enter.","With no exit to pass first, you signal left on entry."],
-["row-26","row",0,"At an intersection without signals, where neither road is a priority road, a tram has priority even when it comes from your right.","Trams have priority from any direction (unless you are on a priority road)."],
+["row-26","row",0,"At an intersection without signals, where neither road is a priority road, a tram coming from your right must give way to you.","Trams have priority from any direction (unless you are on a priority road)."],
 ["row-27","row",1,"When turning right off the road into a car park, you move toward the center beforehand and turn slowly, just as at an intersection.","Leaving the road follows the same method and signals as turning at an intersection."],
 ["peds-17","peds",1,"Where there is no sidewalk or roadside strip, pedestrians walk on the right side of the road.","Pedestrians face oncoming traffic on roads without sidewalks."],
 ["peds-18","peds",1,"A person pushing a bicycle is treated as a pedestrian.","Walking a bicycle makes you a pedestrian."],
