@@ -513,21 +513,150 @@ back.addEventListener("click",()=>window.scrollTo({top:0}));
 const jump=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:"instant",block:"start"});};
 window.addEventListener("hashchange",jump);setTimeout(jump,60);
 
-/* ---------- search ---------- */
+/* ---------- search, filters and highlights ---------- */
 const q=document.getElementById("q"),clear=document.getElementById("clear"),hits=document.getElementById("hits");
 const items=[...document.querySelectorAll(".r")],groups=[...document.querySelectorAll(".grp, .traps")],extras=[...document.querySelectorAll(".viz, .intro")];
+let mode="all";
+const orig=new Map();
+const unmark=()=>{orig.forEach((h,el)=>{el.innerHTML=h;});orig.clear();};
+const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function mark(el,terms){
+  if(!orig.has(el))orig.set(el,el.innerHTML);
+  const re=new RegExp("("+terms.map(esc).join("|")+")","gi"),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const v=n.nodeValue;re.lastIndex=0;if(!re.test(v))return;re.lastIndex=0;
+    const f=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(v))){f.append(v.slice(last,m.index));const k=document.createElement("mark");k.textContent=m[0];f.append(k);last=m.index+m[0].length;if(!m[0].length)re.lastIndex++;}
+    f.append(v.slice(last));n.replaceWith(f);});
+}
+const inMode=i=>mode==="all"||(mode==="ex"&&i.matches("li.ex"))||(mode==="trap"&&i.matches(".callout.trap"));
 function run(){
+  unmark();
   const v=q.value.trim().toLowerCase();clear.hidden=!v;
-  if(!v){items.forEach(i=>i.hidden=false);groups.forEach(g=>g.hidden=false);secs.forEach(s=>s.hidden=false);extras.forEach(x=>x.hidden=false);hits.textContent="";return;}
-  const terms=v.split(/\s+/);let n=0;
-  items.forEach(i=>{const t=i.textContent.toLowerCase(),m=terms.every(w=>t.includes(w));i.hidden=!m;if(m)n++;});
+  const filtering=!!v||mode!=="all";
+  document.documentElement.classList.toggle("filtering",filtering);
+  if(!filtering){items.forEach(i=>i.hidden=false);groups.forEach(g=>g.hidden=false);secs.forEach(s=>s.hidden=false);extras.forEach(x=>x.hidden=false);hits.textContent="";return;}
+  const terms=v?v.split(/\s+/):[];let n=0;
+  items.forEach(i=>{const t=i.textContent.toLowerCase(),m=inMode(i)&&terms.every(w=>t.includes(w));i.hidden=!m;if(m){n++;if(terms.length)mark(i,terms);}});
   extras.forEach(x=>x.hidden=true);
   groups.forEach(g=>g.hidden=!g.querySelector(".r:not([hidden])"));
   secs.forEach(s=>s.hidden=!s.querySelector(".r:not([hidden])"));
-  hits.textContent=n?tr(n===1?"{n} matching rule. Clear the search to see diagrams again.":"{n} matching rules. Clear the search to see diagrams again.",{n}):tr("No rules match. Try a shorter word, such as \"cross\" or \"10 m\".");
+  if(!n){hits.textContent=tr("No rules match. Try a shorter word, such as \"cross\" or \"10 m\".");return;}
+  hits.textContent=v?tr(n===1?"{n} matching rule. Clear the search to see diagrams again.":"{n} matching rules. Clear the search to see diagrams again.",{n})
+    :tr(mode==="trap"?"Showing {n} exam traps.":"Showing {n} exceptions.",{n})+" "+tr("Choose \"All rules\" to see everything again.");
 }
 q.addEventListener("input",run);
+q.addEventListener("keydown",e=>{if(e.key==="Escape"&&q.value){q.value="";run();}});
 clear.addEventListener("click",()=>{q.value="";run();q.focus();});
+
+/* Filter chips: everything / exceptions only / exam traps only */
+const nTrap=document.querySelectorAll(".callout.trap").length;
+hits.insertAdjacentHTML("beforebegin",`<div class="chips" role="group" aria-label="${tr("Show")}">`+
+  [["all",tr("All rules"),total],["ex",tr("Exceptions"),exc],["trap",tr("Exam traps"),nTrap]].map(([m,l,c])=>`<button type="button" data-mode="${m}" aria-pressed="${m==="all"}">${l} <span class="num">${c}</span></button>`).join("")+`</div>`);
+const chips=[...document.querySelectorAll(".chips button")];
+function setMode(m,scroll){mode=m;chips.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));run();if(scroll){const f=document.querySelector(".sec:not([hidden])");if(f)f.scrollIntoView({block:"start"});}}
+chips.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode,true)));
+
+/* ---------- helpers for the study tools ---------- */
+const store={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}};
+const toast=(()=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);let h;
+  return msg=>{t.textContent=msg;t.classList.add("show");clearTimeout(h);h=setTimeout(()=>t.classList.remove("show"),1800);};})();
+const ICON={
+  link:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  search:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  list:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.4" fill="currentColor"/><circle cx="3.5" cy="10" r="1.4" fill="currentColor"/><circle cx="3.5" cy="15" r="1.4" fill="currentColor"/></svg>',
+  next:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const nameOf=s=>s.dataset.short;
+const studiedCount=()=>secs.filter(s=>st[s.id]).length;
+const goTo=el=>{el.scrollIntoView({block:"start"});if(history.replaceState)history.replaceState(null,"","#"+el.id);};
+
+/* ---------- copy a link to any section ---------- */
+secs.forEach(s=>{const hd=s.querySelector(".sec-h");if(!hd)return;
+  hd.insertAdjacentHTML("beforeend",`<button type="button" class="copy" title="${tr("Copy link to this section")}" aria-label="${tr("Copy link to this section")}">${ICON.link}</button>`);
+  const tools=document.createElement("div");tools.className="sec-tools";hd.querySelectorAll(".studied,.copy").forEach(x=>tools.appendChild(x));hd.appendChild(tools);
+  hd.querySelector(".copy").addEventListener("click",()=>{const u=location.origin+location.pathname+"#"+s.id;
+    const done=()=>toast(tr("Link copied"));if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt("",u));else prompt("",u);});
+});
+
+/* ---------- "mark as studied and go to the next section" ---------- */
+const markStudied=s=>{if(st[s.id])return;st[s.id]=true;saveSt();const i=document.getElementById("st-"+s.id);if(i)i.checked=true;refreshAll();toast(tr("Marked as studied"));};
+secs.forEach((s,i)=>{const nx=secs[i+1],b=document.createElement("div");b.className="sec-next";
+  b.innerHTML=`<button type="button" class="btn ${nx?"pri":""}"></button>`;s.appendChild(b);
+  b.querySelector("button").addEventListener("click",()=>{markStudied(s);if(nx)goTo(nx);else window.scrollTo({top:0});});});
+function paintNext(){secs.forEach((s,i)=>{const nx=secs[i+1],btn=s.querySelector(".sec-next button");if(!btn)return;
+  btn.innerHTML=nx?`<span>${st[s.id]?tr("Next: {name}",{name:nameOf(nx)}):tr("Mark as studied and go to next: {name}",{name:nameOf(nx)})}</span>${ICON.next}`
+                  :`<span>${st[s.id]?tr("Back to top"):tr("Mark as studied")}</span>`;});}
+
+/* ---------- start / welcome-back card ---------- */
+const start=document.createElement("section");start.className="start";start.setAttribute("aria-label",tr("Start here"));
+document.getElementById("main").prepend(start);
+function paintStart(){const d=studiedCount(),N=secs.length,next=secs.find(s=>!st[s.id]),last=document.getElementById(store.get("gaimen-last")||"");
+  const fresh=!d&&!last;let title,text,go;
+  if(fresh){title=tr("Start here");text=tr("Read one section at a time and tick Studied when you finish it. Before your test, review the exam traps and the numbers cheat sheet.");go=`<a class="btn pri" href="#${secs[0].id}">${tr("Start from the beginning")}${ICON.next}</a>`;}
+  else if(next){title=tr("Welcome back!");text=tr("<b>{d}</b> of {n} sections studied",{d,n:N});go=`<a class="btn pri" href="#${next.id}">${tr("Continue: {name}",{name:nameOf(next)})}${ICON.next}</a>`;}
+  else{title=tr("Welcome back!");text=tr("You've studied every section. Review the exam traps once more before your test.");go="";}
+  start.innerHTML=`<div class="start-txt"><p class="start-k">${title}</p><p>${text}</p>${fresh?"":`<div class="start-bar" aria-hidden="true"><i style="width:${(d/N*100).toFixed(1)}%"></i></div>`}</div>`+
+    `<div class="start-btns">${go}<button type="button" class="btn" data-go-mode="trap">${tr("Review exam traps")}</button><a class="btn" href="#numbers">${tr("Numbers cheat sheet")}</a></div>`;
+  start.querySelector("[data-go-mode]").addEventListener("click",()=>{setMode("trap",true);});}
+
+/* ---------- reset ticks ---------- */
+const studiedTxt=document.getElementById("studiedTxt");
+const reset=document.createElement("button");reset.type="button";reset.className="reset";reset.textContent=tr("Reset ticks");
+studiedTxt.parentElement.after(reset);
+reset.addEventListener("click",()=>{if(!confirm(tr("Clear all your Studied ticks?")))return;st={};saveSt();document.querySelectorAll(".studied input").forEach(i=>i.checked=false);store.set("gaimen-last",null);refreshAll();toast(tr("Ticks cleared"));});
+
+/* ---------- text size ---------- */
+const SIZES=[.9,1,1.1,1.2,1.32];let fs=+(store.get("gaimen-fs")||1);if(!SIZES.includes(fs))fs=1;
+const applyFs=()=>{document.documentElement.style.fontSize=fs===1?"":(fs*100)+"%";};applyFs();
+document.querySelector(".ctrls").insertAdjacentHTML("afterbegin",`<div class="fsz" role="group" aria-label="${tr("Text size")}"><button type="button" data-fs="-1" aria-label="${tr("Smaller text")}" title="${tr("Smaller text")}">A<small>−</small></button><button type="button" data-fs="1" aria-label="${tr("Larger text")}" title="${tr("Larger text")}">A<small>+</small></button></div>`);
+document.querySelectorAll("[data-fs]").forEach(b=>b.addEventListener("click",()=>{const i=SIZES.indexOf(fs)+ +b.dataset.fs;if(i<0||i>=SIZES.length)return;fs=SIZES[i];store.set("gaimen-fs",fs===1?null:fs);applyFs();}));
+
+/* ---------- sticky top bar ---------- */
+const logo=document.querySelector(".brand .logo");
+const bar=document.createElement("div");bar.className="appbar";bar.innerHTML=
+  `<div class="appbar-in"><a class="ab-brand" href="#top">${logo?logo.outerHTML:""}<span class="ab-sec"></span></a>`+
+  `<div class="ab-tools"><span class="ab-prog" title="${tr("<b>{d}</b> of {n} sections studied",{d:0,n:secs.length}).replace(/<[^>]+>/g,"")}"></span>`+
+  `<button type="button" class="ab-btn" data-ab="search" aria-label="${tr("Search")}" title="${tr("Search")}">${ICON.search}</button>`+
+  `<button type="button" class="ab-btn ab-toc" data-ab="toc" aria-label="${tr("Contents")}">${ICON.list}<span>${tr("Contents")}</span></button></div></div>`+
+  `<div class="ab-line" aria-hidden="true"><i></i></div>`;
+document.body.prepend(bar);
+const hdr=document.querySelector("header.band");hdr.id=hdr.id||"top";
+const abSec=bar.querySelector(".ab-sec"),abProg=bar.querySelector(".ab-prog"),abLine=bar.querySelector(".ab-line i");
+if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle("show",!e.isIntersecting)),{rootMargin:"-40px 0px 0px 0px"}).observe(hdr);}
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;abLine.style.width=(h>0?Math.min(100,scrollY/h*100):0)+"%";};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+bar.querySelector("[data-ab=search]").addEventListener("click",()=>{window.scrollTo({top:0});setTimeout(()=>q.focus({preventScroll:true}),250);});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();window.scrollTo({top:0});q.focus({preventScroll:true});}});
+
+/* Contents as a sheet (handy on phones, where the list is far away once you scroll) */
+const sheet=document.createElement("div");sheet.className="sheet";sheet.hidden=true;
+sheet.innerHTML=`<div class="sheet-bg"></div><div class="sheet-in" role="dialog" aria-modal="true" aria-label="${tr("Contents")}"><div class="sheet-h"><b>${tr("Contents")}</b><button type="button" class="ab-btn sheet-x" aria-label="${tr("Close")}">✕</button></div><ol class="sheet-list"></ol></div>`;
+document.body.appendChild(sheet);
+const openSheet=()=>{sheet.querySelector(".sheet-list").innerHTML=toc.innerHTML;sheet.hidden=false;document.documentElement.classList.add("noscroll");(sheet.querySelector("a.on")||sheet.querySelector("a")).focus();};
+const closeSheet=()=>{sheet.hidden=true;document.documentElement.classList.remove("noscroll");};
+bar.querySelector("[data-ab=toc]").addEventListener("click",openSheet);
+sheet.addEventListener("click",e=>{if(e.target.closest(".sheet-bg,.sheet-x,a"))closeSheet();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet();});
+
+/* Remember where the reader is, and show it in the top bar */
+if("IntersectionObserver" in window){const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){abSec.textContent=nameOf(e.target);store.set("gaimen-last",e.target.id);}}),{rootMargin:"-30% 0px -60% 0px"});secs.forEach(s=>spy.observe(s));}
+
+/* ---------- suggest a translation that matches the browser language ---------- */
+(function(){const SUGGEST={en:"This guide is also available in English",ja:"このガイドは日本語でも読めます",zh:"本指南有中文版",ko:"이 가이드는 한국어로도 읽을 수 있습니다",vi:"Hướng dẫn này có bản tiếng Việt",id:"Panduan ini tersedia dalam Bahasa Indonesia",ne:"यो गाइड नेपालीमा पनि उपलब्ध छ",tl:"Mayroon ding Tagalog na bersyon ang gabay na ito",th:"คู่มือนี้มีฉบับภาษาไทย",my:"ဤလမ်းညွှန်ကို မြန်မာဘာသာဖြင့်လည်း ဖတ်နိုင်ပါသည်",km:"មគ្គុទ្ទេសក៍នេះមានជាភាសាខ្មែរ",mn:"Энэ гарын авлага монгол хэлээр бас бий",si:"මෙම මාර්ගෝපදේශය සිංහලෙන්ද ඇත",hi:"यह गाइड हिन्दी में भी उपलब्ध है",ur:"یہ گائیڈ اردو میں بھی دستیاب ہے",fa:"این راهنما به فارسی هم موجود است",ar:"هذا الدليل متوفر أيضًا باللغة العربية",es:"Esta guía también está en español",pt:"Este guia também está em português",ru:"Это руководство есть и на русском языке",uk:"Цей посібник є і українською мовою"};
+  const cur=(document.documentElement.lang||"en").split("-")[0];if(store.get("gaimen-lang-hint"))return;
+  const links=[...document.querySelectorAll(".lang a[hreflang]")];const want=(navigator.languages||[navigator.language||""]).map(l=>(l||"").toLowerCase().split("-")[0]).filter(Boolean);
+  if(!want.length||want[0]===cur)return;
+  const a=links.find(l=>l.getAttribute("hreflang").split("-")[0]===want[0]);if(!a||!SUGGEST[want[0]])return;
+  const b=document.createElement("div");b.className="hint";b.setAttribute("lang",a.getAttribute("hreflang"));b.setAttribute("dir",a.getAttribute("dir")||"ltr");
+  b.innerHTML=`<a href="${a.getAttribute("href")}">${SUGGEST[want[0]]} →</a><button type="button" aria-label="${tr("Close")}">✕</button>`;
+  hdr.before(b);b.querySelector("button").addEventListener("click",()=>{store.set("gaimen-lang-hint","1");b.remove();});
+  b.querySelector("a").addEventListener("click",()=>store.set("gaimen-lang-hint","1"));})();
+
+/* ---------- keep everything in sync with the ticks ---------- */
+function refreshAll(){refresh();paintStart();paintNext();const d=studiedCount();abProg.innerHTML=`<b>${d}</b>/${secs.length}`;reset.hidden=!d;}
+document.querySelectorAll(".studied input").forEach(i=>i.addEventListener("change",refreshAll));
+refreshAll();
 
 /* ---------- theme switch (Auto / Light / Dark) ---------- */
 const TKEY="gaimen-theme",root=document.documentElement,tBtns=[...document.querySelectorAll("[data-theme-set]")];
