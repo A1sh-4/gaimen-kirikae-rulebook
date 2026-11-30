@@ -1,0 +1,57 @@
+# Translating the rulebook
+
+Each language lives in its own folder: `<code>/index.html` plus `<code>/i18n.js`.
+Codes, native names and text direction are in `tools/langs.json`. English is the root `index.html` and is the source of truth.
+
+## 1. Make the page
+
+Copy `index.html` to `<code>/index.html`, then change only what is listed here.
+
+### Head
+- `<html lang="en">` → `<html lang="<hreflang>" dir="<dir>" data-lang-label="<the word 'Language' in this language>">`.
+- Paths: `assets/style.css` → `../assets/style.css`, `assets/app.js` → `../assets/app.js`, `favicon.svg` → `../favicon.svg`.
+- Add `<script src="i18n.js"></script>` on the line just before `<script src="../assets/app.js"></script>`.
+- `canonical` and `og:url`: `https://a1sh-4.github.io/gaimen-kirikae-rulebook/<code>/`.
+- Translate `<title>`, `meta description`, `og:title`, `og:description`, `twitter:title`, `twitter:description`. Set `og:locale` to the right locale (e.g. `ja_JP`). Keep `og:image` pointing at the root `og-image.png`.
+- In the JSON-LD, change every URL to the language URL, set `inLanguage`, and translate `headline`, `description`, `teaches` and `keywords`. Keep `外免切替` and `gaimen kirikae` in the keywords as well as local-language search terms. The JSON must still parse.
+- Leave the `<!-- alternates -->` and `<!-- langmenu -->` marker blocks exactly as they are. `tools/build_langs.py` rewrites them.
+
+### Body
+- Translate every piece of text a reader sees, plus these attributes: `aria-label`, `title`, `placeholder`, and `data-short` (it labels the contents list).
+- Add this line right after the `<p class="updated">…</p>` line in the header, translated:
+  `<p class="mt-note">This page was translated from English with AI. If something looks wrong, check the <a href="../">English version</a> or <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">report it</a>.</p>`
+- Keep the dates (`<time datetime>` values stay as they are; translate the visible date).
+- Keep the closing Japanese line `合格をお祈りしています。安全運転で！` as it is (with `lang="ja"`) in every language. Translate the English good-luck lines above it.
+
+### Never change
+- Tags, nesting, `id`, `class`, `href="#..."`, `data-viz`, `<time datetime>`, or the order of items. Every list item, table row, callout and section must still be there, in the same order. The script counts them.
+- Japanese sign and plate text in 「」 (for example 「追越し禁止」, 「止まれ」): keep the Japanese, and add a translation in brackets after it if helpful.
+- Numbers, units, yen amounts, points and dates: keep them exact. Convert only the number format if the language really needs it.
+
+## 2. Make `i18n.js`
+
+```js
+window.I18N = {
+  "English text": "translation",
+  ...
+};
+```
+
+Translate every key in `tools/i18n-keys.json`. These are the diagram labels and script messages.
+- Keep `{n}`, `{d}`, `{rules}`, `{ex}`, `{figs}` and `<b>…</b>` exactly as they are.
+- If the language has no singular/plural difference, give both forms the same translation.
+- Short labels drawn on diagrams (all-caps words, `bike`, `curb`, `sidewalk` and so on) must stay short.
+
+## 3. Terminology
+
+Use the terms of the official Japanese "Rules of the Road" (交通の教則) and the wording used in the licence-conversion test in that language. Keep the key contrasts clear, because the test relies on them:
+drive slowly vs stop, stopping vs parking, overtaking vs passing, may vs must, uphill vs downhill, left vs right.
+For Japanese, use the legal terms: 徐行, 一時停止, 停車, 駐車, 追越し, 追抜き, 優先道路, 路側帯, 安全地帯, 進路変更, 横断歩道, 踏切, 環状交差点, 原動機付自転車, 軽車両, 特定小型原動機付自転車, and so on.
+
+## 4. Check
+
+```
+node --check <code>/i18n.js
+python tools/check_translation.py <code>
+python tools/build_langs.py
+```

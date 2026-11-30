@@ -211,3 +211,26 @@ td.lk{color:var(--muted);font-size:.9rem;min-width:10rem}
 .foot-in{max-width:1440px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) calc(72px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px;font-size:.9rem;color:var(--muted)}
 .foot-in p{margin:0;max-width:82ch}
 .foot-in strong{color:var(--ink)}
+
+/* Language menu */
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lang{position:relative}
+.lang summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.12);border:1.5px solid var(--band-line);color:var(--band-ink);font-size:.88rem;font-weight:700;line-height:1}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-inline-start:2px}
+.lang[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.lang summary svg{width:17px;height:17px;flex:none}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;list-style:none;margin:0;padding:6px;min-width:210px;max-height:min(70vh,520px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:grid;gap:1px}
+.lang a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.lang a:hover{background:var(--surface-2)}
+.lang a[aria-current="page"]{background:var(--accent-soft);font-weight:700}
+@media (max-width:560px){.lang ul{inset-inline-end:auto;inset-inline-start:0}}
+
+/* Machine-translation notice on translated pages */
+.mt-note{margin:0;font-size:.86rem;color:var(--band-muted)}
+.mt-note a{color:var(--band-ink)}
+
+/* Scripts the Latin fonts don't cover: fall back to good system fonts */
+:lang(ja) body{font-family:var(--f-body),"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif}
+:lang(zh-Hans) body{font-family:var(--f-body),"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+:lang(ko) body{font-family:var(--f-body),"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}

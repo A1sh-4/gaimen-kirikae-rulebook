@@ -3,7 +3,7 @@
    Each language page may define window.I18N = {"English text": "translation", ...}.
    Missing keys fall back to English. {n}-style placeholders are filled from the second argument. */
 const DICT=window.I18N||{};
-const tr=(s,o)=>{let r=(s in DICT)?DICT[s]:s;if(o)for(const k in o)r=r.split("{"+k+"}").join(o[k]);return r;};
+const tr=(s,o)=>{if(window.__i18nKeys)window.__i18nKeys.add(s);let r=(s in DICT)?DICT[s]:s;if(o)for(const k in o)r=r.split("{"+k+"}").join(o[k]);return r;};
 const textW=s=>[...s].reduce((w,c)=>w+(/[ᄀ-￿]/.test(c)?10.5:6.3),0);
 /* ---------- SVG helpers ---------- */
 const svg=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${tr(label)}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -413,3 +413,8 @@ const dmq=window.matchMedia("(prefers-color-scheme: dark)");
 const onSys=()=>{if(saved==="system")applyTheme("system");};
 if(dmq.addEventListener) dmq.addEventListener("change",onSys); else if(dmq.addListener) dmq.addListener(onSys);
 })();
+
+/* Close the language menu when clicking elsewhere or pressing Escape */
+(function(){const m=document.querySelector("details.lang");if(!m)return;
+document.addEventListener("click",e=>{if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus();}});})();
