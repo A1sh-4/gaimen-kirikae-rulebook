@@ -1,24 +1,93 @@
 # Gaimen Kirikae Rulebook
 
-A free English study guide for Japan's foreign driving licence conversion (外免切替, *gaimen kirikae*) knowledge test.
+**A free study guide and mock test for Japan's foreign driving licence conversion (外免切替, *gaimen kirikae*) knowledge test, in 21 languages.**
 
-**Read it here:** https://a1sh-4.github.io/gaimen-kirikae-rulebook/
+![Gaimen Kirikae Rulebook](og-image.png)
 
-**Mock test:** https://a1sh-4.github.io/gaimen-kirikae-rulebook/mock-test/ (50 random true/false questions, 30-minute timer, the answer and rule explained after each question)
+| | Link |
+|---|---|
+| 📖 **Rulebook** | https://a1sh-4.github.io/gaimen-kirikae-rulebook/ |
+| ✅ **Mock test** | https://a1sh-4.github.io/gaimen-kirikae-rulebook/mock-test/ |
 
-It covers every Japanese traffic rule the 50-question true/false knowledge test draws on, sorted by topic, with exceptions and common exam traps marked, plus diagrams and a numbers cheat sheet. It has search, light and dark mode, and a "Studied" tracker saved in your browser.
+Free to use, no sign-up, no ads, no analytics.
 
-This is an unofficial guide, not connected to the National Police Agency or any licence centre. Always check official sources before your test.
+---
+
+## What's inside
+
+### Rulebook
+Every Japanese traffic rule the 50-question true/false knowledge test draws on, in 22 topic sections.
+
+- **Exceptions** (amber) and **exam traps** (red) marked on every rule they apply to
+- **23 diagrams**, many of them animated: signals, police hand signals, signs, road markings, turning paths, right of way, roundabouts, railway crossings, expressways and more
+- **Numbers cheat sheet**: every distance, speed, age, fine and point value in one place
+- **Study tools**: search with highlighting, filters for exceptions or exam traps only, a "Studied" tick for each section, a "continue where you left off" card, and a link to copy for any section
+- **Up to date** with the October 2025 test format and the 2026 rule changes (the 30 km/h limit on roads without a center line, and passing bicycles)
+
+### Mock test
+- **50 random questions** every time, drawn from a bank of **333**
+- **30-minute timer** that starts when you press Start. After 30 minutes it shows *Time limit exceeded*, but you can still finish.
+- **Instant feedback**: after each answer you see whether you were right, a short explanation, and a link to the rule
+- Pass mark **45 / 50 (90%)**, as in the real test
+- Your score history and weakest topic are saved in your browser
+
+### Everywhere
+- Light, dark and automatic themes, plus text-size buttons
+- Works on phones; right-to-left layout for Arabic, Persian and Urdu
+- Respects *reduce motion* settings, and prints cleanly
+
+## Languages
+
+The test is offered in these languages, and so is this site:
+
+English · 日本語 · 中文（简体） · 한국어 · Tiếng Việt · Bahasa Indonesia · नेपाली · Tagalog · ไทย · မြန်မာ · ខ្មែរ · Монгол · සිංහල · हिन्दी · اردو · فارسی · العربية · Español · Português · Русский · Українська
+
+English is the source. The other languages were translated with AI and checked automatically (see below), but they have **not been reviewed by native speakers**. If you speak one of them, corrections are very welcome.
+
+## Disclaimer
+
+This is an **unofficial** study aid. It is not made by, or connected to, the National Police Agency, any prefectural police or any driving licence centre. The official question pool is not published, so no guide can promise a pass. Rules change, so check official sources and your licence centre before your test.
 
 ## Found a mistake?
 
-Please [open an issue](https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues) with the section and what should change.
+Please [open an issue](https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues) and say:
+- which page and language (rulebook or mock test, and the section or question)
+- what it says now, and what it should say (with a source, if you have one)
 
-## How it is built
+---
 
-Static pages with no build step, hosted on GitHub Pages:
+## For maintainers
 
-- `index.html` and `<lang>/index.html`: the rulebook (21 languages)
-- `mock-test/` and `<lang>/mock-test/`: the mock test; questions are in `questions.js`
-- `assets/`: shared styles and scripts
-- `tools/`: translation guide, checks, and `build_langs.py` (run after any change to sync language links, the sitemap and asset versions)
+Plain static HTML, CSS and JavaScript. There's no framework and no build step to run the site; GitHub Pages serves the files as they are.
+
+### Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | English rulebook (the source for every translation) |
+| `<lang>/index.html`, `<lang>/i18n.js` | Translated rulebook, and that language's interface and diagram text |
+| `mock-test/index.html`, `mock-test/questions.js` | English mock test and the question bank |
+| `<lang>/mock-test/` | Translated mock test |
+| `assets/style.css`, `assets/app.js` | Shared design, diagrams and rulebook study tools |
+| `assets/mock.css`, `assets/mock.js` | Mock test engine |
+| `tools/` | Translation guide, checks and the build script |
+| `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg` | Search and sharing |
+
+### Updating content
+
+1. Edit the English page: `index.html` for rules, `mock-test/questions.js` for questions.
+   - Keep each question's `id`, answer and order. Visitors' saved progress refers to the ids.
+2. Apply the same change to every language; `tools/TRANSLATING.md` explains how.
+3. If you add text in `assets/app.js` or `assets/mock.js`, wrap it in `tr("...")` and add the string to `tools/i18n-keys.json` or `tools/i18n-keys-mock.json`, and to each `<lang>/i18n.js`.
+4. Run the checks:
+   ```
+   python tools/check_translation.py <lang>   # rulebook structure, ids, links, untranslated text
+   python tools/check_mock.py <lang>          # same answers, ids and numbers as the English questions
+   python tools/check_scripts.py              # no text from another language mixed in
+   ```
+5. Run `python tools/build_langs.py`. It refreshes the language menus, the hreflang tags, the Rulebook / Mock test links, the sitemap and the asset version stamps, so visitors get the update straight away.
+6. Commit and push. GitHub Pages publishes within a minute or two.
+
+A translated mock test goes live only when its language code is listed in `tools/mock-ready.json`.
+
+To preview locally, run `python -m http.server 8765` in the repo folder and open http://localhost:8765/.
