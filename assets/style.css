@@ -452,3 +452,5 @@ html.filtering .start,html.filtering .sec-next,html.filtering .luck{display:none
 .navlinks a[aria-current="page"]{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
 .navlinks svg{flex:none}
 @media print{.navlinks{display:none!important}}
+/* The side contents list is always visible on wide screens, so the top-bar button is only for phones and tablets. */
+@media (min-width:921px){.ab-toc{display:none}}

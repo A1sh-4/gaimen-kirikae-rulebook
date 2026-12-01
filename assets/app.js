@@ -18,10 +18,32 @@ function pill(x,y,t,c,max=200){t=tr(t);let w=textW(t)+14,fs=9.5;
   /* Long translated labels shrink to fit instead of spilling out of the drawing. */
   if(w>max){fs=Math.max(6.5,9.5*(max-14)/(w-14));w=max;}
   return `<g class="pill"><rect x="${f1(x-w/2)}" y="${y-9}" width="${f1(w)}" height="18" rx="9" class="f-${c}"/><text x="${x}" y="${y+3.4}" class="vt on s" text-anchor="middle" style="font-size:${f1(fs)}px"${fs<9.5?` textLength="${f1(w-12)}" lengthAdjust="spacingAndGlyphs"`:""}>${t}</text></g>`;}
-const car=(x,y,w,h,c)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="3" class="f-${c}"/>`;
+/* Top-down car: wheels, body with outline, windscreen and rear window. Front = top (vertical) or right (horizontal). */
+const car=(x,y,w,h,c)=>{
+  const vert=h>=w,L=vert?h:w,S=vert?w:h,r=Math.min(S*.32,6),glass="rgba(14,22,40,.62)";
+  if(S<9)return `<rect x="${f1(x-w/2)}" y="${f1(y-h/2)}" width="${w}" height="${h}" rx="${f1(r)}" class="f-${c}" stroke="rgba(0,0,0,.28)" stroke-width="1"/>`;
+  const wl=L*.2,wt=Math.max(2,S*.16),at=t=>vert?y-h/2+L*t:x+w/2-L*t;
+  const wheel=(t,side)=>{const a=at(t),o=S/2-wt*.35;return vert
+    ?`<rect x="${f1(x+side*o-wt/2)}" y="${f1(a-wl/2)}" width="${f1(wt)}" height="${f1(wl)}" rx="1.2" fill="#1d232c"/>`
+    :`<rect x="${f1(a-wl/2)}" y="${f1(y+side*o-wt/2)}" width="${f1(wl)}" height="${f1(wt)}" rx="1.2" fill="#1d232c"/>`;};
+  const pane=(t,len,inset)=>{const a=at(t),ww=S-inset*2;return vert
+    ?`<rect x="${f1(x-ww/2)}" y="${f1(a-len/2)}" width="${f1(ww)}" height="${f1(len)}" rx="1.5" fill="${glass}"/>`
+    :`<rect x="${f1(a-len/2)}" y="${f1(y-ww/2)}" width="${f1(len)}" height="${f1(ww)}" rx="1.5" fill="${glass}"/>`;};
+  return `<g>`+wheel(.2,-1)+wheel(.2,1)+wheel(.8,-1)+wheel(.8,1)+
+    `<rect x="${f1(x-w/2)}" y="${f1(y-h/2)}" width="${w}" height="${h}" rx="${f1(r)}" class="f-${c}" stroke="rgba(0,0,0,.3)" stroke-width="1.1"/>`+
+    pane(.3,L*.17,S*.14)+pane(.8,L*.1,S*.18)+
+    (vert?`<rect x="${f1(x-S*.3)}" y="${f1(at(.42))}" width="${f1(S*.6)}" height="${f1(L*.3)}" rx="2" fill="#fff" opacity=".16"/>`
+         :`<rect x="${f1(at(.72))}" y="${f1(y-S*.3)}" width="${f1(L*.3)}" height="${f1(S*.6)}" rx="2" fill="#fff" opacity=".16"/>`)+`</g>`;
+};
+/* Side-view car standing on y (ground line). */
+const sideCar=(x,y,len,c,door)=>{const h=len*.36,b=y-len*.09;
+  return `<g><path d="M${f1(x-len/2)} ${f1(b)}v${f1(-h*.48)}q0-${f1(h*.12)} ${f1(len*.08)}-${f1(h*.16)}l${f1(len*.14)}-${f1(h*.04)}l${f1(len*.14)}-${f1(h*.3)}h${f1(len*.34)}l${f1(len*.14)} ${f1(h*.32)}l${f1(len*.12)} ${f1(h*.04)}q${f1(len*.04)} ${f1(h*.03)} ${f1(len*.04)} ${f1(h*.14)}v${f1(h*.48)}z" class="f-${c}" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>`+
+    `<path d="M${f1(x-len*.18)} ${f1(b-h*.62)}l${f1(len*.1)}-${f1(h*.27)}h${f1(len*.12)}v${f1(h*.27)}zM${f1(x+len*.08)} ${f1(b-h*.62)}v-${f1(h*.27)}h${f1(len*.12)}l${f1(len*.11)} ${f1(h*.27)}z" fill="rgba(14,22,40,.6)"/>`+
+    (door?`<path d="M${f1(x+len*.07)} ${f1(b-h*.6)}l${f1(len*.2)}-${f1(h*.12)}v${f1(h*.66)}l-${f1(len*.2)} ${f1(h*.06)}z" class="f-${c}" stroke="rgba(0,0,0,.35)" stroke-width="1.2" opacity=".92"/>`:"")+
+    [x-len*.29,x+len*.29].map(cx=>`<circle cx="${f1(cx)}" cy="${f1(b)}" r="${f1(len*.1)}" fill="#1d232c"/><circle cx="${f1(cx)}" cy="${f1(b)}" r="${f1(len*.045)}" fill="#9aa3b2"/>`).join("")+`</g>`;};
 const MOTION=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 /* A small vehicle that drives along a route, then pauses and repeats. */
-const mover=(d,c,dur=4,w=9,h=15)=>MOTION?`<g class="f-${c}" opacity=".95"><rect x="${-h/2}" y="${-w/2}" width="${h}" height="${w}" rx="2.5"/><animateMotion dur="${dur}s" repeatCount="indefinite" rotate="auto" path="${d}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></g>`:"";
+const mover=(d,c,dur=4,w=9,h=15)=>MOTION?`<g class="f-${c}"><rect x="${-h/2}" y="${-w/2}" width="${h}" height="${w}" rx="${f1(w*.35)}" stroke="rgba(0,0,0,.3)" stroke-width="1"/><rect x="${f1(h*.12)}" y="${f1(-w/2+w*.16)}" width="${f1(h*.18)}" height="${f1(w*.68)}" rx="1" fill="rgba(14,22,40,.6)"/><rect x="${f1(-h*.38)}" y="${f1(-w/2+w*.2)}" width="${f1(h*.12)}" height="${f1(w*.6)}" rx="1" fill="rgba(14,22,40,.55)"/><animateMotion dur="${dur}s" repeatCount="indefinite" rotate="auto" path="${d}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></g>`:"";
 const walker=(d,dur=5)=>MOTION?`<g><circle r="4.5" class="f-amb"/><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></g>`:"";
 const cross=(x)=>`<line x1="${x[0]-6}" y1="${x[1]-6}" x2="${x[0]+6}" y2="${x[1]+6}" class="s-no" stroke-width="3.2" stroke-linecap="round"/><line x1="${x[0]+6}" y1="${x[1]-6}" x2="${x[0]-6}" y2="${x[1]+6}" class="s-no" stroke-width="3.2" stroke-linecap="round"/>`;
 function junction(W,H,cx,cy,rw){
@@ -210,7 +232,7 @@ V.markings=()=>{
     if(kind===1) s+=`<line x1="${x}" y1="48" x2="${x+72}" y2="48" class="v-wl" stroke-width="2.6"/>`;
     if(kind===2) s+=`<line x1="${x}" y1="50" x2="${x+72}" y2="50" class="v-wl" stroke-width="2.4"/><line x1="${x}" y1="45" x2="${x+72}" y2="45" class="v-dash" stroke-width="2.2"/>`;
     if(kind===3) s+=`<line x1="${x}" y1="50" x2="${x+72}" y2="50" class="v-wl" stroke-width="2.4"/><line x1="${x}" y1="45" x2="${x+72}" y2="45" class="v-wl" stroke-width="2.4"/>`;
-    s+=`<circle cx="${x+20}" cy="31" r="4" class="f-ink"/>`+txt(x+36,70,lab[0],"w s")+txt(x+36,84,lab[1],"w s");
+    s+=person(x+20,40,"ink",.62)+txt(x+36,70,lab[0],"w s")+txt(x+36,84,lab[1],"w s");
     return s;};
   const strips=svg(220,100,strip(0,1,["1 line","park if wide"])+strip(74,2,["line + dash","no stop/park"])+strip(148,3,["2 lines","walkers only"])+`<line x1="73" y1="0" x2="73" y2="100" class="s-mut" stroke-width="2"/><line x1="147" y1="0" x2="147" y2="100" class="s-mut" stroke-width="2"/>`,"roadside strips");
   const other=(()=>{let s=`<rect width="220" height="100" class="v-bg"/>`;
@@ -261,17 +283,19 @@ V.priority=()=>{
 /* ---------- turns ---------- */
 V.turns=()=>{
   const L=svg(220,220,junction(220,220,110,110,64)+car(86,198,12,20,"acc")+path("M86 186 L86 152 Q86 136 70 136 L14 136","acc",3)+head(8,136,180,"acc")+
-    `<circle cx="70" cy="178" r="5" class="f-amb"/>`+txt(40,182,"bike","s m")+mover("M86 196 L86 152 Q86 136 70 136 L10 136","acc",4),"Left turn");
+    cyclist(68,176,.9)+txt(40,196,"bike","s m")+mover("M86 196 L86 152 Q86 136 70 136 L10 136","acc",4),"Left turn");
   const R=svg(220,220,junction(220,220,110,110,64)+`<line x1="104" y1="104" x2="116" y2="116" class="s-mut" stroke-width="1.5"/><line x1="116" y1="104" x2="104" y2="116" class="s-mut" stroke-width="1.5"/>`+
     car(102,198,12,20,"acc")+path("M102 186 L102 140 Q108 108 140 96 L204 96","acc",3)+head(212,96,0,"acc")+mover("M102 196 L102 140 Q108 108 140 96 L214 96","acc",4),"Right turn");
   const O=svg(220,220,`<rect width="220" height="220" class="v-bg"/><rect x="78" y="0" width="64" height="220" class="v-rd"/><rect x="0" y="78" width="220" height="64" class="v-rd"/><line x1="0" y1="110" x2="74" y2="110" class="v-dash"/><line x1="146" y1="110" x2="220" y2="110" class="v-dash"/>`+
     arrow(92,214,92,170,"mut",2)+arrow(128,214,128,170,"mut",2)+txt(110,160,"one-way","w s")+
     car(134,196,12,20,"acc")+path("M134 184 L134 118 Q134 94 158 94 L204 94","acc",3)+head(212,94,0,"acc")+mover("M134 194 L134 118 Q134 94 158 94 L214 94","acc",4),"Right turn from a one-way road");
-  const W=svg(220,220,`<rect width="220" height="220" class="v-bg"/><rect x="60" y="60" width="160" height="160" class="v-rd"/><rect x="0" y="60" width="60" height="80" class="v-rd"/><rect x="0" y="140" width="60" height="80" class="v-sw"/>`+
-    `<polygon points="60,140 74,140 64,128 60,128" class="zone-no"/><path d="M60 140 L76 140 Q74 126 58 124 L60 140 Z" class="zone-no"/>`+
-    path("M92 214 L92 150 Q92 112 56 112 L4 112","acc",2.6,"6 4")+path("M92 214 L92 168 Q86 130 50 120 L4 116","no",2.6)+
-    `<rect x="84" y="176" width="16" height="34" rx="3" class="f-mut"/>`+`<circle cx="66" cy="152" r="4" class="f-amb"/><circle cx="66" cy="164" r="4" class="f-amb"/>`+
-    txt(150,140,"dashed: front wheels","w s")+txt(150,156,"red: rear wheels cut inside","w s")+txt(30,200,"curb","s m"),"Inner wheel difference");
+  const W=svg(220,220,`<rect width="220" height="220" class="v-bg"/><rect x="60" y="60" width="160" height="160" class="v-rd"/><rect x="0" y="60" width="60" height="80" class="v-rd"/><rect x="0" y="140" width="60" height="80" class="v-sw"/><path d="M60 140V220" class="s-mut" stroke-width="2"/><path d="M0 140H60" class="s-mut" stroke-width="2"/>`+
+    `<path d="M60 140 L80 140 Q76 120 56 118 L60 140 Z" class="zone-no"/>`+
+    path("M100 200 L100 150 Q100 104 56 102 L4 102","acc",2.6,"6 4")+path("M100 200 L100 172 Q94 128 52 118 L4 118","no",3)+
+    `<rect x="88" y="150" width="24" height="16" rx="3" class="f-acc" stroke="rgba(0,0,0,.3)"/><rect x="91" y="153" width="18" height="5" rx="1.5" fill="rgba(14,22,40,.6)"/>`+
+    `<rect x="89" y="168" width="22" height="46" rx="2" class="f-mut" stroke="rgba(0,0,0,.3)"/>`+
+    cyclist(70,150,.85)+cyclist(70,176,.85)+
+    pill(160,40,"dashed: front wheels","acc")+pill(160,64,"red: rear wheels cut inside","no")+txt(30,212,"curb","s m"),"Inner wheel difference");
   return panels([
     [L,"Left turn","Move to the left edge first, turn slowly along it."],
     [R,"Right turn, two-way road","Move near the center line, turn slowly just inside the center (×)."],
@@ -345,18 +369,32 @@ V.stopping=()=>{
 };
 
 /* ---------- extra illustrations (v2) ---------- */
+const clockIcon=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="14" class="f-surf" stroke="var(--${c==="no"?"stop":c==="go"?"go":"accent"})" stroke-width="3"/><path d="M${x} ${y-8}V${y}l6 4" class="s-ink" stroke-width="2.2" stroke-linecap="round" fill="none"/>`;
 const clock=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="15" class="f-surf" stroke="var(--${c==="no"?"stop":c==="go"?"go":"accent"})" stroke-width="2.5"/><path d="M${x} ${y-9}V${y}l6 4" class="s-ink" stroke-width="2" stroke-linecap="round"/>`+txt(x,y+30,t,"s");
+/* Small cyclist seen from the side. */
+const cyclist=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" cy="5" r="5" class="s-amb" stroke-width="2"/><circle cx="7" cy="5" r="5" class="s-amb" stroke-width="2"/><path d="M-7 5L-2 -3H5L7 5M-2 -3L1 5H-7" class="s-amb" stroke-width="2"/><circle cx="0" cy="-13" r="2.6" class="f-ink"/><path d="M0 -10L-1 -4L3 -1M-1 -6L4 -5" class="s-ink" stroke-width="2"/></g>`;
 const person=(x,y,c="ink",s=1,extra="")=>`<g transform="translate(${x} ${y}) scale(${s})"${extra}><circle cy="-15" r="4.2" class="f-${c}"/><path d="M0 -10V3M0 3l-5 10M0 3l5 10M0 -6l-6 5M0 -6l6 5" class="s-${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const stopLine=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="v-wl" stroke-width="3.5"/>`;
 const zebra=(x,w,y,h,n)=>{let s="";for(let i=0;i<n;i++)s+=`<rect x="${x+i*(w/n)+2}" y="${y}" width="${w/n-4}" height="${h}" class="f-paint"/>`;return s;};
 const vroad=(W,H,x,w)=>`<rect width="${W}" height="${H}" class="v-bg"/><rect x="${x}" y="0" width="${w}" height="${H}" class="v-rd"/>`;
 
 V.slowstop=()=>{
-  const gauge=svg(220,140,`<rect width="220" height="140" class="v-bg" rx="8"/><path d="M45 110A65 65 0 0 1 175 110" class="s-mut" stroke-width="10" stroke-linecap="round"/><path d="M45 110A65 65 0 0 1 52 81" class="s-go" stroke-width="10" stroke-linecap="round"/>`+
-    `<g class="${MOTION?"needle":""}" style="transform-origin:110px 110px"><line x1="110" y1="110" x2="54" y2="95" class="s-ink" stroke-width="4" stroke-linecap="round"/></g><circle cx="110" cy="110" r="7" class="f-ink"/>`+txt(110,72,"10 km/h or less","")+txt(110,132,"can stop at once","s m"),"Drive slowly");
-  const stop=svg(220,140,vroad(220,140,70,80)+stopLine(70,150,52)+car(110,84,26,40,"acc")+`<polygon points="160,14 196,14 178,44" fill="#d7262f" stroke="#fff" stroke-width="2"/>`+pill(110,124,"0 km/h","no"),"Stop");
-  const stopping=svg(220,140,`<rect width="220" height="140" class="v-bg" rx="8"/><rect x="0" y="58" width="220" height="42" class="v-rd"/>`+car(80,78,70,30,"acc")+`<path d="M98 64 l18 -14" class="s-acc" stroke-width="5" stroke-linecap="round"/>`+person(132,82,"ink",1)+clock(185,40,"5 min or less","go"),"Stopping");
-  const parking=svg(220,140,`<rect width="220" height="140" class="v-bg" rx="8"/><rect x="0" y="58" width="220" height="42" class="v-rd"/>`+car(70,78,70,30,"mut")+person(150,82,"ink",1)+`<path d="M162 70h22M178 64l6 6-6 6" class="s-ink" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+clock(190,30,"over 5 min","no"),"Parking");
+  const sky=`<rect width="220" height="140" class="v-bg" rx="8"/>`;
+  /* side-view street: pavement, kerb, road with a dashed lane line */
+  const street=`<rect x="0" y="88" width="220" height="10" class="v-sw"/><rect x="0" y="98" width="220" height="42" class="v-rd"/><line x1="0" y1="98" x2="220" y2="98" class="v-wl" stroke-width="2"/><line x1="0" y1="124" x2="220" y2="124" class="v-dash"/>`;
+  const badge=(x,y,t,c)=>clockIcon(x,y,c)+pill(x,y+27,t,c);
+  const gauge=svg(220,140,sky+
+    `<path d="M40 112A70 70 0 0 1 180 112" class="s-mut" stroke-width="12" stroke-linecap="round" opacity=".45"/><path d="M40 112A70 70 0 0 1 47.5 80.5" class="s-go" stroke-width="12" stroke-linecap="round"/>`+
+    [0,30,60,90,120,150,180].map(a=>{const r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);return `<line x1="${f1(110-c*56)}" y1="${f1(112-sn*56)}" x2="${f1(110-c*48)}" y2="${f1(112-sn*48)}" class="s-mut" stroke-width="2"/>`;}).join("")+
+    `<g class="${MOTION?"needle":""}" style="transform-origin:110px 112px"><line x1="110" y1="112" x2="58" y2="98" class="s-ink" stroke-width="4" stroke-linecap="round"/></g><circle cx="110" cy="112" r="7" class="f-ink"/>`+
+    pill(110,62,"10 km/h or less","go")+txt(110,134,"can stop at once","s m"),"Drive slowly");
+  const stop=svg(220,140,vroad(220,140,64,92)+`<line x1="110" y1="0" x2="110" y2="44" class="v-dash"/>`+stopLine(64,156,50)+car(87,82,26,42,"acc")+
+    `<polygon points="160,8 212,8 186,52" fill="#d7262f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><text x="186" y="25" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">止まれ</text><text x="186" y="34" fill="#fff" font-size="6" font-weight="800" text-anchor="middle">STOP</text>`+
+    pill(110,124,"0 km/h","no"),"Stop");
+  const stopping=svg(220,140,sky+street+sideCar(78,104,104,"acc",1)+person(146,98,"ink",1.05)+
+    `<path d="M156 84h14M166 80l4 4-4 4" class="s-ink" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+badge(186,26,"5 min or less","go"),"Stopping");
+  const parking=svg(220,140,sky+street+`<rect x="150" y="34" width="56" height="54" rx="3" class="f-surf" stroke="var(--line)" stroke-width="1.5"/><rect x="164" y="58" width="16" height="30" class="f-mut" opacity=".55"/><rect x="184" y="46" width="14" height="12" fill="rgba(29,85,184,.25)"/>`+
+    sideCar(70,104,104,"mut")+person(134,98,"ink",1.05)+`<path d="M146 84h0" />`+badge(34,26,"over 5 min","no"),"Parking");
   return panels([
     [gauge,"Drive slowly (徐行)","A speed at which you can stop immediately, about 10 km/h or less. Not a stop."],
     [stop,"Stop (一時停止)","Wheels come to a complete stop at the line, even for a moment."],
@@ -367,7 +405,7 @@ V.slowstop=()=>{
 
 V.crosswalk=()=>{
   const a=svg(220,180,vroad(220,180,50,120)+zebra(50,120,46,26,6)+stopLine(50,170,84)+`<line x1="110" y1="0" x2="110" y2="40" class="v-dash"/><line x1="110" y1="92" x2="110" y2="180" class="v-dash"/>`+
-    car(80,118,22,36,"acc")+person(30,64,"amb",.9)+walker("M40 60 L180 60",5)+pill(160,130,"STOP","no"),"Pedestrian crossing");
+    car(80,118,24,38,"acc")+person(112,66,"amb",.95)+walker("M60 60 L180 60",5)+pill(150,104,"STOP","no"),"Pedestrian crossing");
   const b=svg(220,180,vroad(220,180,40,140)+zebra(40,140,46,26,7)+stopLine(40,180,84)+`<line x1="110" y1="92" x2="110" y2="180" class="v-dash"/>`+
     car(75,108,24,38,"mut")+person(75,64,"amb",.8,` opacity=".55"`)+car(145,150,22,36,"acc")+path("M145 130 L145 96","acc",2.6,"5 4")+pill(160,30,"STOP ONCE","no")+txt(75,140,"stopped car","s w"),"Stopped car before a crosswalk");
   return panels([
@@ -414,10 +452,10 @@ V.railx=()=>{
 
 V.breakdown=()=>{
   let s=`<rect width="680" height="190" class="v-bg"/><rect x="0" y="20" width="680" height="96" class="v-rd"/><rect x="0" y="116" width="680" height="26" class="v-rd" opacity=".8"/><line x1="0" y1="68" x2="680" y2="68" class="v-dash"/><line x1="0" y1="116" x2="680" y2="116" class="v-wl"/><line x1="0" y1="150" x2="680" y2="150" class="s-mut" stroke-width="5"/>`;
-  s+=car(560,129,40,18,"acc")+[540,580].map(x=>`<circle cx="${x}" cy="${x===540?121:137}" r="3.5" class="f-amb ${MOTION?"blink":""}"/><circle cx="${x}" cy="${x===540?137:121}" r="3.5" class="f-amb ${MOTION?"blink":""}"/>`).join("");
+  s+=car(560,129,56,22,"acc")+[[531,121],[531,137],[589,121],[589,137]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" class="f-amb ${MOTION?"blink":""}"/>`).join("");
   s+=`<polygon points="420,121 412,136 428,136" fill="none" stroke="var(--stop)" stroke-width="3"/>`+`<path d="M432 129H526" class="s-mut" stroke-width="1.5" stroke-dasharray="3 3"/>`;
   s+=person(600,176,"ink",.8)+person(620,176,"ink",.8);
-  s+=pill(560,104,"HAZARD LIGHTS","amb")+pill(420,104,"WARNING TRIANGLE","no")+pill(540,176,"BEHIND THE GUARDRAIL","go")+txt(90,166,"guardrail","s m");
+  s+=pill(560,104,"HAZARD LIGHTS","amb")+pill(420,104,"WARNING TRIANGLE","no")+pill(500,176,"BEHIND THE GUARDRAIL","go")+txt(90,166,"guardrail","s m");
   s+=mover("M-20 44 L700 44","paint",3.5,12,22)+mover("M-20 92 L700 92","paint",5,12,22);
   return `<div class="wide">${svg(680,190,s,"Breakdown on an expressway")}</div><figcaption>${tr("Hazard lights on, car on the shoulder, warning triangle behind it, and everyone waiting behind the guardrail.")}</figcaption>`;
 };
