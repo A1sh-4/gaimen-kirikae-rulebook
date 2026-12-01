@@ -12,6 +12,24 @@ const EXAM_N=50,PASS_N=45,EXAM_SECS=30*60;
 const ANCHOR={signals:"signals",signs:"signs",row:"junctions",peds:"peds",speed:"speed",pass:"overtake",park:"parking",rail:"rail",expwy:"expwy",law:"law",car:"vehicle",emerg:"emergency",hazard:"hazards",duties:"duties",licence:"licence"};
 const ruleLink=q=>`<a class="rl" href="../#${ANCHOR[q.t]||""}">${tr("Read the rule")} →</a>`;
 
+/* Question id -> rulebook diagram shown with the answer. */
+const QVIZ=Object.fromEntries(Object.entries({"signals#1":"signals-1 signals-21","signals#2":"signals-2 signals-3 signals-23","signals#6":"signals-4","signals#5":"signals-5","signals#4":"signals-6","signals#3":"signals-7 signals-14","signs#6.6":"signals-8","police#0":"signals-9 signals-10","police#1":"signals-11 signals-12","police":"signals-13","handsig#0":"signals-15","handsig#1":"signals-16","handsig#2":"signals-17","handsig#3":"signals-18","signs#0.0":"signs-1 signs-2","signs#0.1":"signs-3","slowstop#0":"signs-4 row-7 peds-6 peds-7 peds-16 speed-12 speed-13 speed-14 hazard-16","markings#1":"signs-5 signs-27 pass-24","markings#0":"signs-6 speed-1","markings#3":"signs-7","markings#7":"signs-8 signs-9","signs#2.0+2.1":"signs-11","signs#2.0":"signs-12","signs#5.0+5.2+5.4":"signs-13","signs#3.1":"signs-14","signs#6.1+6.2":"signs-15","markings#5":"signs-16 signs-17","markings#6":"signs-18 signs-19","signs#3.5":"signs-20 signs-35","signs#1.2":"signs-22","ovsigns#0":"signs-23 signs-24","ovsigns#1":"signs-25 signs-26","signs#0.3":"signs-28 signs-29","signs#1.3+1.4":"signs-32","signs#0.1+0.0":"signs-33","signs#1.0":"signs-34","signs#0.2":"signs-36 signs-37","signs#6.4+6.5":"signs-38","signs#6.0+6.1+6.3":"signs-39","signs#1.5":"signs-41","signs#3.1+6.3":"signs-42","signs#3.0+3.1":"signs-43","signs#3.2":"signs-44","priority#0":"row-1 row-2","priority#1":"row-3 row-4 row-18 row-26","priority#2":"row-5 row-6","turns#0":"row-8 row-14 hazard-10","turns#1":"row-9 row-22 row-27","turns#2":"row-10","roundabout":"row-15 row-16 row-23 row-24 row-25","crosswalk#0":"peds-1 peds-2 peds-3","crosswalk#1":"peds-4","overtake":"peds-5 pass-1 pass-2 pass-4 pass-5 pass-6 pass-7 pass-9 pass-15 pass-18 pass-21 pass-22","signs#1.3":"speed-4 speed-5 speed-7 speed-19 speed-20 speed-21 speed-22","signs#1.4":"speed-6","stopping":"speed-8 speed-9 speed-10 speed-11 speed-15 speed-17","doubleov":"pass-3 pass-19 pass-20","slowstop#2+3":"park-1 park-2 park-3","distances":"park-4 park-5 park-6 park-7 park-10 park-11 park-12 park-13 park-14 park-17 park-21 park-22","parkstrip":"park-15 park-16 park-20","railx":"rail-1 rail-2","railx#2":"rail-4","railx#1":"rail-8","railx#0":"rail-11","breakdown":"expwy-2 expwy-3 expwy-9","expressway":"expwy-4 expwy-5 expwy-13","mark":"car-1 car-2 car-3","evap":"car-6","blindspot":"car-19","emergency":"emerg-1 emerg-2 emerg-3","turns#3":"hazard-6"}).flatMap(([k,v])=>v.split(" ").map(id=>[id,k])));
+/* Draw a question's diagram: a whole rulebook figure, some of its panels ("turns#0+3") or some signs ("signs#1.3+1.4"). */
+function vizHTML(id){
+  const spec=QVIZ[id],G=window.GKV;if(!spec||!G)return "";
+  const [name,sel]=spec.split("#"),f=G.V[name];if(!f)return "";
+  let html=f();
+  if(sel){const tmp=document.createElement("div");tmp.innerHTML=html;
+    if(name==="signs"){const groups=tmp.querySelectorAll(".sgrp");
+      html=`<div class="signs">${sel.split("+").map(k=>{const[g,i]=k.split(".").map(Number),el=groups[g]&&groups[g].querySelectorAll(".sign")[i];return el?el.outerHTML:"";}).join("")}</div>`;}
+    else{const ps=tmp.querySelectorAll(".panel"),pick=sel.split("+").map(Number).map(i=>ps[i]).filter(Boolean);
+      html=`<div class="panels${pick.length===1?" one":""}">${pick.map(el=>el.outerHTML).join("")}</div>`;}}
+  return `<figure class="viz qviz">${html}</figure>`;
+}
+const fitViz=()=>{if(!window.GKV)return;document.querySelectorAll(".qviz").forEach(el=>{window.GKV.fit(el);
+  /* wide drawings scroll sideways on phones: start in the middle, where the action is */
+  el.querySelectorAll(".wide").forEach(w=>{const d=(w.scrollWidth-w.clientWidth)/2;if(d>0)w.scrollLeft=document.dir==="rtl"?-d:d;});});};
+
 /* ---------- storage (this browser only; shared by every language) ---------- */
 const KEY="gaimen-quiz-v1";
 let store={stats:{},mistakes:[],history:[]};
@@ -146,7 +164,7 @@ function renderExam(){
       <div aria-live="polite">${!picked?"":`<div class="feedback ${ok?"ok":"no"}">
         <span class="verdict">${ok?"✓ "+tr("Correct"):"✗ "+tr("Incorrect")}: ${tr("the answer is {a}",{a:tf(q.a)})}</span>
         <p class="why"><b>${tr("Why")}:</b> ${esc(q.e)}</p>
-        <p>${ruleLink(q)}</p></div>`}</div>
+        <p>${ruleLink(q)}</p></div>${vizHTML(q.id)}`}</div>
       <div class="qnav">
         <button type="button" class="btn" id="prev" ${ex.idx===0?"disabled":""}>← ${tr("Previous")}</button>
         ${picked?`<button type="button" class="btn pri" id="next">${nextLabel} → <span class="kbd">Enter</span></button>`:`<button type="button" class="btn ghost" id="skip" ${ex.idx===EXAM_N-1?"disabled":""}>${tr("Skip for now")} →</button>`}
@@ -165,6 +183,7 @@ function renderExam(){
   document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ex.idx=+b.dataset.jump;renderExam();});
   $("#submit").onclick=askSubmit;
   $("#quit").onclick=()=>confirmBox(tr("Quit this mock exam?"),tr("Your answers will not be scored or saved."),tr("Quit exam"),()=>{clearInterval(tick);state.exam=null;go("home");});
+  fitViz();
 }
 /* Answer once: lock it, show right/wrong and the rule straight away */
 function answerExam(v){const ex=state.exam,id=ex.ids[ex.idx];if(ex.ans[id]!==undefined)return;ex.ans[id]=v;renderExam();}
@@ -200,7 +219,7 @@ function renderResults(){
       <div class="mmeta"><span class="num">Q${n}</span><span>${esc(topicName(q.t))}</span>${q.n?`<span class="tag">${tr("New 2026")}</span>`:""}</div>
       <p class="q">${esc(q.q)}</p>
       <div class="mmeta"><span>${tr("Your answer")}: <b>${my===undefined?tr("No answer"):tf(my)}</b></span><span>${tr("Correct")}: <b>${tf(q.a)}</b></span></div>
-      <p>${esc(q.e)} ${ruleLink(q)}</p></div>`;}).join("");
+      <p>${esc(q.e)} ${ruleLink(q)}</p>${vizHTML(q.id)}</div>`;}).join("");
   const cells=ex.ids.map((id,i)=>{const ok=ex.ans[id]===BY_ID[id].a;return `<span class="cell ${ok?"right":"wrong"}" aria-label="${tr("Question {n}",{n:i+1})}: ${ok?tr("Correct"):tr("Wrong")}">${i+1}</span>`;}).join("");
   const msg=pass?(ex.score<48?tr("You cleared the 45-point pass mark, but only just. Aim for 48 or more to leave a margin on the day."):tr("You cleared the 45-point pass mark. Well done!"))
                 :tr("You needed 45 to pass, so you were {n} short.",{n:PASS_N-ex.score});
@@ -229,6 +248,7 @@ function renderResults(){
   $("#again").onclick=startExam;$("#home").onclick=()=>go("home");
   $("#tab-wrong").onclick=()=>{state.reviewTab="wrong";renderResults();};
   $("#tab-all").onclick=()=>{state.reviewTab="all";renderResults();};
+  fitViz();
 }
 
 /* ---------- keyboard ---------- */

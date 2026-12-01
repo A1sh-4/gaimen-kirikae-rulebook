@@ -489,16 +489,22 @@ V.blindspot=()=>{
 document.querySelectorAll("[data-viz]").forEach(el=>{const f=V[el.dataset.viz];if(f)el.insertAdjacentHTML("beforeend",f());});
 document.querySelectorAll(".brow").forEach((b,i)=>b.style.setProperty("--i",i));
 /* Keep every label pill inside its drawing (translations can be longer than English). */
-document.querySelectorAll(".viz svg").forEach(sv=>{const W=sv.viewBox.baseVal.width;sv.querySelectorAll("g.pill").forEach(g=>{
+const fitPills=(root=document)=>root.querySelectorAll(".viz svg").forEach(sv=>{const W=sv.viewBox.baseVal.width;sv.querySelectorAll("g.pill").forEach(g=>{
+  if(g.dataset.fit)return;g.dataset.fit="1";
   const r=g.querySelector("rect"),x=+r.getAttribute("x"),w=+r.getAttribute("width");let dx=0;
   if(w>W-4){const k=(W-4)/w;g.setAttribute("transform",`translate(${f1(2-x*k)} 0) scale(${k.toFixed(3)} 1)`);return;}
   if(x<2)dx=2-x;else if(x+w>W-2)dx=W-2-(x+w);if(dx)g.setAttribute("transform",`translate(${f1(dx)} 0)`);});});
 /* Same for plain diagram labels: nudge them inside the drawing, or squeeze them if they are wider than it. */
-const fitLabels=()=>document.querySelectorAll(".viz svg").forEach(sv=>{const W=sv.viewBox.baseVal.width;sv.querySelectorAll("text.vt").forEach(t=>{
+const fitLabels=(root=document)=>root.querySelectorAll(".viz svg").forEach(sv=>{const W=sv.viewBox.baseVal.width;sv.querySelectorAll("text.vt").forEach(t=>{
   if(t.closest("g.pill")||t.dataset.fit)return;let b;try{b=t.getBBox();}catch(e){return;}if(!b.width)return;t.dataset.fit="1";
   const x=+t.getAttribute("x");if(b.width>W-6){t.setAttribute("textLength",W-6);t.setAttribute("lengthAdjust","spacingAndGlyphs");t.setAttribute("x",W/2);t.setAttribute("text-anchor","middle");return;}
   if(b.x<3)t.setAttribute("x",f1(x+3-b.x));else if(b.x+b.width>W-3)t.setAttribute("x",f1(x-(b.x+b.width-(W-3))));});});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLabels);else fitLabels();
+fitPills();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());else fitLabels();
+/* The mock test reuses these drawings: it sets window.GK_DIAGRAMS_ONLY before loading this file,
+   so the rulebook study tools below don't run there. */
+window.GKV={V,fit:root=>{fitPills(root);fitLabels(root);}};
+if(window.GK_DIAGRAMS_ONLY)return;
 
 /* Reveal blocks as they scroll into view */
 if(MOTION&&"IntersectionObserver" in window){

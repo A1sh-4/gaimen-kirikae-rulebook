@@ -151,3 +151,10 @@ span.cell{cursor:default}
 @media print{.testbar,.ctrls,.navlinks{display:none!important}}
 .how{margin:0;padding-inline-start:1.2rem;display:grid;gap:6px}
 .start-test h2{font-size:clamp(1.4rem,3.5vw,1.9rem)}
+/* Rulebook diagram shown with the answer */
+.qviz{padding:12px 14px;gap:10px;background:var(--surface-2);border-color:transparent}
+.qviz .panels.one{grid-template-columns:minmax(0,380px)}
+.qviz .panels.one .panel svg{max-width:380px}
+.qviz .signs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.ritem .qviz{margin-top:8px}
+.qviz .wide svg{min-width:460px}
