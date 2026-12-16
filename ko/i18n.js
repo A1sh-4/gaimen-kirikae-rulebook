@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "자전거 옆을 지날 때",
   "Alcohol: breath level and points": "음주: 호흡 중 알코올 농도와 벌점",
   "Expect the worst": "최악의 상황을 예상하기",
-  "After an accident": "사고가 났을 때"
+  "After an accident": "사고가 났을 때",
+  "Skip to content": "본문으로 건너뛰기",
+  "Share this guide": "이 가이드 공유",
+  "Share this test": "이 시험 공유"
 };

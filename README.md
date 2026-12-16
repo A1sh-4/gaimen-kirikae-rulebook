@@ -37,6 +37,7 @@ Every Japanese traffic rule the 50-question true/false knowledge test draws on, 
 - Light, dark and automatic themes, plus text-size buttons
 - Works on phones; right-to-left layout for Arabic, Persian and Urdu
 - Respects *reduce motion* settings, and prints cleanly
+- Share buttons, a skip-to-content link for keyboard users, and it can be added to a phone's home screen
 
 ## Languages
 
@@ -74,6 +75,7 @@ Plain static HTML, CSS and JavaScript. There's no framework and no build step to
 | `assets/mock.css`, `assets/mock.js` | Mock test engine |
 | `tools/` | Translation guide, checks and the build script |
 | `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg` | Search and sharing |
+| `manifest.webmanifest`, `icon-*.png` | Home-screen install: app name, colours and icons |
 | `404.html` | "Page not found" page with links back to the rulebook and mock test |
 
 ### Updating content

@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "စက်ဘီးကို ဖြတ်ကျော်ခြင်း",
   "Alcohol: breath level and points": "အရက်: အသက်ရှူလေထဲရှိ ပမာဏနှင့် အမှတ်များ",
   "Expect the worst": "အဆိုးဆုံးကို ကြိုတင်မျှော်လင့်ပါ",
-  "After an accident": "မတော်တဆမှု ဖြစ်ပြီးနောက်"
+  "After an accident": "မတော်တဆမှု ဖြစ်ပြီးနောက်",
+  "Skip to content": "အကြောင်းအရာသို့ ကျော်သွားရန်",
+  "Share this guide": "ဤလမ်းညွှန်ကို မျှဝေပါ",
+  "Share this test": "ဤစာမေးပွဲကို မျှဝေပါ"
 };

@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "Pasar a una bicicleta",
   "Alcohol: breath level and points": "Alcohol: nivel en aliento y puntos",
   "Expect the worst": "Espere lo peor",
-  "After an accident": "Después de un accidente"
+  "After an accident": "Después de un accidente",
+  "Skip to content": "Saltar al contenido",
+  "Share this guide": "Compartir esta guía",
+  "Share this test": "Compartir este examen"
 };

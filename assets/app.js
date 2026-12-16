@@ -618,7 +618,16 @@ fitPills();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());else fitLabels();
 /* The mock test reuses these drawings: it sets window.GK_DIAGRAMS_ONLY before loading this file,
    so the rulebook study tools below don't run there. */
-window.GKV={V,fit:root=>{fitPills(root);fitLabels(root);},ico,IC,stepper};
+/* ---------- skip link and share (used by the rulebook and the mock test) ---------- */
+const SHARE_ICON=`<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/><path d="M7 9l6-3.4M7 11l6 3.4"/></svg>`;
+/* Opens the phone's share sheet where there is one; otherwise copies the link. `say` shows a short message. */
+function shareLink(say){const url=location.origin+location.pathname,title=document.title;
+  if(navigator.share){navigator.share({title,url}).catch(()=>{});return;}
+  const done=()=>say(tr("Link copied"));if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>prompt("",url));else prompt("",url);}
+function addSkipLink(target){if(document.querySelector(".skip")||!document.getElementById(target))return;
+  document.body.insertAdjacentHTML("afterbegin",`<a class="skip" href="#${target}">${tr("Skip to content")}</a>`);
+  const el=document.getElementById(target);if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");}
+window.GKV={V,fit:root=>{fitPills(root);fitLabels(root);},ico,IC,stepper,shareLink,addSkipLink,SHARE_ICON};
 if(window.GK_DIAGRAMS_ONLY)return;
 
 /* Reveal blocks as they scroll into view */
@@ -720,6 +729,8 @@ chips.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode,true)));
 const store={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}};
 const toast=(()=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);let h;
   return msg=>{t.textContent=msg;t.classList.add("show");clearTimeout(h);h=setTimeout(()=>t.classList.remove("show"),1800);};})();
+{const lk=document.querySelector(".luck");if(lk){lk.insertAdjacentHTML("beforeend",`<p><button type="button" class="btn share-btn">${SHARE_ICON}<span>${tr("Share this guide")}</span></button></p>`);
+  lk.querySelector(".share-btn").addEventListener("click",()=>shareLink(toast));}}
 const ICON={
   link:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   search:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -838,4 +849,7 @@ if(dmq.addEventListener) dmq.addEventListener("change",onSys); else if(dmq.addLi
 /* Close the language menu when clicking elsewhere or pressing Escape */
 (function(){const m=document.querySelector("details.lang");if(!m)return;
 document.addEventListener("click",e=>{if(m.open&&!m.contains(e.target))m.open=false;});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus();}});})();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.open){m.open=false;m.querySelector("summary").focus();}});
+})();
+/* last, so it is the first thing a keyboard user reaches (the mock test adds its own) */
+if(window.GKV&&!window.GK_DIAGRAMS_ONLY)window.GKV.addSkipLink("main");

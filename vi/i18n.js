@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "Vượt qua xe đạp",
   "Alcohol: breath level and points": "Rượu bia: nồng độ trong hơi thở và điểm phạt",
   "Expect the worst": "Lường trước tình huống xấu nhất",
-  "After an accident": "Sau khi xảy ra tai nạn"
+  "After an accident": "Sau khi xảy ra tai nạn",
+  "Skip to content": "Chuyển đến nội dung",
+  "Share this guide": "Chia sẻ tài liệu này",
+  "Share this test": "Chia sẻ bài thi này"
 };

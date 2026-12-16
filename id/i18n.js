@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "Melewati sepeda",
   "Alcohol: breath level and points": "Alkohol: kadar napas dan poin",
   "Expect the worst": "Perkirakan kemungkinan terburuk",
-  "After an accident": "Setelah kecelakaan"
+  "After an accident": "Setelah kecelakaan",
+  "Skip to content": "Langsung ke konten",
+  "Share this guide": "Bagikan panduan ini",
+  "Share this test": "Bagikan tes ini"
 };

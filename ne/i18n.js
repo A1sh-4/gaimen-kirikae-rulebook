@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "साइकललाई उछिन्दा",
   "Alcohol: breath level and points": "मदिरा: सासमा मात्रा र अंक",
   "Expect the worst": "सबैभन्दा खराब अवस्थाको अनुमान गर्नुहोस्",
-  "After an accident": "दुर्घटना भएपछि"
+  "After an accident": "दुर्घटना भएपछि",
+  "Skip to content": "सामग्रीमा जानुहोस्",
+  "Share this guide": "यो गाइड सेयर गर्नुहोस्",
+  "Share this test": "यो परीक्षा सेयर गर्नुहोस्"
 };

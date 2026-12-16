@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "Унадаг дугуйн хажуугаар өнгөрөх",
   "Alcohol: breath level and points": "Архи: амьсгал дахь хэмжээ ба оноо",
   "Expect the worst": "Хамгийн мууг урьдчилан тооц",
-  "After an accident": "Осол гарсны дараа"
+  "After an accident": "Осол гарсны дараа",
+  "Skip to content": "Агуулга руу шилжих",
+  "Share this guide": "Энэ гарын авлагыг хуваалцах",
+  "Share this test": "Энэ шалгалтыг хуваалцах"
 };

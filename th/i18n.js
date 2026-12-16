@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "การขับผ่านจักรยาน",
   "Alcohol: breath level and points": "แอลกอฮอล์: ระดับในลมหายใจและคะแนน",
   "Expect the worst": "คาดการณ์สิ่งเลวร้ายที่สุดไว้ก่อน",
-  "After an accident": "หลังเกิดอุบัติเหตุ"
+  "After an accident": "หลังเกิดอุบัติเหตุ",
+  "Skip to content": "ข้ามไปยังเนื้อหา",
+  "Share this guide": "แชร์คู่มือนี้",
+  "Share this test": "แชร์ข้อสอบนี้"
 };

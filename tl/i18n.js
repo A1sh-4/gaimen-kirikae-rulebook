@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "Paglampas sa bisikleta",
   "Alcohol: breath level and points": "Alak: antas sa hininga at puntos",
   "Expect the worst": "Asahan ang pinakamasama",
-  "After an accident": "Pagkatapos ng aksidente"
+  "After an accident": "Pagkatapos ng aksidente",
+  "Skip to content": "Lumaktaw sa nilalaman",
+  "Share this guide": "Ibahagi ang gabay na ito",
+  "Share this test": "Ibahagi ang test na ito"
 };

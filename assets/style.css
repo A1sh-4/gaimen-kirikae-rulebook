@@ -509,3 +509,8 @@ html.filtering .start,html.filtering .sec-next,html.filtering .luck{display:none
 .alc-c.a0{background:var(--amber-soft);border-color:var(--amber)}.alc-c.a0 b{color:var(--amber)}
 .alc-c.a1,.alc-c.a2,.alc-c.a3{background:var(--stop-soft);border-color:var(--stop)}.alc-c.a1 b,.alc-c.a2 b,.alc-c.a3 b{color:var(--stop)}
 .alc-c.a2{border-top-width:9px}.alc-c.a3{border-top-width:13px}
+/* skip link: appears only when reached with the keyboard */
+.skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:1000;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none;outline:3px solid var(--focus);outline-offset:2px}
+.share-btn svg{flex:none}
+@media print{.skip,.share-btn{display:none}}

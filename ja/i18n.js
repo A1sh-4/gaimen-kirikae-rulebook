@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "自転車の横を通るとき",
   "Alcohol: breath level and points": "飲酒：呼気濃度と違反点数",
   "Expect the worst": "最悪の事態を予測する",
-  "After an accident": "事故を起こしたとき"
+  "After an accident": "事故を起こしたとき",
+  "Skip to content": "本文へスキップ",
+  "Share this guide": "このガイドを共有",
+  "Share this test": "このテストを共有"
 };

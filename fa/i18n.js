@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "عبور از کنار دوچرخه",
   "Alcohol: breath level and points": "الکل: میزان در تنفس و امتیازها",
   "Expect the worst": "بدترین حالت را پیش‌بینی کنید",
-  "After an accident": "پس از تصادف"
+  "After an accident": "پس از تصادف",
+  "Skip to content": "رفتن به محتوا",
+  "Share this guide": "اشتراک‌گذاری این راهنما",
+  "Share this test": "اشتراک‌گذاری این آزمون"
 };

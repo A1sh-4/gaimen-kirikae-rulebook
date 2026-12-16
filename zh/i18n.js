@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "超过自行车",
   "Alcohol: breath level and points": "酒精：呼气浓度与扣分",
   "Expect the worst": "做最坏的打算",
-  "After an accident": "发生事故后"
+  "After an accident": "发生事故后",
+  "Skip to content": "跳到正文",
+  "Share this guide": "分享本指南",
+  "Share this test": "分享本测试"
 };

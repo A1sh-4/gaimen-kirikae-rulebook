@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "المرور بجانب دراجة",
   "Alcohol: breath level and points": "الكحول: مستواه في النفَس والنقاط",
   "Expect the worst": "توقّع الأسوأ",
-  "After an accident": "بعد وقوع حادث"
+  "After an accident": "بعد وقوع حادث",
+  "Skip to content": "تخطَّ إلى المحتوى",
+  "Share this guide": "شارك هذا الدليل",
+  "Share this test": "شارك هذا الاختبار"
 };

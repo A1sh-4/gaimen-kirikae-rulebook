@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "බයිසිකලයක් පසු කිරීම",
   "Alcohol: breath level and points": "මත්පැන්: හුස්මේ මට්ටම සහ ලකුණු",
   "Expect the worst": "නරකම දේ අපේක්ෂා කරන්න",
-  "After an accident": "අනතුරකින් පසු"
+  "After an accident": "අනතුරකින් පසු",
+  "Skip to content": "අන්තර්ගතයට යන්න",
+  "Share this guide": "මෙම මාර්ගෝපදේශය බෙදාගන්න",
+  "Share this test": "මෙම පරීක්ෂණය බෙදාගන්න"
 };

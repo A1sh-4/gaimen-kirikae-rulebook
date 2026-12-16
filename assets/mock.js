@@ -97,7 +97,7 @@ function renderHome(){
   <div class="mstack">
     <section class="card mode mode-exam start-test">
       <div class="start-hero"><div class="start-hero-txt"><h2>${tr("Mock test: 50 random questions")}</h2>
-        <div class="row"><button type="button" class="btn pri big" id="start-exam">${tr("Start the test")} →</button></div></div>${HERO}</div>
+        <div class="row"><button type="button" class="btn pri big" id="start-exam">${tr("Start the test")} →</button>${G?`<button type="button" class="btn share-btn" data-share>${G.SHARE_ICON}<span>${tr("Share this test")}</span></button>`:""}</div></div>${HERO}</div>
       ${G?`<p class="vsub">${tr("How the test works")}</p>${howSteps()}`:`<ul class="how">
         <li>${tr("Every test is 50 new random questions from all topics.")}</li>
         <li>${tr("The 30-minute timer starts as soon as you press Start.")}</li>
@@ -247,7 +247,7 @@ function renderResults(){
         <p>${msg}</p>
         <p class="muted">${ex.timeUp?tr("You went over the 30-minute limit (time used: {t}). Practise answering faster.",{t:`<span class="num">${fmt(ex.used)}</span>`}):tr("Time used: {t} of 30:00.",{t:`<span class="num">${fmt(ex.used)}</span>`})}</p>
         <div class="row">
-          <button type="button" class="btn pri" id="again">${tr("Start a new test")}</button>
+          <button type="button" class="btn pri" id="again">${tr("Start a new test")}</button>${G?`<button type="button" class="btn share-btn" data-share>${G.SHARE_ICON}<span>${tr("Share this test")}</span></button>`:""}
           <button type="button" class="btn ghost" id="home">${tr("Home")}</button>
         </div>
       </div>
@@ -266,6 +266,10 @@ function renderResults(){
   $("#tab-all").onclick=()=>{state.reviewTab="all";renderResults();};
   fitViz();
 }
+
+/* share buttons (home and results) and the skip link */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(b&&G)G.shareLink(toastMsg);});
+if(G)G.addSkipLink("app");
 
 /* ---------- keyboard ---------- */
 document.addEventListener("keydown",e=>{

@@ -509,5 +509,8 @@ window.I18N = {
   "Passing a bicycle": "ការបើកហួសកង់",
   "Alcohol: breath level and points": "ជាតិអាល់កុល៖ កម្រិតក្នុងខ្យល់ដង្ហើម និងពិន្ទុ",
   "Expect the worst": "គិតទុកពីករណីអាក្រក់បំផុត",
-  "After an accident": "ក្រោយពេលមានគ្រោះថ្នាក់"
+  "After an accident": "ក្រោយពេលមានគ្រោះថ្នាក់",
+  "Skip to content": "រំលងទៅមាតិកា",
+  "Share this guide": "ចែករំលែកមគ្គុទ្ទេសក៍នេះ",
+  "Share this test": "ចែករំលែកការប្រឡងនេះ"
 };
