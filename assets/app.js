@@ -536,6 +536,63 @@ V.tricks=()=>{const sw=`<svg class="sw" viewBox="0 0 24 24" aria-hidden="true" f
   g.insertAdjacentHTML("beforebegin",`<figure class="viz welcome" data-viz="${viz}"><span class="ttl">${tr(title)}</span></figure>`);
 });
 
+/* ---------- more illustrations (v3): lanes, limits, bicycles, alcohol, hazards, accidents ---------- */
+V.lanes=()=>{
+  const lane=(x,h)=>`<line x1="${x}" y1="0" x2="${x}" y2="${h}" class="v-dash"/>`;
+  const edge=(x,h)=>`<line x1="${x}" y1="0" x2="${x}" y2="${h}" class="v-wl"/>`;
+  const a=svg(220,190,`<rect width="220" height="190" class="v-bg"/><rect x="50" y="0" width="120" height="190" class="v-rd"/>`+edge(50,190)+edge(170,190)+lane(110,150)+
+    car(80,92,24,40,"mut")+mover("M140 200 L140 -20","acc",3.2,13,22)+arrow(140,128,140,96,"acc",2.6)+
+    pill(80,170,"drive","go",56)+pill(140,170,"overtake","acc",56),"Two lanes your way");
+  const b=svg(220,190,`<rect width="220" height="190" class="v-bg"/><rect x="35" y="0" width="150" height="190" class="v-rd"/>`+edge(35,190)+edge(185,190)+lane(85,150)+lane(135,150)+
+    car(60,104,22,36,"mut")+car(110,70,22,36,"mut")+mover("M160 200 L160 -20","acc",3.6,12,20)+
+    `<rect x="136" y="0" width="48" height="150" fill="var(--accent)" opacity=".12"/>`+
+    pill(85,170,"drive","go",96)+pill(160,170,"overtake","acc",46),"Three or more lanes");
+  return panels([
+    [a,"Two lanes your way","Drive in the left lane. Use the right lane to overtake or turn right."],
+    [b,"Three or more lanes","Keep the rightmost lane free for overtaking. Slower vehicles keep left."]
+  ]);
+};
+V.limits=()=>{
+  const max=n=>svg(80,80,`<circle cx="40" cy="40" r="37" fill="#fff"/><circle cx="40" cy="40" r="35" fill="#d7262f"/><circle cx="40" cy="40" r="27" fill="#fff"/><text x="40" y="${n.length>2?50:52}" text-anchor="middle" font-size="${n.length>2?26:34}" font-weight="800" fill="#1d4fa5" font-family="Overpass,system-ui,sans-serif">${n}</text>`,"sign");
+  const min=n=>svg(80,80,`<circle cx="40" cy="40" r="37" fill="#fff"/><circle cx="40" cy="40" r="35" fill="#1d4fa5"/><text x="40" y="50" text-anchor="middle" font-size="32" font-weight="800" fill="#fff" font-family="Overpass,system-ui,sans-serif">${n}</text><line x1="22" y1="58" x2="58" y2="58" stroke="#fff" stroke-width="4"/>`,"sign");
+  return `<div class="signs">${[[max("60"),"Road with a center line",""],[max("30"),"Road with no center line","New 2026"],[max("100"),"Expressway",""],[min("50"),"Expressway minimum",""],[max("30"),"Moped",""]]
+    .map(([g,n,d])=>`<div class="sign">${g}<p><b>${tr(n)}</b>${d?`<span class="tag">${tr(d)}</span>`:""}</p></div>`).join("")}</div>`;
+};
+V.bikepass=()=>{
+  const road=`<rect width="220" height="180" class="v-bg"/><rect x="40" y="0" width="140" height="180" class="v-rd"/><line x1="40" y1="0" x2="40" y2="180" class="v-wl"/><line x1="110" y1="0" x2="110" y2="180" class="v-dash"/>`;
+  const gap=(x1,x2,c)=>`<line x1="${x1}" y1="92" x2="${x2}" y2="92" class="s-${c}" stroke-width="2.6"/><line x1="${x1}" y1="85" x2="${x1}" y2="99" class="s-${c}" stroke-width="2.6"/><line x1="${x2}" y1="85" x2="${x2}" y2="99" class="s-${c}" stroke-width="2.6"/>`;
+  const a=svg(220,180,road+cyclist(54,92,.95)+car(94,96,24,40,"acc")+gap(65,81,"go")+arrow(94,66,94,38,"acc",2.6)+pill(110,160,"about 1 m","go"),"Enough space");
+  const b=svg(220,180,road+cyclist(54,92,.95)+car(82,96,24,40,"acc")+gap(65,69,"no")+car(134,60,24,40,"mut")+pill(110,160,"20–30 km/h","no"),"Not enough space");
+  return panels([
+    [a,"Enough space","Keep about 1 m beside the bicycle as you pass."],
+    [b,"Not enough space","Slow to about 20–30 km/h to pass. The horn does not replace this."]
+  ]);
+};
+V.alcohol=()=>`<div class="alc">${[["< 0.15 mg/L","a0","Still not allowed",""],["0.15 – 0.25 mg/L","a1","13 points",""],["≥ 0.25 mg/L","a2","25 points","Licence revoked"]]
+    .map(([h,c,t,u])=>`<div class="alc-c ${c}"><span class="num" dir="ltr">${h}</span><b>${tr(t)}</b>${u?`<small>${tr(u)}</small>`:""}</div>`).join("")}`+
+  `<div class="alc-c a3"><span>${tr("Drunk: unable to drive normally")}</span><b>${tr("35 points")}</b><small>${tr("Licence revoked")}</small></div></div>`;
+V.hazards=()=>{
+  const road=`<rect width="220" height="180" class="v-bg"/><rect x="50" y="0" width="120" height="180" class="v-rd"/><line x1="110" y1="0" x2="110" y2="180" class="v-dash"/>`;
+  const warn=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -12L12 9H-12Z" fill="var(--stop)"/><path d="M0 -5V3M0 6.2v.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  const a=svg(220,180,road+person(24,62,"amb",.9)+path("M34 60 L70 60","amb",2.2,"4 4")+walker("M40 74 L96 74",2.6)+car(82,132,24,40,"acc")+warn(82,96),"A ball rolls out");
+  const b=svg(220,180,road+`<rect x="56" y="44" width="34" height="74" rx="5" class="f-mut" stroke="rgba(0,0,0,.3)"/><rect x="60" y="50" width="26" height="10" rx="2" fill="rgba(14,22,40,.6)"/><rect x="60" y="102" width="26" height="8" rx="2" fill="rgba(14,22,40,.5)"/>`+
+    person(73,30,"amb",.8,` opacity=".6"`)+walker("M73 30 L150 30",3)+car(134,140,24,40,"acc")+path("M134 116 L134 60","acc",2.6,"5 4")+warn(134,44),"A bus at a stop");
+  const c=svg(220,180,road+car(66,60,22,38,"mut")+car(66,120,22,38,"mut")+`<path d="M77 108 L96 100" class="s-ink" stroke-width="3.4" stroke-linecap="round"/>`+
+    person(48,92,"amb",.7,` opacity=".7"`)+car(126,150,24,40,"acc")+path("M126 126 L126 70","acc",2.6,"5 4")+warn(100,82),"Parked cars");
+  return panels([
+    [a,"A ball rolls out","A child may run after it. Slow down and be ready to stop."],
+    [b,"A bus at a stop","People may cross in front of or behind it. Slow down and leave space."],
+    [c,"Parked cars","A door may open or someone may step out. Keep space and slow down."]
+  ]);
+};
+V.accident=()=>stepper([["sign","Stop at once"],["warn","Prevent a second accident","Hazard lights and warning triangle"],["aid","Help the injured","Ambulance: 119"],["shield","Report to the police","Police: 110, for every accident"]],1);
+[["position",1,"lanes","Which lane to use"],["speed",0,"limits","Speed limits when there is no sign"],["peds",2,"bikepass","Passing a bicycle"],
+ ["law",0,"alcohol","Alcohol: breath level and points"],["emergency",1,"accident","After an accident"]].forEach(([id,gi,viz,title])=>{
+  const g=document.querySelectorAll(`#${id} > .grp`)[gi];if(!g)return;
+  g.insertAdjacentHTML("afterend",`<figure class="viz" data-viz="${viz}"><span class="ttl">${tr(title)}</span></figure>`);
+});
+{const hz=document.querySelector("#hazards > .intro");if(hz)hz.insertAdjacentHTML("afterend",`<figure class="viz" data-viz="hazards"><span class="ttl">${tr("Expect the worst")}</span></figure>`);}
+
 /* Place the extra figures after a group inside a section (by section id and group index). */
 [["terms",0,"slowstop","Drive slowly, stop, stopping and parking"],["peds",0,"crosswalk","At a crosswalk"],["overtake",1,"doubleov","Double overtaking"],
  ["parking",3,"parkstrip","Where to park"],["rail",0,"railx","Railway crossing: three steps"],["expwy",4,"breakdown","Breakdown on an expressway"],
