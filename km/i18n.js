@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "ត្រូវតែ",
   "Overtaking": "ការវ៉ាជែង",
   "Passing": "ការបើកហួស",
-  "Pick a topic": "ជ្រើសរើសប្រធានបទ"
+  "Pick a topic": "ជ្រើសរើសប្រធានបទ",
+  "How the test works": "របៀបដំណើរការនៃការប្រឡង",
+  "Press Start": "ចុច ចាប់ផ្ដើម",
+  "The 30-minute timer starts": "នាឡិកាកំណត់ 30 នាទីចាប់ផ្ដើម",
+  "Answer True or False": "ឆ្លើយ ត្រូវ ឬ ខុស",
+  "50 random questions": "សំណួរចៃដន្យ 50",
+  "See the answer": "មើលចម្លើយ",
+  "With the rule explained": "មានការពន្យល់ច្បាប់",
+  "Get your score": "មើលពិន្ទុរបស់អ្នក",
+  "45 or more is a pass": "45 ឬច្រើនជាងនេះគឺជាប់",
+  "What the test covers": "ខ្លឹមសារនៃការប្រឡង"
 };

@@ -427,7 +427,7 @@ window.I18N = {
   "the answer is {a}": "відповідь — {a}",
   "wrong": "неправильно",
   "The test at a glance": "Коротко про іспит",
-  "true/false questions": "запитань «правильно/неправильно»",
+  "true/false questions": "запитань «правда/неправда»",
   "correct to pass (90%)": "правильних відповідей для складання (90%)",
   "minutes": "хвилин",
   "languages": "мова",
@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Зобов'язаний",
   "Overtaking": "Обгін",
   "Passing": "Випередження",
-  "Pick a topic": "Оберіть тему"
+  "Pick a topic": "Оберіть тему",
+  "How the test works": "Як проходить тест",
+  "Press Start": "Натисніть «Почати»",
+  "The 30-minute timer starts": "Запускається 30-хвилинний таймер",
+  "Answer True or False": "Відповідайте «правда» або «неправда»",
+  "50 random questions": "50 випадкових запитань",
+  "See the answer": "Дивіться відповідь",
+  "With the rule explained": "З поясненням правила",
+  "Get your score": "Дізнайтеся свій результат",
+  "45 or more is a pass": "45 і більше — складено",
+  "What the test covers": "Що охоплює тест"
 };

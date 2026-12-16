@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "يجب",
   "Overtaking": "التجاوز",
   "Passing": "المرور الجانبي",
-  "Pick a topic": "اختر موضوعًا"
+  "Pick a topic": "اختر موضوعًا",
+  "How the test works": "كيف يسير الاختبار",
+  "Press Start": "اضغط «ابدأ»",
+  "The 30-minute timer starts": "يبدأ مؤقت الـ 30 دقيقة",
+  "Answer True or False": "أجب بصح أو خطأ",
+  "50 random questions": "50 سؤالًا عشوائيًا",
+  "See the answer": "شاهد الإجابة",
+  "With the rule explained": "مع شرح القاعدة",
+  "Get your score": "اعرف نتيجتك",
+  "45 or more is a pass": "45 أو أكثر يعني النجاح",
+  "What the test covers": "ما يغطيه الاختبار"
 };

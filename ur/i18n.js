@@ -427,7 +427,7 @@ window.I18N = {
   "the answer is {a}": "جواب {a} ہے",
   "wrong": "غلط",
   "The test at a glance": "امتحان ایک نظر میں",
-  "true/false questions": "صحیح/غلط سوالات",
+  "true/false questions": "درست/غلط سوالات",
   "correct to pass (90%)": "درست جوابات پر پاس (90%)",
   "minutes": "منٹ",
   "languages": "زبانیں",
@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "لازمی ہے",
   "Overtaking": "اوورٹیک کرنا",
   "Passing": "پاس کرنا",
-  "Pick a topic": "موضوع منتخب کریں"
+  "Pick a topic": "موضوع منتخب کریں",
+  "How the test works": "ٹیسٹ کیسے چلتا ہے",
+  "Press Start": "شروع دبائیں",
+  "The 30-minute timer starts": "30 منٹ کا ٹائمر شروع ہو جاتا ہے",
+  "Answer True or False": "درست یا غلط میں جواب دیں",
+  "50 random questions": "50 بے ترتیب سوالات",
+  "See the answer": "جواب دیکھیں",
+  "With the rule explained": "قاعدے کی وضاحت کے ساتھ",
+  "Get your score": "اپنا اسکور دیکھیں",
+  "45 or more is a pass": "45 یا اس سے زیادہ پر پاس",
+  "What the test covers": "ٹیسٹ میں کیا کیا آتا ہے"
 };

@@ -158,3 +158,16 @@ span.cell{cursor:default}
 .qviz .signs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .ritem .qviz{margin-top:8px}
 .qviz .wide svg{min-width:460px}
+/* ---------- visual start on the home screen ---------- */
+.start-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:16px 28px;align-items:center}
+.start-hero-txt{display:grid;gap:16px;align-content:center}
+.hero-pic{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(19,32,58,.12))}
+@media (max-width:640px){.start-hero{grid-template-columns:minmax(0,1fr)}.hero-pic{max-width:300px}}
+.start-test .vsub{margin-top:8px}
+.start-test .stepper{padding-block:6px 2px}
+.covers{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.covers .vsub{margin:0}
+.tg{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;font-weight:700;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.covers .tgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+.spec .ico{width:30px;height:30px;grid-row:span 2;opacity:.85}

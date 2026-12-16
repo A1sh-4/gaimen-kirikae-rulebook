@@ -69,6 +69,21 @@ const setChrome=testing=>{band.hidden=testing;if(foot)foot.hidden=testing;if(!te
 /* Warn before leaving an exam in progress */
 addEventListener("beforeunload",e=>{if(state.view==="exam"&&state.exam&&!state.exam.done){e.preventDefault();e.returnValue="";}});
 
+/* ---------- pictures for the home screen (icons and steps come from the rulebook script) ---------- */
+const G=window.GKV||null;
+const TOPIC_ICON={signals:"light",signs:"sign",row:"cross",peds:"walk",speed:"gauge",pass:"pass",park:"park",rail:"rail",expwy:"road",law:"glass",car:"wheel",emerg:"aid",hazard:"warn",duties:"shield",licence:"card"};
+/* A schematic question card: statement, True / False, and the green "correct" panel. No words, so nothing to translate. */
+const HERO=`<svg class="hero-pic" viewBox="0 0 260 172" aria-hidden="true"><rect x="1" y="1" width="258" height="170" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+  <rect x="16" y="16" width="54" height="12" rx="6" fill="var(--accent)" opacity=".25"/><rect x="186" y="12" width="58" height="20" rx="10" fill="var(--accent-soft)"/><circle cx="198" cy="22" r="5" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M198 19v3l2 1.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><rect x="208" y="19" width="28" height="6" rx="3" fill="var(--accent)" opacity=".6"/>
+  <rect x="16" y="42" width="228" height="9" rx="4.5" fill="var(--ink)" opacity=".75"/><rect x="16" y="58" width="150" height="9" rx="4.5" fill="var(--ink)" opacity=".75"/>
+  <rect x="16" y="80" width="108" height="34" rx="9" fill="var(--go-soft)" stroke="var(--go)" stroke-width="2.5"/><circle cx="70" cy="97" r="8" fill="none" stroke="var(--go)" stroke-width="3"/>
+  <rect x="136" y="80" width="108" height="34" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><path d="M183 90l14 14M197 90l-14 14" stroke="var(--stop)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <rect x="16" y="124" width="228" height="34" rx="9" fill="var(--go-soft)"/><rect x="16" y="124" width="5" height="34" rx="2.5" fill="var(--go)"/><path d="M30 141l5 5 9-10" fill="none" stroke="var(--go)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="133" width="120" height="6" rx="3" fill="var(--go)" opacity=".7"/><rect x="54" y="144" width="170" height="6" rx="3" fill="var(--muted)" opacity=".5"/></svg>`;
+const howSteps=()=>G?G.stepper([["play","Press Start","The 30-minute timer starts"],["tf","Answer True or False","50 random questions"],["bulb","See the answer","With the rule explained"],["ring","Get your score","45 or more is a pass"]],1):"";
+const topicGrid=()=>G?`<div class="covers"><p class="vsub">${tr("What the test covers")}</p><div class="tgrid">${Object.keys(TOPICS).map(k=>`<span class="tg">${G.ico(G.IC[TOPIC_ICON[k]]||G.IC.book)}<span>${esc(topicName(k))}</span></span>`).join("")}</div></div>`:"";
+/* icons on the four header tiles (the text is already in the page) */
+if(G)document.querySelectorAll(".specs .spec").forEach((el,i)=>{const n=["sheet","ring","clock","book"][i];if(n&&!el.querySelector(".ico"))el.insertAdjacentHTML("afterbegin",G.ico(G.IC[n]));});
+
 /* ---------- home ---------- */
 function topicAccuracy(){const agg={};for(const[id,s]of Object.entries(store.stats)){const q=BY_ID[id];if(!q)continue;const a=agg[q.t]||(agg[q.t]={seen:0,right:0});a.seen+=s.seen;a.right+=s.right;}return agg;}
 function renderHome(){
@@ -81,14 +96,15 @@ function renderHome(){
   app.innerHTML=`
   <div class="mstack">
     <section class="card mode mode-exam start-test">
-      <h2>${tr("Mock test: 50 random questions")}</h2>
-      <ul class="how">
+      <div class="start-hero"><div class="start-hero-txt"><h2>${tr("Mock test: 50 random questions")}</h2>
+        <div class="row"><button type="button" class="btn pri big" id="start-exam">${tr("Start the test")} →</button></div></div>${HERO}</div>
+      ${G?`<p class="vsub">${tr("How the test works")}</p>${howSteps()}`:`<ul class="how">
         <li>${tr("Every test is 50 new random questions from all topics.")}</li>
         <li>${tr("The 30-minute timer starts as soon as you press Start.")}</li>
         <li>${tr("Answer True or False. You see straight away if you were right, with a short explanation of the rule.")}</li>
         <li>${tr("You pass with 45 or more correct (90%), just like the real test.")}</li>
-      </ul>
-      <div class="row"><button type="button" class="btn pri big" id="start-exam">${tr("Start the test")} →</button></div>
+      </ul>`}
+      ${topicGrid()}
     </section>
     <section class="card">
       <p class="eyebrow">${tr("Your progress (saved in this browser)")}</p>

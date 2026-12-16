@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "必须",
   "Overtaking": "超车",
   "Passing": "超过",
-  "Pick a topic": "选择主题"
+  "Pick a topic": "选择主题",
+  "How the test works": "考试流程",
+  "Press Start": "点击“开始”",
+  "The 30-minute timer starts": "30 分钟计时开始",
+  "Answer True or False": "回答对或错",
+  "50 random questions": "随机 50 题",
+  "See the answer": "查看答案",
+  "With the rule explained": "附规则讲解",
+  "Get your score": "查看成绩",
+  "45 or more is a pass": "答对 45 题及以上合格",
+  "What the test covers": "考试范围"
 };

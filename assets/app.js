@@ -509,6 +509,9 @@ const IC={
   shield:`<path d="M24 5l16 6v11c0 10-7 17-16 21C15 39 8 32 8 22V11z"/><path d="M17 23l5 5 9-10"/>`,
   aid:`<rect x="6" y="6" width="36" height="36" rx="8"/><path d="M24 14v20M14 24h20"/>`,
   star:`<path d="M24 5l5.6 12 13 1.6-9.6 9 2.5 13L24 34l-11.5 6.6 2.5-13-9.6-9 13-1.6z"/>`,
+  play:`<circle cx="24" cy="24" r="17"/><path d="M20 16l12 8-12 8z"/>`,
+  tf:`<circle cx="13" cy="24" r="8"/><path d="M28 16l14 16M42 16L28 32"/>`,
+  bulb:`<path d="M17 31a12 12 0 1 1 14 0v4H17zM19 41h10"/>`,
   nums:`<text x="24" y="32" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor" stroke="none" font-family="inherit">123</text>`
 };
 /* Icon for each section, used by the topic grid in the Start card. */
@@ -558,7 +561,7 @@ fitPills();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());else fitLabels();
 /* The mock test reuses these drawings: it sets window.GK_DIAGRAMS_ONLY before loading this file,
    so the rulebook study tools below don't run there. */
-window.GKV={V,fit:root=>{fitPills(root);fitLabels(root);}};
+window.GKV={V,fit:root=>{fitPills(root);fitLabels(root);},ico,IC,stepper};
 if(window.GK_DIAGRAMS_ONLY)return;
 
 /* Reveal blocks as they scroll into view */

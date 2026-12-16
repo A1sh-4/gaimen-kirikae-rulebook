@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Ёстой",
   "Overtaking": "Гүйцэж түрүүлэх",
   "Passing": "Гүйцэж өнгөрөх",
-  "Pick a topic": "Сэдэв сонгох"
+  "Pick a topic": "Сэдэв сонгох",
+  "How the test works": "Шалгалт хэрхэн явагдах вэ",
+  "Press Start": "Эхлэх товчийг дарна",
+  "The 30-minute timer starts": "30 минутын цаг эхэлнэ",
+  "Answer True or False": "Үнэн эсвэл худал гэж хариулна",
+  "50 random questions": "Санамсаргүй 50 асуулт",
+  "See the answer": "Хариуг харна",
+  "With the rule explained": "Дүрмийн тайлбартай",
+  "Get your score": "Оноогоо харна",
+  "45 or more is a pass": "45 ба түүнээс дээш бол тэнцэнэ",
+  "What the test covers": "Шалгалтын агуулга"
 };

@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "باید",
   "Overtaking": "سبقت",
   "Passing": "عبور از کنار",
-  "Pick a topic": "انتخاب موضوع"
+  "Pick a topic": "انتخاب موضوع",
+  "How the test works": "روند آزمون",
+  "Press Start": "شروع را بزنید",
+  "The 30-minute timer starts": "زمان‌سنج 30 دقیقه‌ای شروع می‌شود",
+  "Answer True or False": "درست یا نادرست پاسخ دهید",
+  "50 random questions": "50 پرسش تصادفی",
+  "See the answer": "پاسخ را ببینید",
+  "With the rule explained": "همراه با توضیح قانون",
+  "Get your score": "نمره‌تان را ببینید",
+  "45 or more is a pass": "45 یا بیشتر یعنی قبولی",
+  "What the test covers": "موضوع‌های آزمون"
 };

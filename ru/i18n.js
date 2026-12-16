@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Обязан",
   "Overtaking": "Обгон",
   "Passing": "Опережение",
-  "Pick a topic": "Выберите тему"
+  "Pick a topic": "Выберите тему",
+  "How the test works": "Как проходит тест",
+  "Press Start": "Нажмите «Начать»",
+  "The 30-minute timer starts": "Запускается 30-минутный таймер",
+  "Answer True or False": "Отвечайте «верно» или «неверно»",
+  "50 random questions": "50 случайных вопросов",
+  "See the answer": "Смотрите ответ",
+  "With the rule explained": "С объяснением правила",
+  "Get your score": "Узнайте свой результат",
+  "45 or more is a pass": "45 и больше — сдано",
+  "What the test covers": "Что входит в тест"
 };

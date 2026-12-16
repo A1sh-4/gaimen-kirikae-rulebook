@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Wajib",
   "Overtaking": "Mendahului",
   "Passing": "Melewati",
-  "Pick a topic": "Pilih topik"
+  "Pick a topic": "Pilih topik",
+  "How the test works": "Cara kerja tes",
+  "Press Start": "Tekan Mulai",
+  "The 30-minute timer starts": "Timer 30 menit mulai berjalan",
+  "Answer True or False": "Jawab Benar atau Salah",
+  "50 random questions": "50 soal acak",
+  "See the answer": "Lihat jawabannya",
+  "With the rule explained": "Disertai penjelasan aturan",
+  "Get your score": "Lihat skor Anda",
+  "45 or more is a pass": "45 atau lebih berarti lulus",
+  "What the test covers": "Materi yang diujikan"
 };

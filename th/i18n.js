@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "ต้องทำ",
   "Overtaking": "การแซง",
   "Passing": "การขับขึ้นหน้า",
-  "Pick a topic": "เลือกหัวข้อ"
+  "Pick a topic": "เลือกหัวข้อ",
+  "How the test works": "ขั้นตอนการทำข้อสอบ",
+  "Press Start": "กดเริ่ม",
+  "The 30-minute timer starts": "ตัวจับเวลา 30 นาทีเริ่มเดิน",
+  "Answer True or False": "ตอบถูกหรือผิด",
+  "50 random questions": "สุ่ม 50 ข้อ",
+  "See the answer": "ดูเฉลย",
+  "With the rule explained": "พร้อมคำอธิบายกฎ",
+  "Get your score": "ดูคะแนนของคุณ",
+  "45 or more is a pass": "ได้ 45 ข้อขึ้นไปถือว่าผ่าน",
+  "What the test covers": "เนื้อหาที่ออกสอบ"
 };

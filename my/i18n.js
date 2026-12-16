@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "လုပ်ရမည်",
   "Overtaking": "ကျော်တက်ခြင်း",
   "Passing": "ဖြတ်မောင်းခြင်း",
-  "Pick a topic": "ခေါင်းစဉ် ရွေးပါ"
+  "Pick a topic": "ခေါင်းစဉ် ရွေးပါ",
+  "How the test works": "စာမေးပွဲ ဖြေဆိုပုံ",
+  "Press Start": "စတင်ရန် နှိပ်ပါ",
+  "The 30-minute timer starts": "မိနစ် 30 အချိန်မှတ်စက် စတင်သည်",
+  "Answer True or False": "မှန် သို့မဟုတ် မှား ဖြေပါ",
+  "50 random questions": "ကျပန်းမေးခွန်း 50",
+  "See the answer": "အဖြေကို ကြည့်ပါ",
+  "With the rule explained": "စည်းမျဉ်းရှင်းလင်းချက်နှင့်အတူ",
+  "Get your score": "သင့်ရမှတ်ကို ကြည့်ပါ",
+  "45 or more is a pass": "45 နှင့်အထက် ရလျှင် အောင်သည်",
+  "What the test covers": "စာမေးပွဲတွင် ပါဝင်သည့် အကြောင်းအရာများ"
 };

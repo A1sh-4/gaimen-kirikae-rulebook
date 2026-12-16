@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Dapat",
   "Overtaking": "Pag-overtake",
   "Passing": "Paglampas",
-  "Pick a topic": "Pumili ng paksa"
+  "Pick a topic": "Pumili ng paksa",
+  "How the test works": "Paano gumagana ang test",
+  "Press Start": "Pindutin ang Simulan",
+  "The 30-minute timer starts": "Magsisimula ang 30-minutong timer",
+  "Answer True or False": "Sagutin ng Tama o Mali",
+  "50 random questions": "50 random na tanong",
+  "See the answer": "Tingnan ang sagot",
+  "With the rule explained": "May paliwanag ng tuntunin",
+  "Get your score": "Kunin ang iyong score",
+  "45 or more is a pass": "Pasado ang 45 pataas",
+  "What the test covers": "Ang saklaw ng test"
 };

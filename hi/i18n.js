@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "करना ही होगा",
   "Overtaking": "ओवरटेक करना",
   "Passing": "आगे निकलना",
-  "Pick a topic": "विषय चुनें"
+  "Pick a topic": "विषय चुनें",
+  "How the test works": "टेस्ट कैसे चलता है",
+  "Press Start": "शुरू दबाएँ",
+  "The 30-minute timer starts": "30 मिनट का टाइमर शुरू होता है",
+  "Answer True or False": "सही या गलत में उत्तर दें",
+  "50 random questions": "50 रैंडम प्रश्न",
+  "See the answer": "उत्तर देखें",
+  "With the rule explained": "नियम की व्याख्या के साथ",
+  "Get your score": "अपना स्कोर देखें",
+  "45 or more is a pass": "45 या उससे अधिक पर पास",
+  "What the test covers": "टेस्ट में क्या-क्या आता है"
 };

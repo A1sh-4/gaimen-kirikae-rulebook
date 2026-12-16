@@ -427,7 +427,7 @@ window.I18N = {
   "the answer is {a}": "उत्तर {a} हो",
   "wrong": "गलत",
   "The test at a glance": "परीक्षा एक नजरमा",
-  "true/false questions": "ठीक/बेठीक प्रश्न",
+  "true/false questions": "सही/गलत प्रश्न",
   "correct to pass (90%)": "सही उत्तर भए उत्तीर्ण (90%)",
   "minutes": "मिनेट",
   "languages": "भाषा",
@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "गर्नैपर्छ",
   "Overtaking": "ओभरटेक",
   "Passing": "पासिङ",
-  "Pick a topic": "विषय छान्नुहोस्"
+  "Pick a topic": "विषय छान्नुहोस्",
+  "How the test works": "परीक्षा कसरी चल्छ",
+  "Press Start": "सुरु थिच्नुहोस्",
+  "The 30-minute timer starts": "30 मिनेटको टाइमर सुरु हुन्छ",
+  "Answer True or False": "सही वा गलत उत्तर दिनुहोस्",
+  "50 random questions": "50 अनियमित प्रश्न",
+  "See the answer": "उत्तर हेर्नुहोस्",
+  "With the rule explained": "नियमको व्याख्यासहित",
+  "Get your score": "आफ्नो अंक हेर्नुहोस्",
+  "45 or more is a pass": "45 वा बढी भए उत्तीर्ण",
+  "What the test covers": "परीक्षामा के-के सोधिन्छ"
 };

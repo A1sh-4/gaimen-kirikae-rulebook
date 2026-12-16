@@ -427,7 +427,7 @@ window.I18N = {
   "the answer is {a}": "정답은 {a}입니다",
   "wrong": "오답",
   "The test at a glance": "시험 한눈에 보기",
-  "true/false questions": "문제 (O/X)",
+  "true/false questions": "문제 (맞음/틀림)",
   "correct to pass (90%)": "문제 정답 시 합격 (90%)",
   "minutes": "분",
   "languages": "개 언어",
@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "해야 한다",
   "Overtaking": "앞지르기",
   "Passing": "앞서가기",
-  "Pick a topic": "주제 선택"
+  "Pick a topic": "주제 선택",
+  "How the test works": "시험 진행 방식",
+  "Press Start": "시작 누르기",
+  "The 30-minute timer starts": "30분 타이머가 시작됩니다",
+  "Answer True or False": "맞음 또는 틀림으로 답하기",
+  "50 random questions": "무작위 50문제",
+  "See the answer": "정답 확인",
+  "With the rule explained": "규칙 설명 포함",
+  "Get your score": "점수 확인",
+  "45 or more is a pass": "45개 이상이면 합격",
+  "What the test covers": "출제 범위"
 };

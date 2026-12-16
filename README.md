@@ -26,6 +26,7 @@ Every Japanese traffic rule the 50-question true/false knowledge test draws on, 
 - **Up to date** with the October 2025 test format and the 2026 rule changes (the 30 km/h limit on roads without a center line, and passing bicycles)
 
 ### Mock test
+- **A visual start**: a picture of a question, four illustrated steps and an icon grid of the 15 topics
 - **50 random questions** every time, drawn from a bank of **333**
 - **30-minute timer** that starts when you press Start. After 30 minutes it shows *Time limit exceeded*, but you can still finish.
 - **Instant feedback**: after each answer you see whether you were right, a short explanation, and a link to the rule

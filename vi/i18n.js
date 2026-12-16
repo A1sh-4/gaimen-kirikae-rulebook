@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Phải",
   "Overtaking": "Vượt xe",
   "Passing": "Chạy ngang qua",
-  "Pick a topic": "Chọn chủ đề"
+  "Pick a topic": "Chọn chủ đề",
+  "How the test works": "Bài thi diễn ra thế nào",
+  "Press Start": "Nhấn Bắt đầu",
+  "The 30-minute timer starts": "Đồng hồ 30 phút bắt đầu chạy",
+  "Answer True or False": "Trả lời Đúng hoặc Sai",
+  "50 random questions": "50 câu hỏi ngẫu nhiên",
+  "See the answer": "Xem đáp án",
+  "With the rule explained": "Kèm giải thích quy tắc",
+  "Get your score": "Nhận điểm",
+  "45 or more is a pass": "Từ 45 câu đúng là đậu",
+  "What the test covers": "Nội dung bài thi"
 };

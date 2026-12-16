@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "Debe",
   "Overtaking": "Adelantar",
   "Passing": "Pasar",
-  "Pick a topic": "Elija un tema"
+  "Pick a topic": "Elija un tema",
+  "How the test works": "Cómo funciona el examen",
+  "Press Start": "Pulse Empezar",
+  "The 30-minute timer starts": "Arranca el temporizador de 30 minutos",
+  "Answer True or False": "Responda Verdadero o Falso",
+  "50 random questions": "50 preguntas al azar",
+  "See the answer": "Vea la respuesta",
+  "With the rule explained": "Con la regla explicada",
+  "Get your score": "Vea su puntuación",
+  "45 or more is a pass": "45 o más es aprobado",
+  "What the test covers": "Qué cubre el examen"
 };

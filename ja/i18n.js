@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "しなければならない",
   "Overtaking": "追越し",
   "Passing": "追抜き",
-  "Pick a topic": "トピックを選ぶ"
+  "Pick a topic": "トピックを選ぶ",
+  "How the test works": "試験の流れ",
+  "Press Start": "「試験を始める」を押す",
+  "The 30-minute timer starts": "30分のタイマーが始まる",
+  "Answer True or False": "「正しい」か「誤り」で答える",
+  "50 random questions": "ランダムな50問",
+  "See the answer": "答えを確認",
+  "With the rule explained": "ルールの解説つき",
+  "Get your score": "結果を見る",
+  "45 or more is a pass": "45問以上で合格",
+  "What the test covers": "出題範囲"
 };

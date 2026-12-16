@@ -427,7 +427,7 @@ window.I18N = {
   "the answer is {a}": "පිළිතුර {a}",
   "wrong": "වැරදි",
   "The test at a glance": "පරීක්ෂණය එක බැල්මකින්",
-  "true/false questions": "හරි/වැරදි ප්‍රශ්න",
+  "true/false questions": "සත්‍ය/අසත්‍ය ප්‍රශ්න",
   "correct to pass (90%)": "සමත් වීමට නිවැරදි පිළිතුරු (90%)",
   "minutes": "මිනිත්තු",
   "languages": "භාෂා",
@@ -458,5 +458,15 @@ window.I18N = {
   "Must": "කළ යුතුය",
   "Overtaking": "ඉස්සර කිරීම",
   "Passing": "පසු කර යාම",
-  "Pick a topic": "මාතෘකාවක් තෝරන්න"
+  "Pick a topic": "මාතෘකාවක් තෝරන්න",
+  "How the test works": "පරීක්ෂණය ක්‍රියා කරන ආකාරය",
+  "Press Start": "ආරම්භය ඔබන්න",
+  "The 30-minute timer starts": "මිනිත්තු 30 කාල ගණකය ඇරඹේ",
+  "Answer True or False": "සත්‍ය හෝ අසත්‍ය ලෙස පිළිතුරු දෙන්න",
+  "50 random questions": "අහඹු ප්‍රශ්න 50",
+  "See the answer": "පිළිතුර බලන්න",
+  "With the rule explained": "නීතියේ පැහැදිලි කිරීම සමඟ",
+  "Get your score": "ඔබේ ලකුණු බලන්න",
+  "45 or more is a pass": "45 හෝ ඊට වැඩි නම් සමත්",
+  "What the test covers": "පරීක්ෂණයට ඇතුළත් මාතෘකා"
 };
