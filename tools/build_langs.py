@@ -12,6 +12,7 @@ For every published page this rewrites:
   <!-- alternates -->...<!-- /alternates -->  hreflang links in <head>
   <!-- langmenu -->...<!-- /langmenu -->      the language menu in the header
   <!-- sitenav -->...<!-- /sitenav -->        Rulebook / Mock test links (inserted into rulebook pages if missing)
+  <!-- csp -->...<!-- /csp -->                the Content-Security-Policy tag (inline scripts allowed by hash)
 and stamps asset URLs with a content hash (?v=...) so visitors get updates at once.
 """
 import base64

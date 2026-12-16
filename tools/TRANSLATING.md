@@ -9,12 +9,13 @@ Copy `index.html` to `<code>/index.html`, then change only what is listed here.
 
 ### Head
 - `<html lang="en">` → `<html lang="<hreflang>" dir="<dir>" data-lang-label="<the word 'Language' in this language>">`.
-- Paths: `assets/style.css` → `../assets/style.css`, `assets/app.js` → `../assets/app.js`, `favicon.svg` → `../favicon.svg`.
+- Paths: `assets/style.css` → `../assets/style.css`, `assets/app.js` → `../assets/app.js`, `favicon.svg` → `../favicon.svg`, `manifest.webmanifest` → `../manifest.webmanifest`, `icon-180.png` → `../icon-180.png`.
 - Add `<script src="i18n.js"></script>` on the line just before `<script src="../assets/app.js"></script>`.
 - `canonical` and `og:url`: `https://a1sh-4.github.io/gaimen-kirikae-rulebook/<code>/`.
 - Translate `<title>`, `meta description`, `og:title`, `og:description`, `twitter:title`, `twitter:description`. Set `og:locale` to the right locale (e.g. `ja_JP`). Keep `og:image` pointing at the root `og-image.png`.
 - In the JSON-LD, change every URL to the language URL, set `inLanguage`, and translate `headline`, `description`, `teaches` and `keywords`. Keep `外免切替` and `gaimen kirikae` in the keywords as well as local-language search terms. The JSON must still parse.
-- Leave the `<!-- alternates -->` and `<!-- langmenu -->` marker blocks exactly as they are. `tools/build_langs.py` rewrites them.
+- Leave the `<!-- alternates -->`, `<!-- langmenu -->`, `<!-- sitenav -->` and `<!-- csp -->` marker blocks exactly as they are. `tools/build_langs.py` rewrites them.
+- Leave the small inline `<script>` in the head (theme and font loading) exactly as it is. The security policy allows it by its hash.
 
 ### Body
 - Translate every piece of text a reader sees, plus these attributes: `aria-label`, `title`, `placeholder`, and `data-short` (it labels the contents list).
@@ -37,10 +38,12 @@ window.I18N = {
 };
 ```
 
-Translate every key in `tools/i18n-keys.json`. These are the diagram labels and script messages. If you add a diagram to `assets/app.js`, add its new `tr()` strings to that file and to every language's `i18n.js`.
+Translate every key in `tools/i18n-keys.json`. These are the diagram labels, the welcome figures, the topic grid and the script messages. If you add a diagram to `assets/app.js`, add its new `tr()` strings to that file and to every language's `i18n.js`.
 - Keep `{n}`, `{d}`, `{rules}`, `{ex}`, `{figs}` and `<b>…</b>` exactly as they are.
 - If the language has no singular/plural difference, give both forms the same translation.
 - Short labels drawn on diagrams (all-caps words, `bike`, `curb`, `sidewalk` and so on) must stay short.
+- Use the same words as the page for terms that appear in both, such as *Studied*, *Exam traps*, *Mock test*, *True* and *False*.
+- Some labels sit right after a number that is drawn separately (`50` + "true/false questions", `45` + "correct to pass (90%)", `30` + "minutes", `21` + "languages"). Translate them so they read correctly after that number.
 
 ## 3. Terminology
 
@@ -68,7 +71,7 @@ python tools/build_langs.py
 
 Each language also gets `<code>/mock-test/index.html` and `<code>/mock-test/questions.js`.
 
-- Page: copy `mock-test/index.html`. Change `lang`/`dir`/`data-lang-label` on `<html>`, the canonical and `og:url` (`.../<code>/mock-test/`), and `og:locale`. Translate the title, the meta and social descriptions, the JSON-LD text (set `inLanguage`), and every visible text and `aria-label`. Add the `mt-note` line after `<p class="updated">`, with its English link pointing to `../../mock-test/`. Paths gain one more `../` (`../../assets/...`, `../../favicon.svg`). Add `<script src="../i18n.js"></script>` just before `<script src="questions.js"></script>`. Leave the marker blocks alone.
+- Page: copy `mock-test/index.html`. Change `lang`/`dir`/`data-lang-label` on `<html>`, the canonical and `og:url` (`.../<code>/mock-test/`), and `og:locale`. Translate the title, the meta and social descriptions, the JSON-LD text (set `inLanguage`), and every visible text and `aria-label`. Add the `mt-note` line after `<p class="updated">`, with its English link pointing to `../../mock-test/`. Paths gain one more `../` (`../../assets/...`, `../../favicon.svg`, `../../manifest.webmanifest`, `../../icon-180.png`). Add `<script src="../i18n.js"></script>` just before `<script src="questions.js"></script>`. Leave the marker blocks alone. Keep the `<script>window.GK_DIAGRAMS_ONLY=1</script>` line and the `app.js` script that follow `questions.js`: they give the mock test its diagrams and icons.
 - Questions: copy `mock-test/questions.js`. Translate the `topics` values, then the statement (4th item) and explanation (5th item) of every row. Never change the id, topic key, answer or "new" flag, and never reorder rows. A question must stay exactly as true or as false as the English: keep every number, every exception and every absolute word ("always", "never", "only").
 - Interface text: add every key in `tools/i18n-keys-mock.json` to `<code>/i18n.js`.
 - Check: `python tools/check_mock.py <code>`.

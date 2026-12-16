@@ -75,10 +75,11 @@ Plain static HTML, CSS and JavaScript. There's no framework and no build step to
 | `<lang>/mock-test/` | Translated mock test |
 | `assets/style.css`, `assets/app.js` | Shared design, diagrams and rulebook study tools |
 | `assets/mock.css`, `assets/mock.js` | Mock test engine |
-| `tools/` | Translation guide, checks and the build script |
+| `tools/` | Translation guide, checks, the build script and the small generators listed below |
 | `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg` | Search and sharing |
 | `manifest.webmanifest`, `icon-*.png` | Home-screen install: app name, colours and icons |
 | `sw.js` | Offline support. Pages load from the network first and fall back to a saved copy, so online visitors always get the newest version |
+| `CLAUDE.md` | Working notes for continuing this project with Claude Code |
 | `404.html` | "Page not found" page with links back to the rulebook and mock test |
 
 ### Updating content
@@ -101,3 +102,26 @@ A translated mock test goes live only when its language code is listed in `tools
 Each page carries a Content-Security-Policy tag that `tools/build_langs.py` writes. Inline scripts are allowed only by their hash, so run the build tool after changing one. The policy allows scripts from this site only, plus Google Fonts for the typefaces.
 
 To preview locally, run `python -m http.server 8765` in the repo folder and open http://localhost:8765/.
+
+### Other jobs
+
+| Job | How |
+|---|---|
+| Add or change a diagram | Diagrams are the `V.<name>` functions in `assets/app.js`. Put every label through `tr("...")`, add the new strings to `tools/i18n-keys.json` and to each `<lang>/i18n.js`, and add the diagram to the placement list near "Place the extra figures" in the same file. Then run the build tool. |
+| Choose the diagram a mock question shows | Edit the map in `tools/question_diagrams.py`, run it, then run the build tool. |
+| Change the "Last updated" date | It is written by hand in every page: the `<time datetime="...">` tags (twice per page, in each language's own wording) and `dateModified` in the JSON-LD. Change all 42 pages together. |
+| Redraw the home-screen icons | `python tools/make_icons.py` (needs Pillow). |
+| Remake the share image | Open `tools/og-image.html` in a 1200 x 630 window, take a screenshot and save it as `og-image.png`. |
+| Add a language | Follow `tools/TRANSLATING.md`, add the language to `tools/langs.json`, and list its code in `tools/mock-ready.json` once its mock test passes the checks. |
+
+### Things to know
+
+- **Offline copies.** `sw.js` serves pages from the network first, so a push reaches online visitors at once. Assets are cached by their `?v=` stamp, which is why the build tool must run after any change to a file in `assets/`.
+- **Shared scripts.** The mock test loads `assets/app.js` in a diagrams-only mode (`window.GK_DIAGRAMS_ONLY`) to reuse the drawings, icons and share button. Code placed after that check in `app.js` runs on the rulebook only.
+- **Class names.** `assets/style.css` is loaded on both kinds of page, so a new class name must not already be in use there or in `assets/mock.css`.
+- **Search Console.** The site is verified with the `google-site-verification` tag in the root `index.html`. Do not remove it.
+
+### Open items (as of 16 December 2026)
+
+- Google had not yet indexed the site. The sitemap is submitted and indexing was requested for the two English pages; check Search Console.
+- The 20 translations are AI-made and have not been reviewed by native speakers.
