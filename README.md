@@ -74,6 +74,7 @@ Plain static HTML, CSS and JavaScript. There's no framework and no build step to
 | `assets/mock.css`, `assets/mock.js` | Mock test engine |
 | `tools/` | Translation guide, checks and the build script |
 | `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg` | Search and sharing |
+| `404.html` | "Page not found" page with links back to the rulebook and mock test |
 
 ### Updating content
 
@@ -91,5 +92,7 @@ Plain static HTML, CSS and JavaScript. There's no framework and no build step to
 6. Commit and push. GitHub Pages publishes within a minute or two.
 
 A translated mock test goes live only when its language code is listed in `tools/mock-ready.json`.
+
+Each page carries a Content-Security-Policy tag that `tools/build_langs.py` writes. Inline scripts are allowed only by their hash, so run the build tool after changing one. The policy allows scripts from this site only, plus Google Fonts for the typefaces.
 
 To preview locally, run `python -m http.server 8765` in the repo folder and open http://localhost:8765/.

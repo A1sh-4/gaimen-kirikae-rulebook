@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- csp --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SteICqRjzkzLw1ipnDqCFG3bTGlWE4EhpoasVffqTXQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><!-- /csp -->
 <title>Gaimen Kirikae Rulebook: Free Study Guide for Japan's Licence Conversion Test (2026)</title>
 <meta name="description" content="Free English study guide for the gaimen kirikae (外免切替) knowledge test: every Japanese traffic rule the 50-question true/false test draws on, with exceptions, exam traps, diagrams and a numbers cheat sheet. Updated for the October 2025 format and 2026 rule changes.">
 <link rel="canonical" href="https://a1sh-4.github.io/gaimen-kirikae-rulebook/">
@@ -73,7 +74,7 @@
       "educationalLevel": "Beginner",
       "teaches": "Japanese traffic rules for the foreign driving licence conversion knowledge test",
       "keywords": "gaimen kirikae, 外免切替, Japan driving licence conversion, foreign license conversion Japan, knowledge test, written test, Japanese traffic rules",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-16",
       "isPartOf": {"@id": "https://a1sh-4.github.io/gaimen-kirikae-rulebook/#website"}
     }
   ]
@@ -82,10 +83,12 @@
 <script>
 /* Apply the saved theme before the page paints, so there is no flash. */
 (function(){try{var t=localStorage.getItem("gaimen-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+/* Load the web fonts without holding up the first paint (system fonts show until they arrive). */
+(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap";document.head.appendChild(l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/style.css?v=86778012">
 </head>
 <body>
@@ -107,7 +110,7 @@
     </div>
     <p class="kicker">外免切替 · Japan foreign driving licence conversion · knowledge test study guide</p>
     <p class="lede">Every rule the licence-conversion knowledge test draws on, sorted by topic, with the exceptions and the true/false traps marked. Free to use, no sign-up.</p>
-    <p class="updated">Last updated: <time datetime="2026-11-30">30 November 2026</time></p>
+    <p class="updated">Last updated: <time datetime="2026-12-16">16 December 2026</time></p>
     <!-- sitenav --><nav class="navlinks" aria-label="Site"><a href="./" aria-current="page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4.5c2.5-1 4.7-1 7 .6 2.3-1.6 4.5-1.6 7-.6v11c-2.5-1-4.7-1-7 .6-2.3-1.6-4.5-1.6-7-.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.1v11" stroke="currentColor" stroke-width="1.7"/></svg>Rulebook</a><a href="mock-test/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 7l1.5 1.5L11 5.5M6.5 12.5l1.5 1.5 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Mock test</a></nav><!-- /sitenav -->
     <div class="tools">
       <label class="search" for="q">
@@ -1223,10 +1226,10 @@
     <p><strong>Free for anyone to use for study.</strong> No account, no ads, no analytics. Your "Studied" ticks and theme choice stay in your own browser.</p>
     <p>This is an unofficial study guide. It is not made by, or connected to, the National Police Agency, any prefectural police or any driving licence centre. Rules change, so check the official sources and your licence centre before your test.</p>
     <p>Found a mistake or an out-of-date rule? <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">Report it on GitHub</a>.</p>
-    <p>Last updated: <time datetime="2026-11-30">30 November 2026</time>. Good luck with your test!</p>
+    <p>Last updated: <time datetime="2026-12-16">16 December 2026</time>. Good luck with your test!</p>
   </div>
 </footer>
 <button class="back" id="back" type="button" hidden>↑ Top</button>
-<script src="assets/app.js?v=e28efb23"></script>
+<script src="assets/app.js?v=cd3ce86f"></script>
 </body>
 </html>

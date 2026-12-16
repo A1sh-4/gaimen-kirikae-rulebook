@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- csp --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SteICqRjzkzLw1ipnDqCFG3bTGlWE4EhpoasVffqTXQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><!-- /csp -->
 <title>دليل قواعد غايمن كيريكاي (Gaimen Kirikae Rulebook): دليل دراسة مجاني لاختبار تحويل رخصة القيادة في اليابان (2026)</title>
 <meta name="description" content="دليل دراسة مجاني باللغة العربية لاختبار المعرفة في تحويل رخصة القيادة الأجنبية في اليابان (外免切替، gaimen kirikae): كل قواعد المرور اليابانية التي تُبنى عليها أسئلة الاختبار الخمسون (صح أو خطأ)، مع الاستثناءات وفخاخ الامتحان والرسوم التوضيحية وملخص للأرقام. محدَّث وفق صيغة أكتوبر 2025 وتعديلات القواعد في 2026.">
 <link rel="canonical" href="https://a1sh-4.github.io/gaimen-kirikae-rulebook/ar/">
@@ -73,7 +74,7 @@
       "educationalLevel": "Beginner",
       "teaches": "قواعد المرور اليابانية لاختبار المعرفة في تحويل رخصة القيادة الأجنبية",
       "keywords": "外免切替, gaimen kirikae, تحويل رخصة القيادة في اليابان, تحويل الرخصة الأجنبية اليابان, اختبار المعرفة, الاختبار النظري, قواعد المرور اليابانية, رخصة القيادة اليابانية",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-16",
       "isPartOf": {"@id": "https://a1sh-4.github.io/gaimen-kirikae-rulebook/#website"}
     }
   ]
@@ -82,10 +83,12 @@
 <script>
 /* Apply the saved theme before the page paints, so there is no flash. */
 (function(){try{var t=localStorage.getItem("gaimen-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+/* Load the web fonts without holding up the first paint (system fonts show until they arrive). */
+(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap";document.head.appendChild(l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/style.css?v=86778012">
 </head>
 <body>
@@ -107,7 +110,7 @@
     </div>
     <p class="kicker">外免切替 · تحويل رخصة القيادة الأجنبية في اليابان · دليل دراسة لاختبار المعرفة</p>
     <p class="lede">كل القواعد التي يُبنى عليها اختبار المعرفة لتحويل الرخصة، مرتبة حسب الموضوع، مع تمييز الاستثناءات وفخاخ أسئلة «صح أو خطأ». مجاني، ولا يحتاج إلى تسجيل.</p>
-    <p class="updated">آخر تحديث: <time datetime="2026-11-30">30 نوفمبر 2026</time></p>
+    <p class="updated">آخر تحديث: <time datetime="2026-12-16">16 ديسمبر 2026</time></p>
     <p class="mt-note">تُرجمت هذه الصفحة من الإنجليزية بالذكاء الاصطناعي. إذا بدا لك شيء غير صحيح، فراجع <a href="../">النسخة الإنجليزية</a> أو <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">أبلغ عنه</a>.</p>
     <!-- sitenav --><nav class="navlinks" aria-label="الموقع"><a href="./" aria-current="page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4.5c2.5-1 4.7-1 7 .6 2.3-1.6 4.5-1.6 7-.6v11c-2.5-1-4.7-1-7 .6-2.3-1.6-4.5-1.6-7-.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.1v11" stroke="currentColor" stroke-width="1.7"/></svg>دليل القواعد</a><a href="mock-test/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 7l1.5 1.5L11 5.5M6.5 12.5l1.5 1.5 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>الاختبار التجريبي</a></nav><!-- /sitenav -->
     <div class="tools">
@@ -1224,11 +1227,11 @@
     <p><strong>مجاني للجميع لأغراض الدراسة.</strong> لا حساب ولا إعلانات ولا تحليلات. علامات «تمت الدراسة» واختيارك للسمة تبقى في متصفحك فقط.</p>
     <p>هذا دليل دراسة غير رسمي. لم تُعِدّه وكالة الشرطة الوطنية ولا أي شرطة محافظة ولا أي مركز لرخص القيادة، ولا صلة له بأيٍّ منها. القواعد تتغير، فراجع المصادر الرسمية ومركز الرخص الذي ستختبر فيه قبل الاختبار.</p>
     <p>وجدت خطأً أو قاعدة قديمة؟ <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">أبلغ عنه على GitHub</a>.</p>
-    <p>آخر تحديث: <time datetime="2026-11-30">30 نوفمبر 2026</time>. بالتوفيق في اختبارك!</p>
+    <p>آخر تحديث: <time datetime="2026-12-16">16 ديسمبر 2026</time>. بالتوفيق في اختبارك!</p>
   </div>
 </footer>
 <button class="back" id="back" type="button" hidden>↑ إلى الأعلى</button>
 <script src="i18n.js?v=48786dea"></script>
-<script src="../assets/app.js?v=e28efb23"></script>
+<script src="../assets/app.js?v=cd3ce86f"></script>
 </body>
 </html>

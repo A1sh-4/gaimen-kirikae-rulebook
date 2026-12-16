@@ -718,7 +718,7 @@ document.querySelectorAll("[data-fs]").forEach(b=>b.addEventListener("click",()=
 /* ---------- sticky top bar ---------- */
 const logo=document.querySelector(".brand .logo");
 const bar=document.createElement("div");bar.className="appbar";bar.innerHTML=
-  `<div class="appbar-in"><a class="ab-brand" href="#top">${logo?logo.outerHTML:""}<span class="ab-sec"></span></a>`+
+  `<div class="appbar-in"><a class="ab-brand" href="#top" aria-label="${tr("Back to top")}">${logo?logo.outerHTML:""}<span class="ab-sec"></span></a>`+
   `<div class="ab-tools"><span class="ab-prog" title="${tr("<b>{d}</b> of {n} sections studied",{d:0,n:secs.length}).replace(/<[^>]+>/g,"")}"></span>`+
   `<button type="button" class="ab-btn" data-ab="search" aria-label="${tr("Search")}" title="${tr("Search")}">${ICON.search}</button>`+
   `<button type="button" class="ab-btn ab-toc" data-ab="toc" aria-label="${tr("Contents")}">${ICON.list}<span>${tr("Contents")}</span></button></div></div>`+

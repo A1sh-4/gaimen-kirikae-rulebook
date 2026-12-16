@@ -14,6 +14,7 @@ For every published page this rewrites:
   <!-- sitenav -->...<!-- /sitenav -->        Rulebook / Mock test links (inserted into rulebook pages if missing)
 and stamps asset URLs with a content hash (?v=...) so visitors get updates at once.
 """
+import base64
 import json, re, datetime, pathlib, html, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -92,6 +93,18 @@ def sitenav(code, kind):
     a = "".join(f'<a href="{h}"{" aria-current=\"page\"" if cur else ""}>{lab}</a>' for h, lab, cur in links)
     return f'<!-- sitenav --><nav class="navlinks" aria-label="{t("Site")}">{a}</nav><!-- /sitenav -->'
 
+def csp(html):
+    """Content-Security-Policy for one page. Inline scripts are allowed only by their exact hash, so any change to
+    an inline <script> is picked up here the next time this tool runs."""
+    hashes = []
+    for m in re.finditer(r"<script>(.*?)</script>", html, re.S):
+        h = "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).replace("\r\n", "\n").encode("utf-8")).digest()).decode() + "'"
+        if h not in hashes:
+            hashes.append(h)
+    policy = ("default-src 'self'; script-src 'self' " + " ".join(hashes) + "; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+              "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'")
+    return f'<!-- csp --><meta http-equiv="Content-Security-Policy" content="{policy}"><!-- /csp -->'
+
 def stamp(name):
     return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
 VERS = {n: stamp(n) for n in ("assets/style.css", "assets/app.js", "assets/mock.css", "assets/mock.js")}
@@ -121,6 +134,7 @@ for kind in KINDS:
         s, n1 = re.subn(r"<!-- alternates -->.*?<!-- /alternates -->", lambda _: alternates(kind), s, flags=re.S)
         s, n2 = re.subn(r"<!-- langmenu -->.*?<!-- /langmenu -->", lambda _: langmenu(code, kind, label), s, flags=re.S)
         s, n3 = re.subn(r"<!-- sitenav -->.*?<!-- /sitenav -->", lambda _: sitenav(code, kind), s, flags=re.S)
+        s = re.sub(r"<!-- csp -->.*?<!-- /csp -->", lambda _: csp(s), s, count=1, flags=re.S)
         if n1 != 1 or n2 != 1 or n3 != 1:
             raise SystemExit(f"{p}: markers missing (alternates={n1}, langmenu={n2}, sitenav={n3})")
         p.write_text(s, encoding="utf-8", newline="\n")

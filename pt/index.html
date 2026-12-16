@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- csp --><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SteICqRjzkzLw1ipnDqCFG3bTGlWE4EhpoasVffqTXQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><!-- /csp -->
 <title>Gaimen Kirikae Rulebook: guia de estudo gratuito para o teste de conversão da carteira de motorista no Japão (2026)</title>
 <meta name="description" content="Guia de estudo gratuito em português para o teste teórico do gaimen kirikae (外免切替), a conversão da carteira de motorista estrangeira no Japão: todas as regras de trânsito japonesas cobradas no teste de 50 questões de verdadeiro ou falso, com exceções, pegadinhas, diagramas e um resumo dos números. Atualizado para o formato de outubro de 2025 e as mudanças de 2026.">
 <link rel="canonical" href="https://a1sh-4.github.io/gaimen-kirikae-rulebook/pt/">
@@ -73,7 +74,7 @@
       "educationalLevel": "Beginner",
       "teaches": "Regras de trânsito japonesas para o teste teórico de conversão da carteira de motorista estrangeira",
       "keywords": "gaimen kirikae, 外免切替, conversão da carteira de motorista no Japão, troca da carteira de motorista estrangeira, carteira de habilitação Japão, teste teórico, prova escrita, regras de trânsito no Japão, brasileiros no Japão",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-16",
       "isPartOf": {"@id": "https://a1sh-4.github.io/gaimen-kirikae-rulebook/pt/#website"}
     }
   ]
@@ -82,10 +83,12 @@
 <script>
 /* Apply the saved theme before the page paints, so there is no flash. */
 (function(){try{var t=localStorage.getItem("gaimen-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+/* Load the web fonts without holding up the first paint (system fonts show until they arrive). */
+(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap";document.head.appendChild(l);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800;900&family=Overpass+Mono:wght@500;700&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/style.css?v=86778012">
 </head>
 <body>
@@ -107,7 +110,7 @@
     </div>
     <p class="kicker">外免切替 · Conversão da carteira de motorista estrangeira no Japão · guia de estudo para o teste teórico</p>
     <p class="lede">Todas as regras cobradas no teste teórico de conversão da carteira, organizadas por tema, com as exceções e as pegadinhas de verdadeiro ou falso destacadas. Uso gratuito, sem cadastro.</p>
-    <p class="updated">Última atualização: <time datetime="2026-11-30">30 de novembro de 2026</time></p>
+    <p class="updated">Última atualização: <time datetime="2026-12-16">16 de dezembro de 2026</time></p>
     <p class="mt-note">Esta página foi traduzida do inglês com IA. Se algo parecer errado, confira a <a href="../">versão em inglês</a> ou <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">informe o problema</a>.</p>
     <!-- sitenav --><nav class="navlinks" aria-label="Site"><a href="./" aria-current="page"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4.5c2.5-1 4.7-1 7 .6 2.3-1.6 4.5-1.6 7-.6v11c-2.5-1-4.7-1-7 .6-2.3-1.6-4.5-1.6-7-.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 5.1v11" stroke="currentColor" stroke-width="1.7"/></svg>Guia de regras</a><a href="mock-test/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 7l1.5 1.5L11 5.5M6.5 12.5l1.5 1.5 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Simulado</a></nav><!-- /sitenav -->
     <div class="tools">
@@ -1224,11 +1227,11 @@
     <p><strong>Livre para qualquer pessoa usar nos estudos.</strong> Sem conta, sem anúncios, sem análise de dados. Suas marcações de "Estudado" e a escolha de tema ficam no seu próprio navegador.</p>
     <p>Este é um guia de estudo não oficial. Não é feito pela Agência Nacional de Polícia, por nenhuma polícia provincial nem por nenhum centro de carteiras de motorista, nem tem ligação com eles. As regras mudam, então confira as fontes oficiais e o seu centro de carteiras antes do teste.</p>
     <p>Encontrou um erro ou uma regra desatualizada? <a href="https://github.com/A1sh-4/gaimen-kirikae-rulebook/issues">Informe no GitHub</a>.</p>
-    <p>Última atualização: <time datetime="2026-11-30">30 de novembro de 2026</time>. Boa sorte no teste!</p>
+    <p>Última atualização: <time datetime="2026-12-16">16 de dezembro de 2026</time>. Boa sorte no teste!</p>
   </div>
 </footer>
 <button class="back" id="back" type="button" hidden>↑ Topo</button>
 <script src="i18n.js?v=56be8a7e"></script>
-<script src="../assets/app.js?v=e28efb23"></script>
+<script src="../assets/app.js?v=cd3ce86f"></script>
 </body>
 </html>
