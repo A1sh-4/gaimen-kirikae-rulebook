@@ -32,11 +32,13 @@ Every Japanese traffic rule the 50-question true/false knowledge test draws on, 
 - **Instant feedback**: after each answer you see whether you were right, a short explanation, and a link to the rule
 - Pass mark **45 / 50 (90%)**, as in the real test
 - Your score history and weakest topic are saved in your browser
+- A test in progress survives a page reload
 
 ### Everywhere
 - Light, dark and automatic themes, plus text-size buttons
 - Works on phones; right-to-left layout for Arabic, Persian and Urdu
 - Respects *reduce motion* settings, and prints cleanly
+- Works offline after the first visit, in the language you opened
 - Share buttons, a skip-to-content link for keyboard users, and it can be added to a phone's home screen
 
 ## Languages
@@ -76,6 +78,7 @@ Plain static HTML, CSS and JavaScript. There's no framework and no build step to
 | `tools/` | Translation guide, checks and the build script |
 | `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg` | Search and sharing |
 | `manifest.webmanifest`, `icon-*.png` | Home-screen install: app name, colours and icons |
+| `sw.js` | Offline support. Pages load from the network first and fall back to a saved copy, so online visitors always get the newest version |
 | `404.html` | "Page not found" page with links back to the rulebook and mock test |
 
 ### Updating content

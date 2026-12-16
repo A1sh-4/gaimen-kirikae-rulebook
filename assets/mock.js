@@ -154,7 +154,16 @@ const timerText=r=>r>0?fmt(r):tr("Time limit exceeded")+" +"+fmt(-r);
 function toastMsg(t){let el=$(".mtoast");if(!el){el=document.createElement("div");el.className="mtoast";el.setAttribute("role","status");document.body.appendChild(el);}
   el.textContent=t;el.classList.add("show");clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),4200);}
 function examCounts(){const ex=state.exam;let r=0,w=0;Object.entries(ex.ans).forEach(([id,v])=>{v===BY_ID[id].a?r++:w++;});return{r,w,n:r+w};}
+/* A test in progress is kept for this tab, so a reload or the phone closing the page doesn't lose it. */
+const EKEY="gaimen-exam";
+function saveExam(){const ex=state.exam;try{if(ex&&!ex.done)sessionStorage.setItem(EKEY,JSON.stringify({ids:ex.ids,ans:ex.ans,idx:ex.idx,start:ex.start,deadline:ex.deadline,overShown:!!ex.overShown}));else sessionStorage.removeItem(EKEY);}catch(e){}}
+function restoreExam(){try{const d=JSON.parse(sessionStorage.getItem(EKEY)||"null");
+  if(!d||!Array.isArray(d.ids)||d.ids.length!==EXAM_N||!d.ids.every(id=>BY_ID[id])||typeof d.deadline!=="number")return false;
+  const ans={};Object.keys(d.ans||{}).forEach(id=>{if(BY_ID[id]&&typeof d.ans[id]==="boolean")ans[id]=d.ans[id];});
+  state.exam={ids:d.ids,ans,flags:new Set(),idx:Math.min(EXAM_N-1,Math.max(0,d.idx|0)),start:+d.start||Date.now(),deadline:d.deadline,overShown:!!d.overShown,done:false};
+  state.view="exam";clearInterval(tick);tick=setInterval(updateTimer,1000);return true;}catch(e){return false;}}
 function renderExam(){
+  saveExam();
   const ex=state.exam,id=ex.ids[ex.idx],q=BY_ID[id],my=ex.ans[id],picked=my!==undefined,ok=my===q.a,c=examCounts(),last=c.n===EXAM_N;
   setChrome(true);
   bar.innerHTML=`<div class="testbar"><div class="tb-in">
@@ -198,7 +207,7 @@ function renderExam(){
   const sk=$("#skip");if(sk)sk.onclick=()=>moveExam(1);
   document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ex.idx=+b.dataset.jump;renderExam();});
   $("#submit").onclick=askSubmit;
-  $("#quit").onclick=()=>confirmBox(tr("Quit this mock exam?"),tr("Your answers will not be scored or saved."),tr("Quit exam"),()=>{clearInterval(tick);state.exam=null;go("home");});
+  $("#quit").onclick=()=>confirmBox(tr("Quit this mock exam?"),tr("Your answers will not be scored or saved."),tr("Quit exam"),()=>{clearInterval(tick);state.exam=null;saveExam();go("home");});
   fitViz();
 }
 /* Answer once: lock it, show right/wrong and the rule straight away */
@@ -214,7 +223,7 @@ function askSubmit(){
 }
 function submitExam(timeUp){
   const ex=state.exam;if(ex.done)return;
-  ex.done=true;ex.timeUp=remaining()<=0;clearInterval(tick);
+  ex.done=true;ex.timeUp=remaining()<=0;clearInterval(tick);saveExam();
   ex.used=(Date.now()-ex.start)/1000;
   let score=0;ex.ids.forEach(id=>{const ok=ex.ans[id]===BY_ID[id].a;if(ok)score++;record(id,ok);});
   ex.score=score;
@@ -281,6 +290,7 @@ document.addEventListener("keydown",e=>{
 function render(){if(state.view==="exam")renderExam();else if(state.view==="results")renderResults();else renderHome();}
 /* Static text in the page shell */
 document.querySelectorAll("[data-tr]").forEach(el=>{el.innerHTML=tr(el.dataset.tr,{n:QUESTIONS.length});});
+restoreExam();
 render();
 
 /* ---------- theme switch, language menu (same behaviour as the rulebook) ---------- */

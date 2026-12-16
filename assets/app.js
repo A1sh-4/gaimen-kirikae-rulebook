@@ -618,6 +618,13 @@ fitPills();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());else fitLabels();
 /* The mock test reuses these drawings: it sets window.GK_DIAGRAMS_ONLY before loading this file,
    so the rulebook study tools below don't run there. */
+/* ---------- offline support: register the service worker and save this page and its sister page ---------- */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  const mf=document.querySelector('link[rel="manifest"]');
+  if(mf)addEventListener("load",()=>{navigator.serviceWorker.register(new URL("sw.js",mf.href).href).then(()=>navigator.serviceWorker.ready).then(reg=>{
+    const pages=[location.pathname,...[...document.querySelectorAll(".navlinks a")].map(a=>a.href)];
+    if(reg.active)reg.active.postMessage({save:[...new Set(pages)]});}).catch(()=>{});});
+}
 /* ---------- skip link and share (used by the rulebook and the mock test) ---------- */
 const SHARE_ICON=`<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/><path d="M7 9l6-3.4M7 11l6 3.4"/></svg>`;
 /* Opens the phone's share sheet where there is one; otherwise copies the link. `say` shows a short message. */
@@ -714,6 +721,8 @@ function run(){
     :tr(mode==="trap"?"Showing {n} exam traps.":"Showing {n} exceptions.",{n})+" "+tr("Choose \"All rules\" to see everything again.");
 }
 q.addEventListener("input",run);
+/* "/" jumps to the search box, as on many sites (not while typing somewhere else) */
+document.addEventListener("keydown",e=>{if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();q.focus();q.select();});
 q.addEventListener("keydown",e=>{if(e.key==="Escape"&&q.value){q.value="";run();}});
 clear.addEventListener("click",()=>{q.value="";run();q.focus();});
 
