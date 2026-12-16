@@ -79,7 +79,7 @@ Plain static HTML, CSS and JavaScript. There's no framework and no build step to
 | `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg` | Search and sharing |
 | `manifest.webmanifest`, `icon-*.png` | Home-screen install: app name, colours and icons |
 | `sw.js` | Offline support. Pages load from the network first and fall back to a saved copy, so online visitors always get the newest version |
-| `CLAUDE.md` | Working notes for continuing this project with Claude Code |
+| `AGENTS.md` | Working notes for continuing this project with an AI coding agent |
 | `404.html` | "Page not found" page with links back to the rulebook and mock test |
 
 ### Updating content

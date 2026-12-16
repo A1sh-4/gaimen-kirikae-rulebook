@@ -1,4 +1,4 @@
-# Gaimen Kirikae Rulebook: notes for Claude
+# Gaimen Kirikae Rulebook: notes for coding agents
 
 A free study site for Japan's foreign driving licence conversion (外免切替) knowledge test: a rulebook and a
 50-question mock test, each in 21 languages. Static HTML, CSS and JavaScript on GitHub Pages; no framework, no
