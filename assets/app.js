@@ -478,6 +478,61 @@ V.blindspot=()=>{
   return `<div class="panels one"><div class="panel">${svg(260,230,s,"Mirror blind spots")}<p><b>${tr("Mirror blind spots")}</b>${tr("The red areas don't show in your mirrors. Look over your shoulder before pulling out or changing lanes.")}</p></div></div>`;
 };
 
+/* ---------- welcome figures: the test and this guide in pictures ---------- */
+const ico=d=>`<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={
+  sheet:`<rect x="10" y="6" width="28" height="36" rx="4"/><circle cx="19" cy="18" r="3.5"/><path d="M27 18h6M16 28l6 6M22 28l-6 6M27 31h6"/>`,
+  ring:`<circle cx="24" cy="24" r="17" opacity=".25"/><circle cx="24" cy="24" r="17" stroke-dasharray="96.1 106.8" transform="rotate(-90 24 24)"/><path d="M16 25l5 5 11-12"/>`,
+  clock:`<circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/>`,
+  globe:`<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 5 8 11 8 17s-2 12-8 17M24 7c-6 5-8 11-8 17s2 12 8 17"/>`,
+  docs:`<path d="M14 6h14l8 8v28H14z"/><path d="M28 6v8h8M19 24h12M19 31h12"/>`,
+  eye:`<path d="M5 24c5-9 12-13 19-13s14 4 19 13c-5 9-12 13-19 13S10 33 5 24z"/><circle cx="24" cy="24" r="6"/>`,
+  wheel:`<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="4"/><path d="M8 21c5-3 10-4 16-4s11 1 16 4M22 28l-4 12M26 28l4 12"/>`,
+  card:`<rect x="5" y="10" width="38" height="28" rx="4"/><circle cx="16" cy="22" r="4"/><path d="M10 32c1-4 4-5 6-5s5 1 6 5M27 20h10M27 27h7"/>`,
+  book:`<path d="M6 10c6-2 12-2 18 2 6-4 12-4 18-2v26c-6-2-12-2-18 2-6-4-12-4-18-2z"/><path d="M24 12v26"/>`,
+  tick:`<rect x="8" y="8" width="32" height="32" rx="6"/><path d="M15 25l6 6 12-14"/>`,
+  warn:`<path d="M24 6L44 40H4z"/><path d="M24 19v10M24 34.5v.5"/>`,
+  test:`<rect x="10" y="8" width="28" height="34" rx="4"/><path d="M18 8V5h12v3M16 20l3 3 5-6M16 31l3 3 5-6M28 21h5M28 32h5"/>`,
+  light:`<rect x="16" y="4" width="16" height="40" rx="6"/><circle cx="24" cy="13" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="35" r="3"/>`,
+  sign:`<path d="M6 9h36L24 41z"/>`,
+  lines:`<path d="M4 12h40M4 36h40M6 24h8M20 24h8M34 24h8"/>`,
+  lane:`<path d="M8 6v36M40 6v36M24 42V14M17 21l7-8 7 8"/>`,
+  gauge:`<path d="M7 34a17 17 0 1 1 34 0"/><path d="M24 34l8-12"/><circle cx="24" cy="34" r="2"/>`,
+  cross:`<path d="M18 4v14H4M30 4v14h14M18 44V30H4M30 44V30h14"/>`,
+  walk:`<circle cx="24" cy="9" r="4"/><path d="M24 15v14M15 22l9-5 9 5M24 29l-7 13M24 29l7 13"/>`,
+  pass:`<path d="M15 42V10M9 17l6-7 6 7M33 42V26M27 33l6-7 6 7"/>`,
+  park:`<rect x="7" y="7" width="34" height="34" rx="7"/><path d="M19 35V14h7a6 6 0 0 1 0 12h-7"/>`,
+  rail:`<path d="M8 8l32 32M40 8L8 40"/><circle cx="24" cy="24" r="4"/>`,
+  road:`<path d="M4 42L18 6M44 42L30 6M24 10v5M24 22v6M24 35v7"/>`,
+  lamp:`<path d="M20 10a14 14 0 0 0 0 28c4 0 6-6 6-14s-2-14-6-14z"/><path d="M31 14h12M32 24h12M31 34h12"/>`,
+  glass:`<path d="M14 6h20l-2 14a8 8 0 0 1-16 0zM24 28v12M17 42h14"/><path d="M6 6l36 36"/>`,
+  shield:`<path d="M24 5l16 6v11c0 10-7 17-16 21C15 39 8 32 8 22V11z"/><path d="M17 23l5 5 9-10"/>`,
+  aid:`<rect x="6" y="6" width="36" height="36" rx="8"/><path d="M24 14v20M14 24h20"/>`,
+  star:`<path d="M24 5l5.6 12 13 1.6-9.6 9 2.5 13L24 34l-11.5 6.6 2.5-13-9.6-9 13-1.6z"/>`,
+  nums:`<text x="24" y="32" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor" stroke="none" font-family="inherit">123</text>`
+};
+/* Icon for each section, used by the topic grid in the Start card. */
+const TICON={test:"test",terms:"book",signals:"light",signs:"sign",markings:"lines",position:"lane",speed:"gauge",junctions:"cross",peds:"walk",overtake:"pass",
+  parking:"park",rail:"rail",expwy:"road",conditions:"lamp",law:"glass",duties:"shield",licence:"card",vehicle:"wheel",hazards:"warn",emergency:"aid",new:"star",numbers:"nums"};
+const stepper=(items,num)=>`<ol class="stepper${num?" numbered":""}">${items.map(([i,label,sub,here])=>`<li${here?' class="here"':""}><span class="si">${ico(IC[i])}</span><span class="sl"><b>${tr(label)}</b>${sub?`<small>${tr(sub)}</small>`:""}${here?`<em class="here-tag">${tr(here)}</em>`:""}</span></li>`).join("")}</ol>`;
+V.glance=()=>`<div class="glance">${[["sheet","50","true/false questions"],["ring","45","correct to pass (90%)"],["clock","30","minutes"],["globe","21","languages"]]
+    .map(([i,n,t])=>`<div class="gl">${ico(IC[i])}<b class="num">${n}</b><span>${tr(t)}</span></div>`).join("")}</div>`+
+  `<p class="vsub">${tr("Where this test fits")}</p>`+
+  stepper([["docs","Documents"],["eye","Eye test"],["test","Knowledge test","","This guide"],["wheel","Driving test"],["card","Japanese licence"]])+
+  `<figcaption>${tr("Licence holders from some countries skip both tests. Ask your licence centre.")}</figcaption>`;
+V.howto=()=>stepper([["book","Read one section"],["tick","Tick Studied"],["warn","Review the traps and numbers"],["test","Take the mock test","Aim for 48 or more"]],1)+
+  `<p class="vsub">${tr("What the colours mean")}</p>`+
+  `<div class="ckey"><div class="ckc ck-r"><b>${tr("Rules")}</b><span>${tr("The normal rule.")}</span></div><div class="ckc ck-e"><b>${tr("Exceptions")}</b><span>${tr("When the rule doesn't apply.")}</span></div><div class="ckc ck-t"><b>${tr("Exam traps")}</b><span>${tr("The detail that questions twist.")}</span></div></div>`;
+V.tricks=()=>{const sw=`<svg class="sw" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>`;
+  return `<p class="vlead">${tr("The test swaps one detail. Watch for these pairs.")}</p><div class="pairs">${
+    [["Left","Right"],["Uphill","Downhill"],["Stopping","Parking"],["Overtaking","Passing"],["Drive slowly","Stop"],["May","Must"]]
+      .map(([a,b])=>`<span class="pair"><b>${tr(a)}</b>${sw}<b>${tr(b)}</b></span>`).join("")}<span class="pair"><b class="num" dir="ltr">5 m</b>${sw}<b class="num" dir="ltr">10 m</b>${sw}<b class="num" dir="ltr">30 m</b></span></div>`;};
+/* These three go in front of the text groups of the first section, so a newcomer sees pictures first. */
+[["test",0,"glance","The test at a glance"],["test",1,"howto","How to study with this guide"],["test",2,"tricks","One changed word makes it false"]].forEach(([id,gi,viz,title])=>{
+  const g=document.querySelectorAll(`#${id} > .grp`)[gi];if(!g)return;
+  g.insertAdjacentHTML("beforebegin",`<figure class="viz welcome" data-viz="${viz}"><span class="ttl">${tr(title)}</span></figure>`);
+});
+
 /* Place the extra figures after a group inside a section (by section id and group index). */
 [["terms",0,"slowstop","Drive slowly, stop, stopping and parking"],["peds",0,"crosswalk","At a crosswalk"],["overtake",1,"doubleov","Double overtaking"],
  ["parking",3,"parkstrip","Where to park"],["rail",0,"railx","Railway crossing: three steps"],["expwy",4,"breakdown","Breakdown on an expressway"],
@@ -641,7 +696,8 @@ function paintStart(){const d=studiedCount(),N=secs.length,next=secs.find(s=>!st
   else if(next){title=tr("Welcome back!");text=tr("<b>{d}</b> of {n} sections studied",{d,n:N});go=`<a class="btn pri" href="#${next.id}">${tr("Continue: {name}",{name:nameOf(next)})}${ICON.next}</a>`;}
   else{title=tr("Welcome back!");text=tr("You've studied every section. Review the exam traps once more before your test.");go="";}
   start.innerHTML=`<div class="start-txt"><p class="start-k">${title}</p><p>${text}</p>${fresh?"":`<div class="start-bar" aria-hidden="true"><i style="width:${(d/N*100).toFixed(1)}%"></i></div>`}</div>`+
-    `<div class="start-btns">${go}<button type="button" class="btn" data-go-mode="trap">${tr("Review exam traps")}</button><a class="btn" href="#numbers">${tr("Numbers cheat sheet")}</a></div>`;
+    `<div class="start-btns">${go}<button type="button" class="btn" data-go-mode="trap">${tr("Review exam traps")}</button><a class="btn" href="#numbers">${tr("Numbers cheat sheet")}</a></div>`+
+    `<nav class="topics" aria-label="${tr("Pick a topic")}"><p class="vsub">${tr("Pick a topic")}</p><div class="tgrid">${secs.map(x=>`<a href="#${x.id}"${st[x.id]?' class="done"':""}>${ico(IC[TICON[x.id]]||IC.book)}<span>${nameOf(x)}</span></a>`).join("")}</div></nav>`;
   start.querySelector("[data-go-mode]").addEventListener("click",()=>{setMode("trap",true);});}
 
 /* ---------- reset ticks ---------- */

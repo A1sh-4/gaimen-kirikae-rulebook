@@ -19,7 +19,8 @@ Free to use, no sign-up, no ads, no analytics.
 Every Japanese traffic rule the 50-question true/false knowledge test draws on, in 22 topic sections.
 
 - **Exceptions** (amber) and **exam traps** (red) marked on every rule they apply to
-- **23 diagrams**, many of them animated: signals, police hand signals, signs, road markings, turning paths, right of way, roundabouts, railway crossings, expressways and more
+- **A visual start**: the test at a glance, where it fits in the licence conversion, how to study with the guide, and an icon grid of all 22 topics
+- **26 diagrams**, many of them animated: signals, police hand signals, signs, road markings, turning paths, right of way, roundabouts, railway crossings, expressways and more
 - **Numbers cheat sheet**: every distance, speed, age, fine and point value in one place
 - **Study tools**: search with highlighting, filters for exceptions or exam traps only, a "Studied" tick for each section, a "continue where you left off" card, and a link to copy for any section
 - **Up to date** with the October 2025 test format and the 2026 rule changes (the 30 km/h limit on roads without a center line, and passing bicycles)

@@ -454,3 +454,49 @@ html.filtering .start,html.filtering .sec-next,html.filtering .luck{display:none
 @media print{.navlinks{display:none!important}}
 /* The side contents list is always visible on wide screens, so the top-bar button is only for phones and tablets. */
 @media (min-width:921px){.ab-toc{display:none}}
+
+/* ---------- welcome figures and topic grid ---------- */
+.ico{display:block}
+.vsub{margin:6px 0 0;font-family:var(--f-display);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vlead{margin:0;max-width:72ch}
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:1240px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:380px){.glance{grid-template-columns:minmax(0,1fr)}}
+.gl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.gl .ico{width:44px;height:44px;grid-row:span 2;color:var(--accent)}
+.gl:nth-child(2) .ico{color:var(--go)}
+.gl b{font-family:var(--f-display);font-weight:900;font-size:2rem;line-height:1}
+.gl span{font-size:.88rem;color:var(--muted);line-height:1.3}
+.stepper{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;counter-reset:st}
+.stepper li{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;min-width:0}
+.stepper .si{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);color:var(--accent)}
+.stepper .si .ico{width:30px;height:30px}
+.stepper .sl{display:grid;gap:4px;justify-items:center;font-size:.9rem;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.stepper small{color:var(--muted);font-size:.82rem}
+.stepper li:not(:last-child)::after{content:"";position:absolute;top:27px;inset-inline-start:calc(50% + 32px);width:calc(100% - 56px);height:3px;border-radius:2px;background:var(--line)}
+.stepper li.here .si{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.here-tag{font-style:normal;font-family:var(--f-display);font-weight:800;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:2px 9px;border-radius:99px}
+.stepper.numbered .si::before{counter-increment:st;content:counter(st);position:absolute;top:-6px;inset-inline-start:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--surface);font:800 12px/22px var(--f-display);text-align:center}
+@media (max-width:600px){
+  .stepper{grid-auto-flow:row;gap:14px}
+  .stepper li{grid-template-columns:56px minmax(0,1fr);justify-items:start;align-items:center;text-align:start;column-gap:14px}
+  .stepper .sl{justify-items:start}
+  .stepper li:not(:last-child)::after{top:58px;inset-inline-start:27px;width:3px;height:12px}
+}
+.ckey{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.ckc{padding:10px 14px;border-radius:10px;border-inline-start:4px solid;display:grid;gap:2px;font-size:.9rem}
+.ckc b{font-family:var(--f-display)}
+.ck-r{background:var(--accent-soft);border-color:var(--accent)}.ck-r b{color:var(--accent)}
+.ck-e{background:var(--amber-soft);border-color:var(--amber)}.ck-e b{color:var(--amber)}
+.ck-t{background:var(--stop-soft);border-color:var(--stop)}.ck-t b{color:var(--stop)}
+.pairs{display:flex;flex-wrap:wrap;gap:10px}
+.pair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.pair .sw{width:20px;height:20px;color:var(--stop);flex:none}
+.topics{flex:1 1 100%;min-width:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.topics .vsub{margin:0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tgrid a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:.86rem;font-weight:700;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.tgrid a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.tgrid .ico{width:26px;height:26px;flex:none;color:var(--accent)}
+.tgrid a.done{border-color:var(--go)}.tgrid a.done .ico{color:var(--go)}
+@media print{.topics{display:none}}
